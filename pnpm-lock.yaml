@@ -313,6 +313,7 @@ catalogs:
       version: 8.4.3
 
 overrides:
+  '@stencil/sass>sass-embedded': 1.109.0
   '@angular-devkit/core>ajv': '>=8.18.0'
   '@azure/core-xml>fast-xml-parser': ^5.12.1
   '@babel/core': ^7.29.6
