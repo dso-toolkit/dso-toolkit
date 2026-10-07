@@ -353,6 +353,7 @@ overrides:
   webpack-dev-server>http-proxy-middleware: ^2.0.12
 
 patchedDependencies:
+  '@stencil/core@4.45.6': 7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3
   '@stencil/store@2.2.5': 7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4
 
 importers:
@@ -376,7 +377,7 @@ importers:
         version: 22.0.1
       '@stencil/eslint-plugin':
         specifier: ^1.4.2
-        version: 1.4.2(@stencil/core@4.45.6)(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint-plugin-react@7.37.5(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0)))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+        version: 1.4.2(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint-plugin-react@7.37.5(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0)))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       '@types/minimist':
         specifier: ^1.2.5
         version: 1.2.5
@@ -533,10 +534,10 @@ importers:
         version: 1.8.0
       '@stencil/core':
         specifier: 'catalog:'
-        version: 4.45.6
+        version: 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
       '@stencil/store':
         specifier: ^2.2.5
-        version: 2.2.5(patch_hash=7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4)(@stencil/core@4.45.6)
+        version: 2.2.5(patch_hash=7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4)(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -561,13 +562,13 @@ importers:
     devDependencies:
       '@stencil/angular-output-target':
         specifier: ^1.6.0
-        version: 1.6.0(@stencil/core@4.45.6)
+        version: 1.6.0(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))
       '@stencil/react-output-target':
         specifier: 'catalog:'
-        version: 1.9.0(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.9.0(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stencil/sass':
         specifier: ^3.3.4
-        version: 3.3.4(@stencil/core@4.45.6)
+        version: 3.3.4(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))
       '@types/debounce':
         specifier: ^1.2.4
         version: 1.2.4
@@ -687,7 +688,7 @@ importers:
     dependencies:
       '@stencil/react-output-target':
         specifier: 'catalog:'
-        version: 1.9.0(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 1.9.0(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-dom:
         specifier: ^18.3.0 || ^19.0.0
         version: 19.3.1(react@19.3.1)
@@ -697,7 +698,7 @@ importers:
         version: link:../core
       '@stencil/core':
         specifier: 'catalog:'
-        version: 4.45.6
+        version: 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -16474,11 +16475,11 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stencil/angular-output-target@1.6.0(@stencil/core@4.45.6)':
+  '@stencil/angular-output-target@1.6.0(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))':
     dependencies:
-      '@stencil/core': 4.45.6
+      '@stencil/core': 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
 
-  '@stencil/core@4.45.6':
+  '@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)':
     optionalDependencies:
       '@rollup/rollup-darwin-arm64': 4.44.0
       '@rollup/rollup-darwin-x64': 4.44.0
@@ -16489,9 +16490,9 @@ snapshots:
       '@rollup/rollup-win32-arm64-msvc': 4.44.0
       '@rollup/rollup-win32-x64-msvc': 4.44.0
 
-  '@stencil/eslint-plugin@1.4.2(@stencil/core@4.45.6)(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint-plugin-react@7.37.5(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0)))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)':
+  '@stencil/eslint-plugin@1.4.2(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(@typescript-eslint/parser@8.75.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint-plugin-react@7.37.5(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0)))(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)':
     dependencies:
-      '@stencil/core': 4.45.6
+      '@stencil/core': 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
       eslint-utils: 3.0.0(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))
       jsdom: 25.0.1(supports-color@7.2.0)
       tsutils: 3.21.0(typescript@5.9.3)
@@ -16507,7 +16508,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@stencil/react-output-target@1.9.0(@stencil/core@4.45.6)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@stencil/react-output-target@1.9.0(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@lit/react': 1.0.8(@types/react@19.3.3)
       html-react-parser: 5.2.17(@types/react@19.3.3)(react@19.3.1)
@@ -16516,18 +16517,18 @@ snapshots:
       react-style-stringify: 1.2.1
       ts-morph: 28.0.0
     optionalDependencies:
-      '@stencil/core': 4.45.6
+      '@stencil/core': 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@stencil/sass@3.3.4(@stencil/core@4.45.6)':
+  '@stencil/sass@3.3.4(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))':
     dependencies:
-      '@stencil/core': 4.45.6
+      '@stencil/core': 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
       sass-embedded: 1.109.0
 
-  '@stencil/store@2.2.5(patch_hash=7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4)(@stencil/core@4.45.6)':
+  '@stencil/store@2.2.5(patch_hash=7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4)(@stencil/core@4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3))':
     dependencies:
-      '@stencil/core': 4.45.6
+      '@stencil/core': 4.45.6(patch_hash=7cf831f5bb23da92e78ab04ea34390b33f0a4b63522c7627a652cefd13ba28f3)
 
   '@storybook/addon-a11y@11.0.5(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))':
     dependencies:
