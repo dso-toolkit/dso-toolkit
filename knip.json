@@ -9,12 +9,12 @@
       "ignoreDependencies": ["axe-core", "eslint-config-prettier", "wait-on"]
     },
     "packages/dso-toolkit": {
-      "entry": ["gulp/**/*.js", "src/dso.scss"],
-      "project": ["gulp/**/*.js", "src/**/*.{sass,scss}"]
+      "entry": ["src/index.ts", "scripts/*.ts", "src/dso.scss"],
+      "project": ["src/**/*.{ts,tsx,sass,scss}", "scripts/*.ts"]
     },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts"],
-      "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk"]
+      "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk", "dso-toolkit"]
     },
     "storybook": {
       "entry": [".storybook/middleware.js", "scripts/*.ts"],

@@ -14,7 +14,7 @@
     "@angular/core": "catalog:angular",
     "@angular/forms": "catalog:angular",
     "@angular/platform-browser": "catalog:angular",
-    "@dso-toolkit/core": "workspace:*",
+    "dso-toolkit": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "ng-packagr": "catalog:angular",
