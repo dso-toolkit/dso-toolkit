@@ -10,3 +10,24 @@ index 0ff2f45984163afcab945317f69ce4d40b883c09..983416bdeaf65a30b154d662023f57b7
    DIST_HYDRATE_SCRIPT,
    // DOCS
    DOCS_JSON,
+@@ -274803,6 +274804,12 @@ var validateWwwOutputTarget = (config, outputTarget, diagnostics) => {
+ };
+ 
+ // src/compiler/config/outputs/index.ts
++var validateDistGlobalStyles = (config, userOutputs) => {
++  return userOutputs.filter(isOutputTargetDistGlobalStyles).map((o) => ({
++    ...o,
++    file: getAbsolutePath(config, o.file)
++  }));
++};
+ var validateOutputTargets = (config, diagnostics) => {
+   const userOutputs = (config.outputTargets || []).slice();
+   userOutputs.forEach((outputTarget) => {
+@@ -274818,6 +274825,7 @@ var validateOutputTargets = (config, diagnostics) => {
+     ...validateLazy(config, userOutputs),
+     ...validateWww(config, diagnostics, userOutputs),
+     ...validateDist(config, userOutputs),
++    ...validateDistGlobalStyles(config, userOutputs),
+     ...validateDocs(config, diagnostics, userOutputs),
+     ...validateStats(config, userOutputs)
+   ];
