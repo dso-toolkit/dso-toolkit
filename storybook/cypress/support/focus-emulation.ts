@@ -1,4 +1,4 @@
-import { getActiveElement } from "@dso-toolkit/core/src/utils/get-active-element";
+import { getActiveElement } from "../../../packages/dso-toolkit/src/utils/get-active-element";
 
 /**
  * Safari geeft een link of button bij een muisklik geen focus. De focus gaat dan naar niets en de focusout heeft geen
