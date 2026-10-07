@@ -1,5 +1,5 @@
-import { cancelSwoopie, swoopie } from "@dso-toolkit/core";
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { cancelSwoopie, swoopie } from "dso-toolkit";
 import { html } from "lit-html";
 import { fn } from "storybook/test";
 

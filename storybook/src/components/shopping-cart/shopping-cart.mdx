@@ -1,7 +1,7 @@
 import { Canvas, Markdown, Meta } from "@storybook/addon-docs/blocks";
 import * as CoreStories from "./shopping-cart.stories";
-import coreReadme from "@dso-toolkit/core/src/components/shopping-cart/readme.md?raw";
-import componentsReadme from "@dso-toolkit/core/src/components/shopping-cart/shopping-cart-item/readme.md?raw";
+import coreReadme from "dso-toolkit/src/components/shopping-cart/readme.md?raw";
+import componentsReadme from "dso-toolkit/src/components/shopping-cart/shopping-cart-item/readme.md?raw";
 import { generatedReadme } from "../../shared/generated-readme";
 
 <Meta of={CoreStories} name="Docs" />
@@ -26,14 +26,14 @@ Bij het selecteren vliegt een vinkje vanaf de checkbox naar de titel van de Shop
 
 ### Gebruik in een toepassing
 
-Importeer `swoopie` en `cancelSwoopie` uit `@dso-toolkit/core`. Geef achtereenvolgens het vliegende element, de bron en het doel mee. Annuleer een lopende animatie wanneer de bron wordt gedeselecteerd.
+Importeer `swoopie` en `cancelSwoopie` uit `dso-toolkit`. Geef achtereenvolgens het vliegende element, de bron en het doel mee. Annuleer een lopende animatie wanneer de bron wordt gedeselecteerd.
 
 ```html
 <dso-selectable id="activity-checkbox" type="checkbox">Activiteit</dso-selectable>
 ```
 
 ```ts
-import { cancelSwoopie, swoopie } from "@dso-toolkit/core";
+import { cancelSwoopie, swoopie } from "dso-toolkit";
 
 const createFlyingCheck = (): HTMLElement => {
   const check = document.createElement("dso-selectable");
