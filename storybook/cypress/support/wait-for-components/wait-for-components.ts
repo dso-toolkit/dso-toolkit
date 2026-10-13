@@ -42,6 +42,15 @@ export function waitForComponents() {
   });
 }
 
+/**
+ * Wacht tot alle (async ge-preloade) webfonts geladen zijn, zodat image snapshots niet
+ * afhangen van het moment waarop een font binnenkomt.
+ */
+export function waitForFonts() {
+  cy.document().then((doc) => doc.fonts.ready);
+  cy.document().its("fonts.status").should("equal", "loaded");
+}
+
 function runningAnimations(root: Document | ShadowRoot): string[] {
   const finiteRunning = root
     .getAnimations()
