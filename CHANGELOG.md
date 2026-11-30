@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ### Task
 * Deploy: 404's op assets na overlappende CI-runs ([#4135](https://github.com/dso-toolkit/dso-toolkit/issues/4135))
+* Stylelint: Root media-queries verbieden ([#3749](https://github.com/dso-toolkit/dso-toolkit/issues/3749))
 
 ## 😶‍🌫️ Release 105.0.1 - 2026-11-30
 
