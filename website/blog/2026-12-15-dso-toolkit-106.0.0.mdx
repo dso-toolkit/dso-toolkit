@@ -1,0 +1,36 @@
+---
+authors: [xiangjuzou-prog]
+date: 2026-12-15
+---
+
+# DSO Toolkit v106.0.0 🌲
+
+Deze release bevat een **breaking** change voor het volgende component:
+
+- Button
+
+<!-- truncate -->
+
+## Button
+
+**Breaking:** De icon-only werkvorm van Button is verwijderd. Die werkvorm was sinds 🚨 Release 101.1.0 deprecated. Een knop met alleen een icoon is voortaan een Icon Button.
+
+Een knop met zichtbare tekst verandert niet. Of het icoon voor of achter de tekst staat, bepaalt de volgorde van de `<span>` en `<dso-icon>` in de HTML.
+
+### Migratiepad
+
+```html
+❌
+<button type="button" class="dso-primary dso-small | dso-secondary | dso-tertiary | dso-map">
+  <span class="sr-only">Button label</span>
+  <dso-icon icon="..."></dso-icon>
+</button>
+
+✅
+<dso-icon-button
+  variant="secondary | tertiary | map"
+  icon="..."
+  label="Button label"
+  tooltip-placement="top"
+></dso-icon-button>
+```

@@ -110,7 +110,7 @@ export const Vragen: StoryObj = {
                   type: "submit",
                   variant: "secondary",
                   icon: { icon: "chevron-right" },
-                  iconMode: "after",
+                  iconAfter: true,
                 },
               ],
             })}

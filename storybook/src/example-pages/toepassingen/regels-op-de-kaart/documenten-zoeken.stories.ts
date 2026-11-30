@@ -85,7 +85,7 @@ export const DocumentenZoeken: StoryObj = {
                     variant: "tertiary",
                     label: "Kies datum in het verleden",
                     icon: { icon: "chevron-right" },
-                    iconMode: "after",
+                    iconAfter: true,
                   })}
 
                   <div style="margin-block-start: 1rem">

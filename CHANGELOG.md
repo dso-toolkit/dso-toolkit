@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 ### Task
 * Deploy: 404's op assets na overlappende CI-runs ([#4135](https://github.com/dso-toolkit/dso-toolkit/issues/4135))
 
+### Removed
+* **BREAKING** Button: Remove "icon-only" werkvorm ([#3565](https://github.com/dso-toolkit/dso-toolkit/issues/3565))
+
 ## 😶‍🌫️ Release 105.0.1 - 2026-11-30
 
 ### Fixed

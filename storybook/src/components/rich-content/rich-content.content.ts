@@ -88,7 +88,7 @@ export function children() {
               buttons: [
                 { label: "Primaire button", variant: "primary", url: "#" },
                 { label: "Secundaire button", variant: "secondary", url: "#" },
-                { label: "Tertiaire button", variant: "tertiary", icon: { icon: "chevron-down" }, iconMode: "after" },
+                { label: "Tertiaire button", variant: "tertiary", icon: { icon: "chevron-down" }, iconAfter: true },
               ],
             })}
           `,

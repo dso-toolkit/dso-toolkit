@@ -19,11 +19,6 @@ const meta: Meta<ButtonArgs> = {
 export default meta;
 
 export const Primary: ButtonStory = {
-  argTypes: {
-    iconMode: {
-      options: [undefined, "after"],
-    },
-  },
   args: {
     variant: "primary",
     label: "Primary button",

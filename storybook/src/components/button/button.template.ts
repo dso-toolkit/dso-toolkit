@@ -27,7 +27,7 @@ function getClassNames<Variant extends string | null>(variant: Variant, modifier
   return classNames;
 }
 
-function anchorElement({ variant, url, label, modifier, mode, id, icon, iconMode, slot, autofocus }: ButtonAnchor) {
+function anchorElement({ variant, url, label, modifier, mode, id, icon, iconAfter, slot, autofocus }: ButtonAnchor) {
   const classNames = getClassNames(variant, modifier, mode);
 
   return html`
@@ -38,12 +38,9 @@ function anchorElement({ variant, url, label, modifier, mode, id, icon, iconMode
       slot=${ifDefined(slot)}
       ?autofocus=${autofocus}
     >
-      ${icon && !iconMode ? iconTemplate(icon) : nothing}${iconMode === "only" ? html`<!-- START DEPRECATION: use <dso-icon-button> -->` : nothing}<span
-        class=${ifDefined(iconMode === "only" ? "sr-only" : undefined)}
-        >${label}</span
-      >${
+      ${icon && !iconAfter ? iconTemplate(icon) : nothing}<span>${label}</span>${
         mode === "extern" ? html`<span class="sr-only">(Opent andere website in nieuw tabblad)</span>` : nothing
-      }${icon && iconMode ? iconTemplate(icon) : nothing}${iconMode === "only" ? html`<!-- END DEPRECATION -->` : nothing}
+      }${icon && iconAfter ? iconTemplate(icon) : nothing}
     </a>
   `;
 }
@@ -56,7 +53,7 @@ function buttonElement({
   id,
   disabled,
   icon,
-  iconMode,
+  iconAfter,
   ariaDescribedby,
   ariaExpanded,
   ariaHaspopup,
@@ -95,12 +92,9 @@ function buttonElement({
       slot=${ifDefined(slot)}
       ?autofocus=${autofocus}
     >
-      ${icon && !iconMode ? iconTemplate(icon) : nothing}${iconMode === "only" ? html`<!-- START DEPRECATION: use <dso-icon-button> -->` : nothing}<span
-        class=${ifDefined(iconMode === "only" ? "sr-only" : undefined)}
-        >${screenreaderPrefix ? html`<span class="sr-only">${screenreaderPrefix}</span>` : nothing}${label}${
-          screenreaderSuffix ? html`<span class="sr-only">${screenreaderSuffix}</span>` : nothing
-        }</span
-      >${icon && iconMode ? iconTemplate(icon) : nothing}${iconMode === "only" ? html`<!-- END DEPRECATION -->` : nothing}
+      ${icon && !iconAfter ? iconTemplate(icon) : nothing}<span>${screenreaderPrefix ? html`<span class="sr-only">${screenreaderPrefix}</span>` : nothing}${label}${
+        screenreaderSuffix ? html`<span class="sr-only">${screenreaderSuffix}</span>` : nothing
+      }</span>${icon && iconAfter ? iconTemplate(icon) : nothing}
     </button>
   `;
 }

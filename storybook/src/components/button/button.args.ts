@@ -18,7 +18,7 @@ export interface ButtonArgs {
   id?: string;
   disabled?: boolean;
   icon?: IconAlias;
-  iconMode?: "only" | "after";
+  iconAfter?: boolean;
   mode?: "download" | "extern";
 }
 
@@ -84,10 +84,9 @@ export const buttonArgTypes: ArgTypes<ButtonArgs> = {
       type: "select",
     },
   },
-  iconMode: {
-    options: [undefined, "after"],
+  iconAfter: {
     control: {
-      type: "select",
+      type: "boolean",
     },
   },
 };
@@ -105,7 +104,7 @@ export function buttonArgsMapper(a: ButtonArgs): Button | ButtonAnchor {
               icon: a.icon,
             }
           : undefined,
-        iconMode: a.iconMode,
+        iconAfter: a.iconAfter,
         id: a.id,
         align: a.align,
       };
@@ -124,7 +123,7 @@ export function buttonArgsMapper(a: ButtonArgs): Button | ButtonAnchor {
               icon: a.icon,
             }
           : undefined,
-        iconMode: a.iconMode,
+        iconAfter: a.iconAfter,
         compact: a.compact,
         align: a.align,
       };

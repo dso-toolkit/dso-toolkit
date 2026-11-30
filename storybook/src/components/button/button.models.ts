@@ -13,7 +13,7 @@ interface ButtonBase {
   mode?: ButtonMode;
   id?: string;
   icon?: Icon;
-  iconMode?: "only" | "after";
+  iconAfter?: boolean;
   slot?: string;
   align?: boolean;
   autofocus?: boolean;

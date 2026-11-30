@@ -110,7 +110,7 @@ export const Activiteiten: StoryObj = {
                   variant: "primary",
                   label: "Volgende stap",
                   icon: { icon: "chevron-right" },
-                  iconMode: "after",
+                  iconAfter: true,
                 },
               ],
               asideButtons: [{ label: "Vorige stap", variant: "tertiary", icon: { icon: "chevron-left" } }],

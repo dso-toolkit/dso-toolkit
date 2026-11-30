@@ -34,7 +34,7 @@ export function buttons(
       icon: {
         icon: "chevron-right",
       },
-      iconMode: "after",
+      iconAfter: true,
     },
   ];
 

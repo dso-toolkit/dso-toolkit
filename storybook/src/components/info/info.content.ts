@@ -30,7 +30,7 @@ export function richContent() {
             variant: "tertiary",
             url: "#",
             icon: { icon: "chevron-down" },
-            iconMode: "after",
+            iconAfter: true,
           },
         ],
       })}

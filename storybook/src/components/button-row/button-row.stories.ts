@@ -115,7 +115,7 @@ export const PrimaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "external-link",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "primary",
@@ -128,7 +128,7 @@ export const PrimaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "download",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "primary",
@@ -176,7 +176,7 @@ export const SecundaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "chevron-right",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "secondary",
@@ -192,7 +192,7 @@ export const SecundaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "external-link",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "secondary",
@@ -205,7 +205,7 @@ export const SecundaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "download",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "secondary",
@@ -253,7 +253,7 @@ export const TertiaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "chevron-right",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "tertiary",
@@ -269,7 +269,7 @@ export const TertiaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "external-link",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "tertiary",
@@ -282,7 +282,7 @@ export const TertiaireButtonVarianten: ButtonRowStory = {
         icon: {
           icon: "download",
         },
-        iconMode: "after",
+        iconAfter: true,
       },
       {
         variant: "tertiary",

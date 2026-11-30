@@ -140,7 +140,7 @@ export const Resultaat: StoryObj = {
                                 {
                                   label: "Aanvraag voorbereiden",
                                   icon: { icon: "chevron-right" },
-                                  iconMode: "after",
+                                  iconAfter: true,
                                   type: "button",
                                   variant: "secondary",
                                 },

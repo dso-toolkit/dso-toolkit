@@ -1,10 +1,30 @@
 import { html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { buttonTemplate } from "../button/button.template.js";
+import { IconAlias } from "../icon/icon.models.js";
 import { iconTemplate } from "../icon/icon.template.js";
 
 import { ShoppingCart, ShoppingCartItem } from "./shopping-cart.models.js";
+
+/** Local markup until HTML/CSS Shopping Cart is removed in #4010. Not a shared Button variant. */
+function legacyIconOnlyButton({
+  variant,
+  modifier,
+  label,
+  icon,
+}: {
+  variant: "tertiary" | null;
+  modifier: string;
+  label: string;
+  icon: IconAlias;
+}) {
+  const className = [variant ? `dso-${variant}` : undefined, modifier].filter(Boolean).join(" ");
+
+  return html`<button type="button" class=${className}>
+    <span class="sr-only">${label}</span>
+    ${iconTemplate({ icon })}
+  </button>`;
+}
 
 function accumulateItems(items: ShoppingCartItem[]) {
   return items.reduce<ShoppingCartItem[]>((t, item) => t.concat(item), []);
@@ -71,13 +91,11 @@ export function shoppingCartTemplate({
                         }
                         ${
                           removeAll
-                            ? buttonTemplate({
-                                type: "button",
+                            ? legacyIconOnlyButton({
                                 modifier: "dso-delete",
                                 variant: null,
                                 label: "Verwijder alle activiteiten",
-                                icon: { icon: "trash" },
-                                iconMode: "only",
+                                icon: "trash",
                               })
                             : nothing
                         }
@@ -125,13 +143,11 @@ export function shoppingCartTemplate({
                                         }
                                         ${
                                           !item.edit
-                                            ? buttonTemplate({
-                                                type: "button",
+                                            ? legacyIconOnlyButton({
                                                 modifier: "dso-edit-cart-item",
                                                 variant: "tertiary",
                                                 label: "Naam veranderen van " + item.label,
-                                                icon: { icon: "pencil" },
-                                                iconMode: "only",
+                                                icon: "pencil",
                                               })
                                             : nothing
                                         }
@@ -140,13 +156,11 @@ export function shoppingCartTemplate({
                                 }
                                 ${
                                   !item.edit
-                                    ? buttonTemplate({
-                                        type: "button",
+                                    ? legacyIconOnlyButton({
                                         modifier: "dso-delete",
                                         variant: null,
                                         label: "Verwijder " + item.label,
-                                        icon: { icon: "trash" },
-                                        iconMode: "only",
+                                        icon: "trash",
                                       })
                                     : nothing
                                 }
@@ -165,13 +179,11 @@ export function shoppingCartTemplate({
                                                   `
                                                 }
                                                 ${subitem.label}
-                                                ${buttonTemplate({
-                                                  type: "button",
+                                                ${legacyIconOnlyButton({
                                                   modifier: "dso-delete",
                                                   variant: null,
                                                   label: "Verwijder " + subitem.label,
-                                                  icon: { icon: "trash" },
-                                                  iconMode: "only",
+                                                  icon: "trash",
                                                 })}
                                               </li>
                                             `,
