@@ -1,0 +1,16 @@
+diff --git a/dist/index.js b/dist/index.js
+index 1bb6c49ec690356f0ef1c7185490e82c6a8c3c2e..ca2f8867d410837f99e05a623ded2743f882a9b0 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -47,9 +47,8 @@ const cleanupElements = debounce((map) => {
+         map.set(key, nextRefs);
+     });
+ }, 2_000);
+-const core = StencilCore;
+-const forceUpdate = core.forceUpdate;
+-const getRenderingRef = core.getRenderingRef;
++const forceUpdate = StencilCore.forceUpdate;
++const getRenderingRef = StencilCore.getRenderingRef;
+ const stencilSubscription = () => {
+     if (typeof getRenderingRef !== 'function' || typeof forceUpdate !== 'function') {
+         // If we are not in a stencil project, we do nothing.

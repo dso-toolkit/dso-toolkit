@@ -323,6 +323,9 @@ overrides:
   webpack: 5.105.2
   webpack-dev-server>http-proxy-middleware: ^2.0.10
 
+patchedDependencies:
+  '@stencil/store@2.2.5': 7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4
+
 importers:
 
   .:
@@ -435,6 +438,10 @@ importers:
       wait-on:
         specifier: 'catalog:'
         version: 9.5.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+    devDependencies:
+      esbuild:
+        specifier: '>=0.28.1'
+        version: 0.28.2
 
   angular-workspace:
     dependencies:
@@ -500,7 +507,7 @@ importers:
         version: 4.45.2
       '@stencil/store':
         specifier: ^2.2.5
-        version: 2.2.5(@stencil/core@4.45.2)
+        version: 2.2.5(patch_hash=7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4)(@stencil/core@4.45.2)
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -16652,7 +16659,7 @@ snapshots:
       '@stencil/core': 4.45.2
       sass-embedded: 1.105.2
 
-  '@stencil/store@2.2.5(@stencil/core@4.45.2)':
+  '@stencil/store@2.2.5(patch_hash=7174aba4666c375b10dfe22869308f28fc464607d46c69666565aa5a1929fdf4)(@stencil/core@4.45.2)':
     dependencies:
       '@stencil/core': 4.45.2
 
