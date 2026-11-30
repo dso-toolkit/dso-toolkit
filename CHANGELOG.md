@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+## 😶‍🌫️ Release 105.0.1 - 2026-11-30
+
 ### Fixed
 * Date Picker: Op mobiel is de ingevulde datum niet in het midden uitgelijnd ([#3649](https://github.com/dso-toolkit/dso-toolkit/issues/3649))
 
