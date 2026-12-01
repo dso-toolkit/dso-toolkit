@@ -4,6 +4,7 @@ const ruleName = "local/no-root-media-queries";
 const messages = stylelint.utils.ruleMessages(ruleName, {
   rejected: "Nest this @media query inside the selector it applies to.",
 });
+const sassControlFlowAtRules = new Set(["if", "else", "each", "for", "while"]);
 
 const ruleFunction = (primary) => (root, result) => {
   const validOptions = stylelint.utils.validateOptions(result, ruleName, {
@@ -13,7 +14,13 @@ const ruleFunction = (primary) => (root, result) => {
 
   if (validOptions) {
     root.walkAtRules("media", (atRule) => {
-      if (atRule.parent?.type === "root") {
+      let parent = atRule.parent;
+
+      while (parent?.type === "atrule" && sassControlFlowAtRules.has(parent.name.toLowerCase())) {
+        parent = parent.parent;
+      }
+
+      if (parent?.type === "root") {
         stylelint.utils.report({
           message: messages.rejected,
           node: atRule,
