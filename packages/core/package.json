@@ -1,6 +1,6 @@
 {
   "name": "@dso-toolkit/core",
-  "version": "105.0.1",
+  "version": "105.0.1-ghi-4112.0",
   "description": "DSO Toolkit Web Components",
   "repository": {
     "type": "git",
@@ -59,7 +59,7 @@
     "typescript": "catalog:"
   },
   "peerDependencies": {
-    "dso-toolkit": "105.0.1"
+    "dso-toolkit": "105.0.1-ghi-4112.0"
   },
   "nx": {
     "includedScripts": []

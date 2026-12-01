@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+## 🔨 Release 105.0.1-ghi-4112.0 - 2026-12-01
+
 ### Fixed
 * Core: Stencil importwaarschuwing ([#4112](https://github.com/dso-toolkit/dso-toolkit/issues/4112))
 

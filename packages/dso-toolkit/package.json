@@ -2,7 +2,7 @@
   "name": "dso-toolkit",
   "description": "DSO Toolkit",
   "license": "SEE LICENSE IN DISCLAIMER.txt",
-  "version": "105.0.1",
+  "version": "105.0.1-ghi-4112.0",
   "scripts": {
     "watch": "gulp"
   },
