@@ -11,7 +11,6 @@
     "knip": "knip",
     "build": "nx run-many --target=build",
     "build-www": "nx run-many --target=build-www",
-    "test:custom-elements-bundle": "node --test scripts/custom-elements-bundle.test.mjs",
     "e2e": "pnpm --filter dso-storybook e2e",
     "release": "tsx scripts/release",
     "icons": "tsx scripts/icons/index.mts",
@@ -57,8 +56,5 @@
     "typescript": "catalog:",
     "wait-on": "catalog:"
   },
-  "packageManager": "pnpm@12.14.0+sha512.c18ba6d87993d3d164cb5e8948f32b2c06ee854487e06cd8d86781342fb3e5bb4634367034711e86802baa9c37bea906ce1929ad08d70884c97d801df13389a6",
-  "devDependencies": {
-    "esbuild": "0.28.2"
-  }
+  "packageManager": "pnpm@12.14.0+sha512.c18ba6d87993d3d164cb5e8948f32b2c06ee854487e06cd8d86781342fb3e5bb4634367034711e86802baa9c37bea906ce1929ad08d70884c97d801df13389a6"
 }
