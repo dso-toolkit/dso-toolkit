@@ -94,7 +94,18 @@ De Form Group heeft de class `.dso-select`.
 
 <Canvas of={Stories.Static} />
 
-De Form Group heeft de class `.dso-static`.
+De Form Group heeft de class `.dso-static`. Gebruik deze werkvorm voor een vaste waarde tussen invoervelden, niet voor een volledig alleen-lezen overzicht. Gebruik voor zo'n overzicht een [Definition List](?path=/docs/html-css-definition-list--docs).
+
+Een zichtbare `span.control-label` met een uniek `id` benoemt de `fieldset` via `aria-labelledby`. De waarde blijft gewone tekst in `.dso-field-container`. Als `edit` actief is, krijgt het `fieldset` ook de class `.dso-edit` en staat de bewerkknop naast de waarde. Bij een vaste, actieve toelichting verwijst `aria-describedby` van het `fieldset` naar die toelichting. Een toelichting met toggle-knop wordt nooit als beschrijving van de groep gebruikt.
+
+```html
+<fieldset class="form-group dso-static" aria-labelledby="geslacht-label">
+  <div class="dso-label-container">
+    <span class="control-label" id="geslacht-label">Geslacht</span>
+  </div>
+  <div class="dso-field-container">Man</div>
+</fieldset>
+```
 
 ## Form Group: Textarea
 
