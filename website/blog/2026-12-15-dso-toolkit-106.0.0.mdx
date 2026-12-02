@@ -5,9 +5,10 @@ date: 2026-12-15
 
 # DSO Toolkit v106.0.0 🌲
 
-Deze release bevat een **breaking** change voor het volgende component:
+Deze release bevat **breaking** changes voor de volgende componenten:
 
 - Button
+- Form Group (Static)
 
 <!-- truncate -->
 
@@ -33,4 +34,30 @@ Een knop met zichtbare tekst verandert niet. Of het icoon voor of achter de teks
   label="Button label"
   tooltip-placement="top"
 ></dso-icon-button>
+```
+
+## Form Group: Static
+
+**Breaking:** De statische Form Group krijgt een benoemde `fieldset`. Het oude `div` met `label[for]` wijst naar niets, want er is geen invoerveld.
+
+### Migratiepad
+
+Vervang de buitenste `div` door een `fieldset` en `label[for]` door een zichtbare `span` met een uniek `id`. `aria-labelledby` op het `fieldset` verwijst naar die `span` en benoemt de groep. De waarde blijft gewone tekst in `.dso-field-container`; er komt geen invoerveld of extra tabstop bij.
+
+```html
+❌
+<div class="form-group dso-static">
+  <div class="dso-label-container">
+    <label class="control-label" for="mijn-geslacht">Geslacht</label>
+  </div>
+  <div class="dso-field-container">Man</div>
+</div>
+
+✅
+<fieldset class="form-group dso-static" aria-labelledby="geslacht-label">
+  <div class="dso-label-container">
+    <span class="control-label" id="geslacht-label">Geslacht</span>
+  </div>
+  <div class="dso-field-container">Man</div>
+</fieldset>
 ```
