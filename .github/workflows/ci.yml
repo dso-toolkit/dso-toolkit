@@ -1,6 +1,10 @@
 name: CICD
 on: [push]
 
+concurrency:
+  group: ${{ startsWith(github.ref, 'refs/heads/#') && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   CI:
     name: lint, build, test, deploy
