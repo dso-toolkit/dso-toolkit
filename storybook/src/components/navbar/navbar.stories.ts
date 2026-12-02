@@ -1,5 +1,7 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { fn } from "storybook/test";
 
+import { iconButtonTemplate } from "../icon-button/icon-button.template.js";
 import { MarkBarArgs, markBarArgsMapper } from "../mark-bar/mark-bar.args.js";
 import { markBarTemplate } from "../mark-bar/mark-bar.template.js";
 
@@ -43,6 +45,12 @@ const extension = markBarTemplate(
     totalCount: 10,
   }),
 );
+const printIconButton = iconButtonTemplate({
+  variant: "tertiary",
+  icon: "print",
+  label: "Printen",
+  dsoClick: fn(),
+});
 
 export const Primary: NavbarStory = {
   args: {
@@ -83,4 +91,9 @@ export const WithExtension: NavbarStory = {
     extensionOpen: true,
   },
   render: (args) => navbarTemplate(navbarArgsMapper(args, extension)),
+};
+
+export const WithIconButton: NavbarStory = {
+  args: secondaryArgs,
+  render: (args) => navbarTemplate(navbarArgsMapper(args, printIconButton, "action")),
 };

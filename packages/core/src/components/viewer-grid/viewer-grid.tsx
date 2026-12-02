@@ -39,6 +39,7 @@ const minMapElementWidth = 440;
  * @slot top-bar - An optional slot to place content above the main viewer grid layout.
  * @slot map - A slot for the map content displayed within the map area.
  * @slot legend - An optional slot to place legend content in the map area.
+ * @slot navbar-actions - Optional icon buttons displayed beside the tabs in the responsive navbar.
  */
 @Component({
   tag: "dso-viewer-grid",
@@ -164,7 +165,21 @@ export class ViewerGrid {
   @State()
   tabView = window.innerWidth < tabViewBreakpoint;
 
+  @State()
+  hasNavbarActions = false;
+
   private filterPanel: HTMLDialogElement | undefined;
+
+  private navbarActionsSlot?: HTMLSlotElement;
+
+  private updateNavbarActions = () => {
+    this.hasNavbarActions = (this.navbarActionsSlot?.assignedElements({ flatten: true }).length ?? 0) > 0;
+  };
+
+  private setNavbarActionsSlot = (element: HTMLSlotElement | undefined) => {
+    this.navbarActionsSlot = element;
+    this.updateNavbarActions();
+  };
 
   private get filterPanelSlot() {
     return this.host.querySelector("[slot='filter-panel']");
@@ -307,7 +322,7 @@ export class ViewerGrid {
         <slot name="top-bar" />
         <div class="viewer-grid-columns">
           {this.tabView && (
-            <nav class="dso-navbar">
+            <nav class={clsx("dso-navbar", { "dso-navbar-with-actions": this.hasNavbarActions })}>
               <ul class="dso-nav dso-nav-sub">
                 {tabs.map((tab) => (
                   <li key={tab} class={clsx({ "dso-active": this.activeTab === tab })}>
@@ -322,6 +337,9 @@ export class ViewerGrid {
                   </li>
                 ))}
               </ul>
+              <div class="dso-navbar-extension-action" hidden={!this.hasNavbarActions}>
+                <slot name="navbar-actions" ref={this.setNavbarActionsSlot} onSlotchange={this.updateNavbarActions} />
+              </div>
             </nav>
           )}
           {(!this.tabView || (this.tabView && this.activeTab === "search") || this.print) && (

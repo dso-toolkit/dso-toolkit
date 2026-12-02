@@ -6,6 +6,7 @@ import { fn } from "storybook/test";
 import { alertTemplate } from "../alert/alert.template.js";
 import { bannerTemplate } from "../banner/banner.template.js";
 import { buttonTemplate } from "../button/button.template.js";
+import { iconButtonTemplate } from "../icon-button/icon-button.template.js";
 import { linkTemplate } from "../link/link.template.js";
 import { richContentTemplate } from "../rich-content/rich-content.template.js";
 
@@ -158,4 +159,21 @@ export const DocumentPanel: ViewerGridStory = {
     activeTab: "document",
   },
   parameters,
+};
+
+const exampleWithNavbarActions: ViewerGridExample = {
+  ...example,
+  navbarActions: iconButtonTemplate({
+    variant: "tertiary",
+    icon: "print",
+    label: "Printen",
+    slot: "navbar-actions",
+    dsoClick: fn(),
+  }),
+};
+
+export const WithNavbarActions: ViewerGridStory = {
+  args: defaultArgs,
+  parameters,
+  render: (args) => viewerGridTemplate(viewerGridArgsMapper(args, exampleWithNavbarActions)),
 };

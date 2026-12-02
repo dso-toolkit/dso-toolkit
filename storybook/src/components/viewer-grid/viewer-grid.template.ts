@@ -21,6 +21,7 @@ export function viewerGridTemplate({
   dsoDocumentPanelSizeChange,
   dsoDocumentPanelSizeChangeAnimationEnd,
   dsoMainPanelToggle,
+  navbarActions,
   filterPanel,
   topBar,
   main,
@@ -49,6 +50,7 @@ export function viewerGridTemplate({
       @dsoDocumentPanelSizeChangeAnimationEnd=${dsoDocumentPanelSizeChangeAnimationEnd}
       @dsoMainPanelToggle=${dsoMainPanelToggle}
     >
+      ${navbarActions ? html`${navbarActions}` : nothing}
       ${filterPanel ? html`<div slot="filter-panel">${filterPanel}</div>` : nothing}
       <div slot="top-bar">${topBar}</div>
       <div slot="main">${main}</div>

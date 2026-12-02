@@ -10,6 +10,7 @@ export interface NavbarArgs {
   items: NavbarItem[];
   modifier: string;
   open: boolean;
+  extensionType?: "expandable" | "action";
   extensionOpen?: boolean;
   extensionAnimation?: boolean;
   dsoExtensionToggle(event: NavBarToggleExtensionEvent): void;
@@ -52,12 +53,17 @@ export const navbarArgs: Omit<NavbarArgs, "extension" | "extensionOpen"> = {
   dsoExtensionToggle: fn(),
 };
 
-export function navbarArgsMapper(a: NavbarArgs, extension?: TemplateResult | string): Navbar {
+export function navbarArgsMapper(
+  a: NavbarArgs,
+  extension?: TemplateResult | string,
+  extensionType: "expandable" | "action" = "expandable",
+): Navbar {
   return {
     items: a.items,
     modifier: a.modifier,
     open: a.open,
     extension,
+    extensionType,
     extensionOpen: !!extension && a.extensionOpen,
     extensionAnimation: !!extension && !!a.extensionAnimation,
     dsoExtensionToggle: (e) => a.dsoExtensionToggle(e),
