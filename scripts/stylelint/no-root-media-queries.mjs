@@ -28,7 +28,7 @@ const SELECTOR_SCOPE_TARGET = /(?<![\w-])(?:rule|all)(?![\w-])/i;
  * @returns {ScopeEffect}
  */
 function getAtRootEffect(params) {
-  const trimmed = params.trim();
+  const trimmed = params.replace(/\/\*[\s\S]*?\*\//g, " ").trim();
 
   if (trimmed === "") {
     return "remove";
@@ -68,7 +68,7 @@ function getScopeEffect(node) {
       // De uiteindelijke selectorcontext hangt af van de aanroep.
       return "unknown";
     case "at-root":
-      return getAtRootEffect(node.params);
+      return getAtRootEffect(node.raws.params?.raw ?? node.params);
     default:
       return "none";
   }
