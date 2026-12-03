@@ -368,7 +368,7 @@ export const Overlay: StoryObj<ShoppingCartOverlayArgs> = {
                         variant: "secondary",
                         label: "Sluiten",
                         icon: { icon: "cross" },
-                        iconMode: "after",
+                        iconAfter: true,
                         onClick: buttonClick,
                       }
                     : {

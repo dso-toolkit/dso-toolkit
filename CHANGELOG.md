@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 ### Fixed
 * Header: Meer-knop is dikgedrukt, waardoor hij op een actief menu-item lijkt ([#4116](https://github.com/dso-toolkit/dso-toolkit/issues/4116))
 
+### Removed
+* **BREAKING** Button: Remove "icon-only" werkvorm ([#3565](https://github.com/dso-toolkit/dso-toolkit/issues/3565))
+
 ### Task
 * Deploy: 404's op assets na overlappende CI-runs ([#4135](https://github.com/dso-toolkit/dso-toolkit/issues/4135))
 

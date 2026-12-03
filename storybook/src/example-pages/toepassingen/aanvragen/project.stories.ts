@@ -41,7 +41,7 @@ export const Project: StoryObj = {
                 variant: "primary",
                 type: "submit",
                 icon: { icon: "chevron-right" },
-                iconMode: "after",
+                iconAfter: true,
               },
             ],
           })}

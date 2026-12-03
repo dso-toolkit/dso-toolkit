@@ -101,7 +101,7 @@ export const ProjectOverzicht: StoryObj = {
                             url: "#",
                             label: "Verdergaan met aanvullen",
                             variant: "primary",
-                            iconMode: "after",
+                            iconAfter: true,
                             icon: {
                               icon: "pencil",
                             },
@@ -110,7 +110,7 @@ export const ProjectOverzicht: StoryObj = {
                             url: "#",
                             label: "Aanvulling verwijderen",
                             variant: "secondary",
-                            iconMode: "after",
+                            iconAfter: true,
                             icon: {
                               icon: "trash",
                             },

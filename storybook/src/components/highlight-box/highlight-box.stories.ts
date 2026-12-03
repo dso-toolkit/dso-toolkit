@@ -55,7 +55,7 @@ function createContent(heading: TemplateResult) {
           variant: "tertiary",
           label: "Tertiare button",
           icon: { icon: "chevron-down" },
-          iconMode: "after",
+          iconAfter: true,
           url: "#",
         })}
         ${buttonTemplate({

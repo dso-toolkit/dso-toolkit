@@ -119,7 +119,7 @@ export const Verzoeken: StoryObj = {
                     variant: "primary",
                     label: "Volgende",
                     icon: { icon: "chevron-right" },
-                    iconMode: "after",
+                    iconAfter: true,
                   },
                 ],
                 asideButtons: [

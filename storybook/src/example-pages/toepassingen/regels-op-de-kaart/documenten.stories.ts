@@ -225,7 +225,7 @@ export const Documenten: StoryObj<DocumentenArgs> = {
                           variant: "secondary",
                           type: "button",
                           modifier: "dso-extra-small",
-                          iconMode: "after",
+                          iconAfter: true,
                         },
                         {
                           label: "Volgende",
@@ -233,7 +233,7 @@ export const Documenten: StoryObj<DocumentenArgs> = {
                           variant: "primary",
                           type: "button",
                           modifier: "dso-extra-small",
-                          iconMode: "after",
+                          iconAfter: true,
                         },
                       ],
                     })

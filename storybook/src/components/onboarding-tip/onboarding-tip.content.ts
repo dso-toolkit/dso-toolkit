@@ -32,7 +32,7 @@ export function richContent() {
             variant: "primary",
             onClick: () => null,
             icon: { icon: "chevron-right" },
-            iconMode: "after",
+            iconAfter: true,
           },
         ],
       })}`,

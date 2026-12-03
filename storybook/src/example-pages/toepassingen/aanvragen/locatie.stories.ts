@@ -66,7 +66,7 @@ export const Locatie: StoryObj = {
                   type: "submit",
                   variant: "primary",
                   icon: { icon: "chevron-right" },
-                  iconMode: "after",
+                  iconAfter: true,
                 },
               ],
             })}

@@ -39,7 +39,7 @@ export const MultiPage: FormButtonsStory = {
         icon: {
           icon: "chevron-right",
         },
-        iconMode: "after",
+        iconAfter: true,
         variant: "primary",
         label: "Volgende stap",
       },

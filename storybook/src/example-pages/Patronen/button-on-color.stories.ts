@@ -49,37 +49,37 @@ const renderSection = <T>(title: string, items: T[], template: (item: T) => Temp
 `;
 
 const primaryButtons: Button[] = [
-  { label: "Button", variant: "primary", type: "button", icon: { icon: "chevron-right" }, iconMode: "after" },
+  { label: "Button", variant: "primary", type: "button", icon: { icon: "chevron-right" }, iconAfter: true },
   {
     label: "Button",
     variant: "primary",
     type: "button",
     icon: { icon: "chevron-right" },
-    iconMode: "after",
+    iconAfter: true,
     disabled: true,
   },
 ];
 
 const secondaryButtons: Button[] = [
-  { label: "Button", variant: "secondary", type: "button", icon: { icon: "chevron-right" }, iconMode: "after" },
+  { label: "Button", variant: "secondary", type: "button", icon: { icon: "chevron-right" }, iconAfter: true },
   {
     label: "Button",
     variant: "secondary",
     type: "button",
     icon: { icon: "chevron-right" },
-    iconMode: "after",
+    iconAfter: true,
     disabled: true,
   },
 ];
 
 const tertiaryButtons: Button[] = [
-  { label: "Button", variant: "tertiary", type: "button", icon: { icon: "chevron-right" }, iconMode: "after" },
+  { label: "Button", variant: "tertiary", type: "button", icon: { icon: "chevron-right" }, iconAfter: true },
   {
     label: "Button",
     variant: "tertiary",
     type: "button",
     icon: { icon: "chevron-right" },
-    iconMode: "after",
+    iconAfter: true,
     disabled: true,
   },
 ];

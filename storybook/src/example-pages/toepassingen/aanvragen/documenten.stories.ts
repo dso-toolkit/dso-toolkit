@@ -148,7 +148,7 @@ export const Documenten: StoryObj = {
                   type: "submit",
                   variant: "secondary",
                   icon: { icon: "chevron-right" },
-                  iconMode: "after",
+                  iconAfter: true,
                 },
               ],
             })}

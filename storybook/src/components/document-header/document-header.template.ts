@@ -68,7 +68,7 @@ export function documentHeaderTemplate({
             icon: {
               icon: featuresOpen ? "chevron-up" : "chevron-down",
             },
-            iconMode: "after",
+            iconAfter: true,
           })}
           ${
             featuresOpen
