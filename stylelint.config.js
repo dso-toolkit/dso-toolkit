@@ -5,7 +5,7 @@ module.exports = {
   reportInvalidScopeDisables: true,
   reportDescriptionlessDisables: true,
   defaultSeverity: "error",
-  plugins: ["stylelint-use-logical-spec"],
+  plugins: ["stylelint-use-logical-spec", "./scripts/stylelint/no-root-media-queries.mjs"],
   rules: {
     // ex @infoprojects/stylelint-config-scss
     "no-descending-specificity": null,
@@ -17,5 +17,6 @@ module.exports = {
     },
     "liberty/use-logical-spec": "always",
     "no-invalid-position-declaration": null,
+    "local/no-root-media-queries": ["always", { severity: "warning" }],
   },
 };
