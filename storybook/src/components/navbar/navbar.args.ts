@@ -10,7 +10,6 @@ export interface NavbarArgs {
   items: NavbarItem[];
   modifier: string;
   open: boolean;
-  extensionType?: "expandable" | "action";
   extensionOpen?: boolean;
   extensionAnimation?: boolean;
   dsoExtensionToggle(event: NavBarToggleExtensionEvent): void;
