@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { html } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
 
@@ -26,7 +27,7 @@ export const formGroupStaticArgs: FormGroupStaticArgs = {
   edit: false,
   infoButtonLabel: "Toelichting bij veld",
   infoActive: false,
-  infoText: '<div class="dso-rich-content"><h5>Heading</h5><p>Rich text</p></div>',
+  infoText: "Deze kleur wordt gebruikt om het object op de kaart te tonen.",
   infoFixed: false,
   infoButtonHandler: fn(),
   infoCloseHandler: fn(),
@@ -65,6 +66,7 @@ export const formGroupStaticArgTypes: ArgTypes<FormGroupStaticArgs> = {
     },
   },
   infoText: {
+    description: "Platte tekst voor de toelichting. HTML wordt niet geïnterpreteerd.",
     control: {
       type: "text",
     },
@@ -99,7 +101,10 @@ export function formGroupStaticArgsMapper(a: FormGroupStaticArgs): FormGroupStat
             fixed: a.infoFixed,
             dsoClose: a.infoCloseHandler,
             closeLabel: `Sluit toelichting ${a.label}`,
-            content: a.infoText,
+            content: html`<div class="dso-rich-content">
+              <h5>Toelichting</h5>
+              <p>${a.infoText}</p>
+            </div>`,
           }
         : undefined,
   };
