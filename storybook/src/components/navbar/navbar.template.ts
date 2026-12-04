@@ -13,12 +13,21 @@ export function navbarTemplate({
   modifier,
   open,
   extension,
+  extensionType,
   extensionOpen,
   dsoExtensionToggle,
   extensionAnimation,
 }: Navbar) {
+  const actionExtension = extensionType === "action";
+
   return html`
-    <nav class="dso-navbar ${classMap({ "dso-open": !!open, "dso-has-navbar-extension": !!extension })}">
+    <nav
+      class="dso-navbar ${classMap({
+        "dso-open": !!open,
+        "dso-has-navbar-extension": !!extension && !actionExtension,
+        "dso-navbar-with-actions": !!extension && actionExtension,
+      })}"
+    >
       ${
         modifier === "main"
           ? html`
@@ -48,9 +57,10 @@ export function navbarTemplate({
           `,
         )}
       </ul>
+      ${when(extension && actionExtension, () => html`<div class="dso-navbar-extension-action">${extension}</div>`)}
     </nav>
     ${when(
-      extension,
+      extension && !actionExtension,
       () =>
         html`<div class="dso-navbar-extension ${classMap({ "dso-animate": !!extensionAnimation })}">
           <button

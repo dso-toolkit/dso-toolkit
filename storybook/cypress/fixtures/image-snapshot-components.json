@@ -175,7 +175,7 @@
   {
     "name": "navbar",
     "selector": ".dso-navbar",
-    "stories": ["primary", "secondary"],
+    "stories": ["primary", "secondary", "with-icon-button"],
     "type": "html-css"
   },
   {

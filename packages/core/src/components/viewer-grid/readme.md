@@ -34,11 +34,12 @@
 
 ## Slots
 
-| Slot        | Description                                                          |
-| ----------- | -------------------------------------------------------------------- |
-| `"legend"`  | An optional slot to place legend content in the map area.            |
-| `"map"`     | A slot for the map content displayed within the map area.            |
-| `"top-bar"` | An optional slot to place content above the main viewer grid layout. |
+| Slot               | Description                                                               |
+| ------------------ | ------------------------------------------------------------------------- |
+| `"legend"`         | An optional slot to place legend content in the map area.                 |
+| `"map"`            | A slot for the map content displayed within the map area.                 |
+| `"navbar-actions"` | Optional icon buttons displayed beside the tabs in the responsive navbar. |
+| `"top-bar"`        | An optional slot to place content above the main viewer grid layout.      |
 
 
 ----------------------------------------------

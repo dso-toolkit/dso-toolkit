@@ -5,6 +5,7 @@ export interface Navbar {
   modifier: string;
   open: boolean;
   extension?: TemplateResult | string;
+  extensionType?: "expandable" | "action";
   extensionOpen?: boolean;
   extensionAnimation?: boolean;
   dsoExtensionToggle?(event: NavBarToggleExtensionEvent): void;
