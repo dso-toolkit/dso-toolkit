@@ -79,8 +79,16 @@ describe("Autosuggest", () => {
   });
 
   it("ArrowDown should select first option", { browser: "!firefox" }, () => {
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated").then((c) => {
+      c.get(0).addEventListener("dsoChange", cy.stub().as("dsoChange"));
+    });
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    cy.get("@dsoChange").should("have.been.calledWithMatch", { detail: "rotterdam" });
+    cy.get("dso-autosuggest.hydrated")
+      .find("div[role='listbox']")
+      .should("be.visible")
+      .find("div[role='option']")
+      .should("have.length", 10);
     cy.realPress("ArrowDown");
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).should("have.attr", "aria-selected", "true");
   });
@@ -567,8 +575,12 @@ describe("Autosuggest", () => {
     });
 
     it("ArrowDown and ArrowUp skips group labels", () => {
-      cy.get("input").focus().type("groep");
-      cy.wait(200);
+      cy.get("dso-autosuggest.hydrated input").focus().type("groep");
+      cy.get("dso-autosuggest.hydrated")
+        .find("div[role='listbox']")
+        .should("be.visible")
+        .find("div[role='option']")
+        .should("have.length", 12);
       cy.realPress("ArrowDown");
       cy.realPress("ArrowDown");
       cy.realPress("ArrowDown");

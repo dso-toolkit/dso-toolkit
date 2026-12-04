@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * **BREAKING** Button: Remove "icon-only" werkvorm ([#3565](https://github.com/dso-toolkit/dso-toolkit/issues/3565))
 
 ### Task
+* Autosuggest: Flaky test(s) ([#3213](https://github.com/dso-toolkit/dso-toolkit/issues/3213))
 * Deploy: 404's op assets na overlappende CI-runs ([#4135](https://github.com/dso-toolkit/dso-toolkit/issues/4135))
 * Stylelint: Root media-queries verbieden ([#3749](https://github.com/dso-toolkit/dso-toolkit/issues/3749))
 
