@@ -38,6 +38,7 @@ export const config: Config = {
     {
       type: "dist-custom-elements",
       customElementsExportBehavior: "single-export-module",
+      externalRuntime: false,
       copy: [
         {
           src: "../scripts/custom-elements",

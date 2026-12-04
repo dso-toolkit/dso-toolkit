@@ -88,12 +88,6 @@ wijziging in een component veilig gereleased kan worden.
 - Wacht tot de CI/CD action klaar is.
 - Push daarna de tag `v67.0.0-ghi-2345.0`, of de tag voor de pre-release.
 
-Let op: Voor angular is een apart release proces nodig voor de branch release. NPM kan de branch release niet
-automatisch publiceren wanneer het geen `latest` tag heeft.
-
-- Build eerst angular workspace: `pnpm --filter angular-workspace build`
-- Voer vanuit de `angular-wordspace` folder een npm publish script uit: `npm publish --tag 67.0.0-ghi-2345.0`
-
 ### Tagging corrigeren na branch release
 
 - Na afloop van de CI/CD action moet de tagging in GitHub en npm weer worden rechtgezet.

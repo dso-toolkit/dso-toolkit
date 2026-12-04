@@ -96,3 +96,7 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   nx: true
+
+patchedDependencies:
+  # Remove when https://github.com/stenciljs/store/pull/761 is released.
+  "@stencil/store@2.2.5": patches/@stencil__store@2.2.5.patch
