@@ -74,13 +74,17 @@ describe("Date Picker", () => {
       .type("2024-01-01")
       .trigger("change");
 
-    cy.get("@dateChange").should("have.been.calledWithMatch", { detail: { value: "01-01-2024" } });
+    cy.get("@dateChange")
+      .should("have.been.calledOnce")
+      .and("have.been.calledWithMatch", { detail: { value: "01-01-2024" } });
 
     cy.get("@input").realClick().should("be.focused").realPress("{backspace}");
 
-    cy.get("@dateChange").should("have.been.calledWithMatch", {
-      detail: { value: "", valueAsDate: undefined, error: "invalid" },
-    });
+    cy.get("@dateChange")
+      .should("have.been.calledTwice")
+      .and("have.been.calledWithMatch", {
+        detail: { value: "", valueAsDate: undefined, error: "invalid" },
+      });
   });
 
   for (const { date, value, error } of [
@@ -98,7 +102,15 @@ describe("Date Picker", () => {
         .type(date)
         .trigger("change");
 
-      cy.get("@dateChange").should("have.been.calledWithMatch", { detail: { value, error } });
+      cy.get("@dateChange")
+        .should("have.been.calledOnce")
+        .and("have.been.calledWithMatch", { detail: { value, error } });
+
+      cy.get('dso-date-picker input[type="date"]').type("2024-01-01").trigger("change");
+
+      cy.get("@dateChange")
+        .should("have.been.calledTwice")
+        .and("have.been.calledWithMatch", { detail: { value: "01-01-2024", error: undefined } });
     });
   }
 
