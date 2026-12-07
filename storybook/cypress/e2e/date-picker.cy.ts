@@ -65,75 +65,42 @@ describe("Date Picker", () => {
       });
   });
 
-  it("should emit errors for invalid inputs", () => {
+  it("should emit an invalid error when a date segment is cleared", () => {
     cy.get("dso-date-picker.hydrated")
-      .invoke("attr", "min", "01-01-2024")
-      .invoke("attr", "max", "31-12-2025")
-      .get("dso-date-picker")
       .then(($datePicker) => $datePicker.on("dsoDateChange", cy.stub().as("dateChange")))
-      .get("dso-date-picker")
-
+      .get("dso-date-picker.hydrated")
       .find('input[type="date"]')
       .as("input")
       .type("2024-01-01")
-      .trigger("change")
-      .get("@dateChange")
-      .should("have.been.calledOnce")
-      .invoke("getCall", "0")
-      .its("args.0.detail.value")
-      .should("equal", "01-01-2024")
+      .trigger("change");
 
-      .get("@input")
-      .realClick()
-      .should("be.focused")
-      .realPress("{backspace}")
-      .get("@dateChange")
-      .should("have.been.calledTwice")
-      .invoke("getCall", "1")
-      .its("args.0.detail")
-      .as("detail")
-      .its("value")
-      .should("equal", "")
-      .get("@detail")
-      .its("valueAsDate")
-      .should("be.undefined")
-      .get("@detail")
-      .its("error")
-      .should("equal", "invalid")
+    cy.get("@dateChange").should("have.been.calledWithMatch", { detail: { value: "01-01-2024" } });
 
-      .get("@input")
-      .type("2028-01-01")
-      .trigger("change")
-      .get("@dateChange")
-      .should("have.been.calledThrice")
-      // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-      // Dit gaan we verder onderzoeken en oplossen in issue 3299.
-      // .invoke("getCall", "2")
-      // .its("args.0.detail.error")
-      // .should("equal", "max-range")
+    cy.get("@input").realClick().should("be.focused").realPress("{backspace}");
 
-      .get("@input")
-      .type("2024-01-01")
-      .trigger("change")
-      .get("@dateChange")
-      .should("have.property", "callCount", 4)
-      .get("@dateChange")
-      .invoke("getCall", "3")
-      .its("args.0.detail.value")
-      .should("equal", "01-01-2024")
-
-      .get("@input")
-      .type("2020-01-01")
-      .trigger("change")
-      .get("@dateChange")
-      .should("have.property", "callCount", 5)
-      .get("@dateChange");
-    // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-    // Dit gaan we verder onderzoeken en oplossen in issue 3299.
-    // .invoke("getCall", "4")
-    // .its("args.0.detail.error")
-    // .should("equal", "min-range");
+    cy.get("@dateChange").should("have.been.calledWithMatch", {
+      detail: { value: "", valueAsDate: undefined, error: "invalid" },
+    });
   });
+
+  for (const { date, value, error } of [
+    { date: "2020-01-01", value: "01-01-2020", error: "min-range" },
+    { date: "2028-01-01", value: "01-01-2028", error: "max-range" },
+  ]) {
+    it(`should emit ${error} for a date outside the allowed range`, () => {
+      cy.get("dso-date-picker.hydrated")
+        .invoke("attr", "min", "01-01-2024")
+        .invoke("attr", "max", "31-12-2025")
+        .then(($datePicker) => $datePicker.on("dsoDateChange", cy.stub().as("dateChange")))
+        .find('input[type="date"]')
+        .should("have.attr", "min", "2024-01-01")
+        .and("have.attr", "max", "2025-12-31")
+        .type(date)
+        .trigger("change");
+
+      cy.get("@dateChange").should("have.been.calledWithMatch", { detail: { value, error } });
+    });
+  }
 
   it("should have an invalid state", () => {
     cy.get("dso-date-picker")
