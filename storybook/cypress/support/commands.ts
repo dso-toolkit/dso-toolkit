@@ -54,8 +54,8 @@ Cypress.Commands.add("isWithinViewport", { prevSubject: "element" }, (subject) =
   const windowInnerWidth = Cypress.config(`viewportWidth`);
   const windowInnerHeight = Cypress.config(`viewportHeight`);
 
-  return cy.wrap(subject, { log: false }).should(([$element]) => {
-    const { top, right, bottom, left } = $element.getBoundingClientRect();
+  return cy.wrap(subject, { log: false }).should(([element]) => {
+    const { top, right, bottom, left } = element.getBoundingClientRect();
     expect(top, "top").to.be.within(0, windowInnerHeight);
     expect(right, "right").to.be.within(0, windowInnerWidth);
     expect(bottom, "bottom").to.be.within(0, windowInnerHeight);
