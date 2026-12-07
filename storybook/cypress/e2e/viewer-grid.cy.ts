@@ -67,7 +67,7 @@ describe("Viewer Grid", () => {
         cy.get('dso-icon-button[slot="navbar-actions"]').should(($action) => {
           const tabs = $tabs[0].getBoundingClientRect();
           const action = $action[0].getBoundingClientRect();
-          expect(action.top + action.height / 2).to.be.closeTo(tabs.top + tabs.height / 2, 1);
+          expect(action.bottom).to.be.closeTo(tabs.bottom, 1);
         });
       });
 
