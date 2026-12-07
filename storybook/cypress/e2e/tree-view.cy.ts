@@ -255,11 +255,17 @@ describe("Tree View", () => {
   });
 
   it('should mark search results with "Resultaat: " and focus them with the keyboard', () => {
-    cy.get("#treeViewSearchInput").realClick().should("be.focused");
-    cy.realPress(["b", "o", "u", "Enter"]);
+    cy.get("#treeViewSearchInput").realClick().should("be.focused").realType("bou");
 
-    cy.get("@tree-view").find('[data-item-id="item.1.1"]').should("have.class", "selected").as("first-result");
-    cy.get("@tree-view").find('[data-item-id="item.1.2"]').should("have.class", "selected").as("second-result");
+    cy.get("@tree-view").find("p.tree-content.selected").should("have.length", 5);
+    cy.get("@tree-view")
+      .find('[data-item-id="item.1.1"]')
+      .should("have.text", "Resultaat: bouwelementen")
+      .as("first-result");
+    cy.get("@tree-view")
+      .find('[data-item-id="item.1.2"]')
+      .should("have.text", "Resultaat: bouwonderdelen")
+      .as("second-result");
 
     cy.realPress(["Shift", "Tab"]);
     cy.get("@first-tree-item").should("have.focus");
