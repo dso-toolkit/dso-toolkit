@@ -40,7 +40,7 @@
     &.dso-navbar-with-actions {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
+      align-items: end;
       column-gap: units.$u1;
 
       > .dso-nav {
