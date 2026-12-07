@@ -20,11 +20,11 @@ export function formGroupStaticTemplate(formGroup: FormGroupStatic) {
   `;
 
   const editButton = formGroup.edit
-    ? iconButtonTemplate({
+    ? html` ${iconButtonTemplate({
         variant: "tertiary",
         label: "Edit",
         icon: "pencil",
-      })
+      })}`
     : nothing;
 
   return html`
@@ -37,7 +37,7 @@ export function formGroupStaticTemplate(formGroup: FormGroupStatic) {
         <span class="control-label" id=${labelId}>${formGroup.label}</span>
         ${info}
       </div>
-      <div class="dso-field-container">${formGroup.value}${formGroup.edit ? html` ${editButton}` : nothing}</div>
+      <div class="dso-field-container">${formGroup.value}${editButton}</div>
     </fieldset>
   `;
 }

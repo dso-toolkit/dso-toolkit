@@ -21,7 +21,7 @@ export interface FormGroupStaticArgs {
 }
 
 export const formGroupStaticArgs: FormGroupStaticArgs = {
-  id: "mijn-id",
+  id: "mijn-static",
   label: "Kleur van object",
   value: "rood",
   edit: false,

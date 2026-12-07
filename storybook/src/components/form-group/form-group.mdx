@@ -25,7 +25,9 @@ Als het formulier daarna weer geldig wordt gemaakt moet de `.dso-invalid` class 
 
 <Canvas of={Stories.Checkboxes} />
 
-Een checkbox group heeft als root element `fieldset.form-group.dso-checkboxes`, en geen `div.form-group`.
+Gebruik `fieldset.form-group.dso-checkboxes` voor de groep. Geef de zichtbare `span.control-label` een uniek `id` op de pagina en verwijs ernaar met `aria-labelledby` op de `fieldset`. Plaats de toelichting en eventuele toelichtingsknop naast de `span` in `.dso-label-container`, zodat alleen de labeltekst de groep benoemt.
+
+Gebruik `aria-describedby` op de `fieldset` voor de hulptekst, de vaste actieve toelichting of beide. Laat het attribuut weg als geen van beide aanwezig is. Gebruik `aria-errormessage` alleen als de groep ongeldig is en de foutmelding wordt getoond.
 
 ## Form Group: Confirm
 
@@ -76,7 +78,9 @@ Een Form Group "input" kan een Form Buttons als laatste child hebben. De knoppen
 
 <Canvas of={Stories.Radios} />
 
-Een radio group heeft als root element `fieldset.form-group.dso-radios`, en geen `div.form-group`.
+Gebruik `fieldset.form-group.dso-radios` voor de groep. Geef de zichtbare `span.control-label` een uniek `id` op de pagina en verwijs ernaar met `aria-labelledby` op de `fieldset`. Plaats de toelichting en eventuele toelichtingsknop naast de `span` in `.dso-label-container`, zodat alleen de labeltekst de groep benoemt.
+
+Gebruik `aria-describedby` op de `fieldset` voor de hulptekst, de vaste actieve toelichting of beide. Laat het attribuut weg als geen van beide aanwezig is. Gebruik `aria-errormessage` alleen als de groep ongeldig is en de foutmelding wordt getoond.
 
 ## Form Group: Search Bar
 
@@ -96,12 +100,20 @@ De Form Group heeft de class `.dso-select`.
 
 De Form Group heeft de class `.dso-static`. Gebruik deze werkvorm voor een vaste waarde tussen invoervelden, niet voor een volledig alleen-lezen overzicht. Gebruik voor zo'n overzicht een [Definition List](?path=/docs/html-css-definition-list--docs).
 
-Een zichtbare `span.control-label` met een uniek `id` benoemt de `fieldset` via `aria-labelledby`. De waarde blijft gewone tekst in `.dso-field-container`. Als `edit` actief is, krijgt het `fieldset` ook de class `.dso-edit` en staat de bewerkknop naast de waarde. Bij een vaste, actieve toelichting verwijst `aria-describedby` van het `fieldset` naar die toelichting. Een toelichting met toggle-knop wordt nooit als beschrijving van de groep gebruikt.
+Een zichtbare `span.control-label` met een uniek `id` op de pagina benoemt de `fieldset` via `aria-labelledby`. Plaats de toelichting en de eventuele toelichtingsknop naast de `span` in `.dso-label-container`, zodat alleen de labeltekst de groep benoemt. Bij een vaste, actieve toelichting verwijst `aria-describedby` op de `fieldset` naar die toelichting. Een toelichting met een toelichtingsknop wordt niet als groepsbeschrijving gebruikt.
+
+De waarde blijft gewone tekst in `.dso-field-container`. Als `edit` actief is, krijgt de `fieldset` ook de class `.dso-edit` en staat de bewerkknop naast de waarde.
 
 ```html
-<fieldset class="form-group dso-static" aria-labelledby="geslacht-label">
+<fieldset class="form-group dso-static" aria-labelledby="geslacht-label" aria-describedby="geslacht-info-text">
   <div class="dso-label-container">
     <span class="control-label" id="geslacht-label">Geslacht</span>
+    <dso-info id="geslacht-info-text" fixed active>
+      <div class="dso-rich-content">
+        <h5>Toelichting</h5>
+        <p>Dit gegeven komt uit uw aanvraag.</p>
+      </div>
+    </dso-info>
   </div>
   <div class="dso-field-container">Man</div>
 </fieldset>
