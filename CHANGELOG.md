@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * Tree View: Fix 2 e2e testen ([#3298](https://github.com/dso-toolkit/dso-toolkit/issues/3298))
 * Deploy: 404's op assets na overlappende CI-runs ([#4135](https://github.com/dso-toolkit/dso-toolkit/issues/4135))
 * Stylelint: Root media-queries verbieden ([#3749](https://github.com/dso-toolkit/dso-toolkit/issues/3749))
+* Date Picker: Fix e2e test ([#3299](https://github.com/dso-toolkit/dso-toolkit/issues/3299))
 
 ## 😶‍🌫️ Release 105.0.1 - 2026-11-30
 
