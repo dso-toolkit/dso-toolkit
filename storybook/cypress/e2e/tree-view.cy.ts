@@ -1,5 +1,3 @@
-import { TreeViewItem } from "@dso-toolkit/core";
-
 describe("Tree View", () => {
   function firstChildItem(subject: JQuery<HTMLElement>, label: string) {
     return cy.wrap(subject).parent().find("> ul > li > p.tree-content").first().should("have.text", label).as(label);
@@ -256,58 +254,43 @@ describe("Tree View", () => {
     cy.get("@bouwwerken").should("have.class", "active").should("have.attr", "aria-current", "true");
   });
 
-  it('should set selected class and "Resultaat: " on result item', () => {
-    cy.get("#treeViewSearchInput").realClick();
-    cy.realPress(["b", "o", "u", "Enter"]);
+  it('should mark search results with "Resultaat: " and focus them with the keyboard', () => {
+    cy.get("#treeViewSearchInput").realClick().should("be.focused").realType("bou");
+
+    cy.get("@tree-view").find("p.tree-content.selected").should("have.length", 5);
+    cy.get("@tree-view")
+      .find('[data-item-id="item.1.1"]')
+      .should("have.text", "Resultaat: bouwelementen")
+      .as("first-result");
+    cy.get("@tree-view")
+      .find('[data-item-id="item.1.2"]')
+      .should("have.text", "Resultaat: bouwonderdelen")
+      .as("second-result");
 
     cy.realPress(["Shift", "Tab"]);
+    cy.get("@first-tree-item").should("have.focus");
 
     cy.realPress("r");
-
-    cy.get("dso-tree-view.hydrated")
-      .get("@first-tree-item")
-      .then((subject) => firstChildItem(subject, "Resultaat: bouwelementen"))
-      // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-      // Dit gaan we verder onderzoeken en oplossen in issue 3298.
-      // .then(shouldHaveFocusAndTabIndex)
-      .find("span.sr-only")
-      .should("have.text", "Resultaat: ");
+    cy.get("@first-result").then(shouldHaveFocusAndTabIndex).find("span.sr-only").should("have.text", "Resultaat: ");
 
     cy.realPress("r");
-
-    cy.get("dso-tree-view.hydrated")
-      .get("@first-tree-item")
-      .then((subject) => firstChildItem(subject, "Resultaat: bouwelementen"))
-      .then((subject) => nextSiblingItem(subject, "Resultaat: bouwonderdelen"))
-      // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-      // Dit gaan we verder onderzoeken en oplossen in issue 3298.
-      // .then(shouldHaveFocusAndTabIndex)
-      .find("span.sr-only")
-      .should("have.text", "Resultaat: ");
+    cy.get("@second-result").then(shouldHaveFocusAndTabIndex).find("span.sr-only").should("have.text", "Resultaat: ");
   });
 
   it("should focus the item when focusItem() is called.", { viewportHeight: 300 }, () => {
-    cy.get("@tree-view")
-      .find('[data-item-id="item.1.2"]')
-      .prev()
-      .click()
-      .get("dso-tree-view.hydrated")
-      .then(($treeView: JQuery<HTMLDsoTreeViewElement>) =>
-        $treeView.get(0)?.focusItem([{ id: "item.1" }, { id: "item.1.2" }, { id: "item.1.2.10" }] as TreeViewItem[]),
+    cy.get("@tree-view").find('[data-item-id="item.1.2"]').prev().click();
+    cy.get("@tree-view").find('[data-item-id="item.1.2.10"]').should("be.visible").as("target-item");
+
+    cy.get<HTMLDsoTreeViewElement>("dso-tree-view.hydrated")
+      .then(([treeView]) =>
+        treeView!.focusItem([
+          { id: "item.1", label: "Bebouwde omgeving", hasItems: true },
+          { id: "item.1.2", label: "bouwonderdelen", hasItems: true },
+          { id: "item.1.2.10", label: "kamers", hasItems: false },
+        ]),
       )
-      // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-      // Deze gaan we verder onderzoeken en oplossen in issue 3298.
-      //.then((result) => expect(result).to.be.true)
-      .get("dso-tree-view.hydrated")
-      .get("@tree-view")
-      .find('[data-item-id="item.1.2.10"]')
-      // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-      // Deze gaan we verder onderzoeken en oplossen in issue 3298.
-      // .isWithinViewport()
-      .get("@tree-view")
-      .find('[data-item-id="item.1.2.10"]');
-    // Na de update naar Storybook 9 en Cypress 14 is deze assertion gaan falen.
-    // Deze gaan we verder onderzoeken en oplossen in issue 3298.
-    // .then(shouldHaveFocusAndTabIndex);
+      .should("equal", true);
+
+    cy.get("@target-item").then(shouldHaveFocusAndTabIndex).isWithinViewport();
   });
 });

@@ -39,8 +39,10 @@ declare global {
     interface Chainable {
       /**
        * Checks if element is within the viewport. Useful for scrollIntoView testing.
+       * Remeasures the element's position on each retry until the assertions pass or Cypress times out,
+       * allowing scrolling and layout to settle in CI.
        */
-      isWithinViewport(): Chainable<Element>;
+      isWithinViewport(): Chainable<JQuery<HTMLElement>>;
 
       /**
        * Executes cypress-axe checkA11y only after hydrated web-components exist in the Dom
@@ -50,18 +52,17 @@ declare global {
   }
 }
 
-Cypress.Commands.add("isWithinViewport", { prevSubject: true }, (subject) => {
+Cypress.Commands.add("isWithinViewport", { prevSubject: "element" }, (subject) => {
   const windowInnerWidth = Cypress.config(`viewportWidth`);
   const windowInnerHeight = Cypress.config(`viewportHeight`);
 
-  const rect = subject[0].getBoundingClientRect();
-
-  expect(rect.top).to.be.within(0, windowInnerHeight);
-  expect(rect.right).to.be.within(0, windowInnerWidth);
-  expect(rect.bottom).to.be.within(0, windowInnerHeight);
-  expect(rect.left).to.be.within(0, windowInnerWidth);
-
-  return subject;
+  return cy.wrap(subject, { log: false }).should(([element]) => {
+    const { top, right, bottom, left } = element.getBoundingClientRect();
+    expect(top, "top").to.be.within(0, windowInnerHeight);
+    expect(right, "right").to.be.within(0, windowInnerWidth);
+    expect(bottom, "bottom").to.be.within(0, windowInnerHeight);
+    expect(left, "left").to.be.within(0, windowInnerWidth);
+  });
 });
 
 // Automatically apply styles after visiting a new page
