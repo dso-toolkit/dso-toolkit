@@ -41,55 +41,66 @@
   }
 }
 
-@mixin calc-grid-column($index, $class, $type) {
+@mixin _grid-column($selector, $breakpoint) {
+  #{$selector} {
+    @if $breakpoint {
+      @media (min-width: $breakpoint) {
+        @content;
+      }
+    } @else {
+      @content;
+    }
+  }
+}
+
+@mixin calc-grid-column($index, $class, $type, $breakpoint: null) {
   @if ($type == width) and ($index > 0) {
-    .col-#{$class}-#{$index} {
+    @include _grid-column(".col-#{$class}-#{$index}", $breakpoint) {
       @include column-width($index);
     }
   }
 
   @if ($type == push) and ($index > 0) {
-    .col-#{$class}-push-#{$index} {
+    @include _grid-column(".col-#{$class}-push-#{$index}", $breakpoint) {
       inset-inline-start: math.percentage(math.div($index, css-grid-variables.$grid-columns));
     }
   }
 
   @if ($type == push) and ($index == 0) {
-    .col-#{$class}-push-0 {
+    @include _grid-column(".col-#{$class}-push-0", $breakpoint) {
       inset-inline-start: auto;
     }
   }
 
   @if ($type == pull) and ($index > 0) {
-    .col-#{$class}-pull-#{$index} {
+    @include _grid-column(".col-#{$class}-pull-#{$index}", $breakpoint) {
       inset-inline-end: math.percentage(math.div($index, css-grid-variables.$grid-columns));
     }
   }
 
   @if ($type == pull) and ($index == 0) {
-    .col-#{$class}-pull-0 {
+    @include _grid-column(".col-#{$class}-pull-0", $breakpoint) {
       inset-inline-end: auto;
     }
   }
 
   @if ($type == offset) {
-    .col-#{$class}-offset-#{$index} {
+    @include _grid-column(".col-#{$class}-offset-#{$index}", $breakpoint) {
       margin-inline-start: math.percentage(math.div($index, css-grid-variables.$grid-columns));
     }
   }
 }
 
-@mixin loop-grid-columns($columns, $class, $type) {
+@mixin loop-grid-columns($columns, $class, $type, $breakpoint: null) {
   @for $i from 0 through $columns {
-    @include calc-grid-column($i, $class, $type);
+    @include calc-grid-column($i, $class, $type, $breakpoint);
   }
 }
 
-@mixin make-grid($class) {
-  @include loop-grid-columns(css-grid-variables.$grid-columns, $class, width);
-  @include loop-grid-columns(css-grid-variables.$grid-columns, $class, pull);
-  @include loop-grid-columns(css-grid-variables.$grid-columns, $class, push);
-  @include loop-grid-columns(css-grid-variables.$grid-columns, $class, offset);
+@mixin make-grid($class, $breakpoint: null) {
+  @each $type in width, pull, push, offset {
+    @include loop-grid-columns(css-grid-variables.$grid-columns, $class, $type, $breakpoint);
+  }
 }
 
 @mixin container-fixed($gutter: css-grid-variables.$grid-gutter-width) {

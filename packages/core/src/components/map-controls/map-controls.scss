@@ -40,6 +40,13 @@
 
 .toggle-visibility-icon-button {
   display: none;
+
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
+    display: inline-block;
+    position: absolute;
+    inset-block-start: units.$u2;
+    inset-inline-end: calc(100% + core-map-controls-variables.$controls-inset);
+  }
 }
 
 .toggle-visibility-button {
@@ -48,10 +55,20 @@
   inset-block-start: core-map-controls-variables.$controls-inset;
 }
 
+button.toggle-visibility-button {
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
+    display: none;
+  }
+}
+
 .zoom-buttons {
   position: absolute;
   inset-inline-end: calc(100% + core-map-controls-variables.$controls-inset);
   inset-block-start: core-map-controls-variables.$controls-inset;
+
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
+    inset-block-start: units.$u9;
+  }
 }
 
 .close-button {
@@ -82,22 +99,5 @@ header {
     font-family: typography.$headings-font-family;
     line-height: 1;
     margin: 0;
-  }
-}
-
-@media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
-  button.toggle-visibility-button {
-    display: none;
-  }
-
-  .toggle-visibility-icon-button {
-    display: inline-block;
-    position: absolute;
-    inset-block-start: units.$u2;
-    inset-inline-end: calc(100% + core-map-controls-variables.$controls-inset);
-  }
-
-  .zoom-buttons {
-    inset-block-start: units.$u9;
   }
 }
