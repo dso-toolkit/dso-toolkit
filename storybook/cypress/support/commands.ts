@@ -39,6 +39,8 @@ declare global {
     interface Chainable {
       /**
        * Checks if element is within the viewport. Useful for scrollIntoView testing.
+       * Remeasures the element's position on each retry until the assertions pass or Cypress times out,
+       * allowing scrolling and layout to settle in CI.
        */
       isWithinViewport(): Chainable<JQuery<HTMLElement>>;
 

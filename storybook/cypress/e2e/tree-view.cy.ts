@@ -282,8 +282,8 @@ describe("Tree View", () => {
     cy.get("@tree-view").find('[data-item-id="item.1.2.10"]').should("be.visible").as("target-item");
 
     cy.get<HTMLDsoTreeViewElement>("dso-tree-view.hydrated")
-      .then(([$treeView]) =>
-        $treeView!.focusItem([
+      .then(([treeView]) =>
+        treeView!.focusItem([
           { id: "item.1", label: "Bebouwde omgeving", hasItems: true },
           { id: "item.1.2", label: "bouwonderdelen", hasItems: true },
           { id: "item.1.2.10", label: "kamers", hasItems: false },
