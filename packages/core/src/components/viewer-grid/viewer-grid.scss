@@ -338,6 +338,17 @@ slot[name="legend"] {
 
   .dso-navbar {
     padding-inline: units.$u2;
+
+    &.dso-navbar-with-actions {
+      @include navbar.nav-border-with-actions();
+
+      margin-inline: units.$u2;
+      padding-inline: 0;
+
+      > .dso-nav {
+        flex-wrap: wrap;
+      }
+    }
   }
 
   .dso-nav {

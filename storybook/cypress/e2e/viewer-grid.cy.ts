@@ -1,4 +1,5 @@
 const url = "http://localhost:45000/iframe.html?id=core-viewer-grid--viewer-grid";
+const urlWithNavbarActions = "http://localhost:45000/iframe.html?id=core-viewer-grid--with-navbar-actions";
 const urlOverlayClosed = `${url}&args=overlayOpen:false`;
 const urlOverlayOpened = `${url}&args=overlayOpen:true`;
 
@@ -50,6 +51,67 @@ describe("Viewer Grid", () => {
     cy.visit(urlOverlayOpened);
     cy.injectAxe();
     cy.dsoCheckA11y("dso-viewer-grid.hydrated");
+  });
+
+  it("should display consumer-provided navbar actions in tab view", () => {
+    cy.viewport(768, 600);
+    cy.visit(urlWithNavbarActions);
+
+    cy.injectAxe();
+    cy.dsoCheckA11y("dso-viewer-grid.hydrated");
+
+    cy.get("dso-viewer-grid.hydrated")
+      .shadow()
+      .find(".dso-navbar .dso-nav")
+      .then(($tabs) => {
+        cy.get('dso-icon-button[slot="navbar-actions"]').should(($action) => {
+          const tabs = $tabs[0].getBoundingClientRect();
+          const action = $action[0].getBoundingClientRect();
+          expect(action.bottom).to.be.closeTo(tabs.bottom, 1);
+        });
+      });
+
+    cy.get("dso-viewer-grid.hydrated")
+      .find('dso-icon-button[slot="navbar-actions"]')
+      .as("navbarAction")
+      .should("be.visible")
+      .and("have.attr", "label", "Printen")
+      .shadow()
+      .find("button")
+      .should("have.attr", "aria-label", "Printen");
+
+    const dsoClick = cy.stub();
+    cy.get("@navbarAction").then(($action) => {
+      $action[0].addEventListener("dsoClick", dsoClick);
+    });
+
+    cy.get("@navbarAction").shadow().find("button").focus().realPress("Enter");
+    cy.wrap(dsoClick).should("have.been.calledOnce");
+
+    cy.get("@navbarAction").shadow().find("button").click();
+    cy.wrap(dsoClick).should("have.been.calledTwice");
+  });
+
+  it("should keep consumer-provided navbar actions above the underline at narrow widths", () => {
+    cy.viewport(320, 600);
+    cy.visit(urlWithNavbarActions);
+
+    cy.get("dso-viewer-grid.hydrated")
+      .shadow()
+      .find(".dso-navbar-with-actions")
+      .should(($navbar) => {
+        expect($navbar).to.have.css("border-bottom-width", "1px");
+        expect($navbar.find(".dso-nav")).to.have.css("border-bottom-width", "0px");
+      })
+      .then(($navbar) => {
+        cy.get('dso-icon-button[slot="navbar-actions"]')
+          .should("be.visible")
+          .and(($action) => {
+            const navbar = $navbar[0].getBoundingClientRect();
+            const action = $action[0].getBoundingClientRect();
+            expect(navbar.right - action.right).to.be.closeTo(4, 0.5);
+          });
+      });
   });
 
   it("should show the viewer grid", () => {

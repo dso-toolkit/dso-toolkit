@@ -8,6 +8,30 @@
 @include navbar.root();
 
 .dso-navbar {
+  &.dso-navbar-with-actions {
+    @media screen and (min-width: media-query-breakpoints.$screen-md-min) {
+      @include navbar.nav-border-with-actions();
+
+      > .dso-navbar-header {
+        display: none;
+      }
+    }
+
+    @media screen and (max-width: media-query-breakpoints.$screen-sm-max) {
+      @media (min-width: media-query-breakpoints.$screen-sm-min) {
+        &.dso-open,
+        &:has(> .dso-nav-sub) {
+          @include navbar.nav-border-with-actions();
+        }
+      }
+
+      > .dso-nav-main {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+  }
+
   @media screen and (max-width: media-query-breakpoints.$screen-sm-max) {
     clear: inline-start;
 

@@ -19,6 +19,7 @@ export interface ViewerGrid {
   dsoDocumentPanelSizeChangeAnimationEnd?: (e: CustomEvent<ViewerGridChangeSizeAnimationEndEvent>) => void;
   dsoMainPanelToggle?: (e: CustomEvent<ViewerGridMainToggleEvent>) => void;
   topBar?: TemplateResult | string;
+  navbarActions?: TemplateResult | string;
   filterPanel?: TemplateResult | string;
   main: TemplateResult | string;
   map: TemplateResult | string;

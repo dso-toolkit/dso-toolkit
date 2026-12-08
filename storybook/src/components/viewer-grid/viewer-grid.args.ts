@@ -10,6 +10,7 @@ const panelSizes = ["small", "medium", "large"];
 
 export interface ViewerGridExample {
   topBar?: TemplateResult | string;
+  navbarActions?: TemplateResult | string;
   main: (mainExpanded: boolean) => TemplateResult;
   map: TemplateResult | string;
   documentPanel: TemplateResult | string;

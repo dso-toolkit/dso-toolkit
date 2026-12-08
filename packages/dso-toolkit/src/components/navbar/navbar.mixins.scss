@@ -36,6 +36,28 @@
         }
       }
     }
+
+    &.dso-navbar-with-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: units.$u1;
+
+      > .dso-nav {
+        inline-size: auto;
+        margin-block-start: 0;
+        grid-column: 1;
+      }
+
+      > .dso-navbar-extension-action {
+        display: flex;
+        align-items: center;
+        gap: units.$u1;
+        padding-inline-end: units.$u1 * 0.5;
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
   }
 
   .dso-nav {
@@ -113,4 +135,12 @@
 
 @mixin nav-border() {
   border-block-end: 1px solid colors.$grijs-20;
+}
+
+@mixin nav-border-with-actions() {
+  @include nav-border();
+
+  > .dso-nav {
+    border-block-end: 0;
+  }
 }

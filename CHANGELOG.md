@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Changed
+* Navbar: Icon button toevoegen ([#4019](https://github.com/dso-toolkit/dso-toolkit/issues/4019))
+
 ### Fixed
 * Header: Meer-knop is dikgedrukt, waardoor hij op een actief menu-item lijkt ([#4116](https://github.com/dso-toolkit/dso-toolkit/issues/4116))
 * Core: Stencil importwaarschuwing ([#4112](https://github.com/dso-toolkit/dso-toolkit/issues/4112))
