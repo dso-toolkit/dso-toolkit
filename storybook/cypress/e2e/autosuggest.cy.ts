@@ -1,3 +1,17 @@
+function getVisibleAutosuggestListbox() {
+  return cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+}
+
+function waitForAutosuggestOptions(count: number) {
+  getVisibleAutosuggestListbox().find("div[role='option']").should("have.length", count);
+}
+
+function observeAutosuggestChange() {
+  cy.get("dso-autosuggest.hydrated").then((c) => {
+    c.get(0).addEventListener("dsoChange", cy.stub().as("dsoChange"));
+  });
+}
+
 function waitForAutosuggestListboxLayout() {
   cy.get("dso-autosuggest.hydrated")
     .find(".listbox-container")
@@ -25,36 +39,36 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
     cy.dsoCheckA11y("dso-autosuggest.hydrated");
     cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    waitForAutosuggestOptions(10);
+    waitForAutosuggestListboxLayout();
     cy.dsoCheckA11y("dso-autosuggest.hydrated");
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").should("have.length", 10);
 
     // Take the entire page, otherwise the list of suggestions will not be snapped
     cy.matchImageSnapshot();
   });
 
   it("should regexp-escape suggestions", () => {
-    cy.get("input").focus().type("slopen (");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").should("have.length", 2);
+    observeAutosuggestChange();
+    cy.get("dso-autosuggest.hydrated input").focus().type("slopen (");
+    cy.get("@dsoChange").should("have.been.calledWithMatch", { detail: "slopen (" });
+    waitForAutosuggestOptions(2);
   });
 
   it("should have correct aria attributes", { browser: "!firefox" }, () => {
-    cy.get("input")
+    observeAutosuggestChange();
+    cy.get("dso-autosuggest.hydrated input")
       .should("have.attr", "aria-haspopup", "listbox")
       .should("have.attr", "aria-expanded", "false")
       .and("not.have.attr", "aria-controls");
 
-    cy.get("input")
+    cy.get("dso-autosuggest.hydrated input")
       .should("have.attr", "aria-autocomplete", "list")
       .should("have.attr", "autocomplete", "off")
       .should("have.attr", "aria-activedescendant", "")
       .realClick()
       .realType("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find(".listbox-container").should("be.visible");
+    cy.get("@dsoChange").should("have.been.calledWithMatch", { detail: "rotterdam" });
+    waitForAutosuggestOptions(10);
     cy.get("input").should("have.attr", "aria-expanded", "true");
     cy.dsoCheckA11y("dso-autosuggest.hydrated");
 
@@ -71,23 +85,24 @@ describe("Autosuggest", () => {
   });
 
   it("escape should hide suggestions", { browser: "!firefox" }, () => {
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    getVisibleAutosuggestListbox();
     cy.realPress("Escape");
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
   });
 
   it("ArrowDown should select first option", { browser: "!firefox" }, () => {
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
+    observeAutosuggestChange();
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    cy.get("@dsoChange").should("have.been.calledWithMatch", { detail: "rotterdam" });
+    waitForAutosuggestOptions(10);
     cy.realPress("ArrowDown");
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).should("have.attr", "aria-selected", "true");
   });
 
   it("ArrowUp should select last option", { browser: "!firefox" }, () => {
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    waitForAutosuggestOptions(10);
     cy.realPress("ArrowUp");
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(9).should("have.attr", "aria-selected", "true");
   });
@@ -96,8 +111,8 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").then((c) => {
       c.get(0).addEventListener("dsoSelect", cy.stub().as("dsoSelect"));
     });
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    waitForAutosuggestOptions(10);
     cy.realPress("ArrowDown");
     cy.realPress("ArrowDown");
     cy.realPress("ArrowDown");
@@ -107,9 +122,10 @@ describe("Autosuggest", () => {
   });
 
   it("mouse selects and deselects option", () => {
-    cy.get("input").realClick().realType("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).as("option").realHover();
+    observeAutosuggestChange();
+    cy.get("dso-autosuggest.hydrated input").realClick().realType("rotterdam");
+    cy.get("@dsoChange").should("have.been.calledWithMatch", { detail: "rotterdam" });
+    getVisibleAutosuggestListbox().find("div[role='option']").eq(0).as("option").realHover();
     cy.get("@option")
       .should("have.attr", "aria-selected", "true")
       .get("body")
@@ -122,17 +138,15 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").then((c) => {
       c.get(0).addEventListener("dsoSelect", cy.stub().as("selected"));
     });
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).trigger("mouseenter").click();
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    getVisibleAutosuggestListbox().find("div[role='option']").eq(0).trigger("mouseenter").click();
     cy.get("input").invoke("val").should("eq", "rotterdam");
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
     cy.get("@selected").should("have.been.calledOnce");
   });
 
   it("should mark terms in options", () => {
-    cy.get("input").focus().type("rot dam");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("rot dam");
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).find("mark").as("mark");
     cy.get("@mark").eq(0).should("contain", "Rot");
     cy.get("@mark").eq(1).should("contain", "dam");
@@ -141,14 +155,15 @@ describe("Autosuggest", () => {
   });
 
   it("should ignore space after terms while marking terms", () => {
-    cy.get("input").focus().type("u ");
-    cy.wait(200);
+    observeAutosuggestChange();
+    cy.get("dso-autosuggest.hydrated input").focus().type("u ");
+    cy.get("@dsoChange").should("have.been.calledWithMatch", { detail: "u " });
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).find("mark").eq(0).should("contain", "U");
   });
 
   it("should show type in options", () => {
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    waitForAutosuggestOptions(10);
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).should("not.contain", "adres in Rotterdam");
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(1).should("contain", "adres in Rotterdam");
   });
@@ -181,9 +196,8 @@ describe("Autosuggest", () => {
   });
 
   it("should show suggestions on focus by mouse with more than one result", () => {
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    waitForAutosuggestOptions(10);
     cy.get("body").click("bottomRight", { force: true });
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
     cy.get("input").click();
@@ -192,9 +206,8 @@ describe("Autosuggest", () => {
   });
 
   it("should not show suggestions on focus by mouse with one result", () => {
-    cy.get("input").focus().type("rotterdamse rijweg 15A");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdamse rijweg 15A");
+    waitForAutosuggestOptions(1);
     cy.get("body").click("bottomRight", { force: true });
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
     cy.get("input").click();
@@ -205,9 +218,10 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").then((c) => {
       c.get(0).addEventListener("dsoSelect", cy.stub().as("dsoSelect"));
     });
-    cy.get("input").focus().type("rot");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("rot");
+    getVisibleAutosuggestListbox();
     cy.realPress("Escape");
+    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
     cy.get("input").type("{enter}");
     cy.get("@dsoSelect").should("not.have.been.called");
   });
@@ -216,9 +230,8 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").then((c) => {
       c.get(0).addEventListener("dsoSearch", cy.stub().as("dsoSearch"));
     });
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).trigger("mouseenter").click();
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    getVisibleAutosuggestListbox().find("div[role='option']").eq(0).trigger("mouseenter").click();
     cy.get("@dsoSearch").should("not.have.been.called");
   });
 
@@ -226,11 +239,12 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").then((c) => {
       c.get(0).addEventListener("dsoSearch", cy.stub().as("dsoSearch"));
     });
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    waitForAutosuggestOptions(10);
     cy.realPress("ArrowDown");
     cy.realPress("ArrowDown");
     cy.realPress("ArrowDown");
+    cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(2).should("have.attr", "aria-selected", "true");
     cy.get("input").type("{enter}");
     cy.get("@dsoSearch").should("not.have.been.called");
   });
@@ -247,9 +261,9 @@ describe("Autosuggest", () => {
     cy.get("dso-autosuggest.hydrated").then((c) => {
       c.get(0).addEventListener("dsoSelect", cy.stub().as("selected"));
     });
-    cy.get("input").focus().type("rotterdam");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(3).trigger("mouseenter").click();
+    cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+    waitForAutosuggestOptions(10);
+    getVisibleAutosuggestListbox().find("div[role='option']").eq(3).trigger("mouseenter").click();
     cy.get("@selected").should("have.been.calledWithMatch", {
       detail: {
         type: "adres in Rotterdam",
@@ -261,19 +275,18 @@ describe("Autosuggest", () => {
 
   it("should show progress indicator when loading attribute is set", () => {
     cy.get("dso-autosuggest.hydrated").invoke("attr", "loading", true);
-    cy.get("input").focus().type("ams");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
+    cy.get("dso-autosuggest.hydrated input").focus().type("ams");
     cy.get("dso-autosuggest.hydrated").find("dso-progress-indicator").should("be.visible");
     cy.get("dso-autosuggest.hydrated").find("[aria-live='polite']").should("contain.text", "Een moment geduld.");
+    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
   });
 
   it("should remove progress indicator when loading attribute is removed", () => {
     cy.get("dso-autosuggest.hydrated").invoke("attr", "loading", true);
-    cy.get("input").focus().type("ams");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("ams");
+    cy.get("dso-autosuggest.hydrated").its("0.suggestions").should("have.length", 20);
+    cy.get("dso-autosuggest.hydrated").find("dso-progress-indicator").should("be.visible");
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
-    cy.get("dso-progress-indicator").should("be.visible");
     cy.get("dso-autosuggest.hydrated").invoke("attr", "loading", false);
     cy.get("dso-progress-indicator").should("not.exist");
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
@@ -282,9 +295,7 @@ describe("Autosuggest", () => {
   it("should show progress indicator with custom label when loadingLabel attribute is set", () => {
     cy.get("dso-autosuggest.hydrated").invoke("attr", "loading", true);
     cy.get("dso-autosuggest.hydrated").invoke("attr", "loading-label", "Patience");
-    cy.get("input").focus().type("ams");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
+    cy.get("dso-autosuggest.hydrated input").focus().type("ams");
     cy.get("dso-autosuggest.hydrated").find("dso-progress-indicator").should("be.visible");
     cy.get("dso-autosuggest.hydrated")
       .find("dso-progress-indicator")
@@ -292,6 +303,7 @@ describe("Autosuggest", () => {
       .find(".dso-progress-indicator-label")
       .should("be.visible")
       .contains("Patience");
+    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
   });
 
   it("should delay progress indicator when loadingDelayed is set", () => {
@@ -316,9 +328,8 @@ describe("Autosuggest", () => {
   });
 
   it("should show not found text in Dutch when no results are found", () => {
-    cy.get("input").focus().type("akjehfowef");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    cy.get("dso-autosuggest.hydrated input").focus().type("akjehfowef");
+    getVisibleAutosuggestListbox();
     cy.get("dso-autosuggest.hydrated")
       .find("div[role='listbox'] div span mark")
       .should("be.visible")
@@ -333,9 +344,8 @@ describe("Autosuggest", () => {
 
   it("should show not found text in English when no results are found", () => {
     cy.visit("http://localhost:45000/iframe.html?id=core-autosuggest--example&globals=locale:en");
-    cy.get("input").focus().type("akjehfowef");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    cy.get("dso-autosuggest.hydrated input").focus().type("akjehfowef");
+    getVisibleAutosuggestListbox();
     cy.get("dso-autosuggest.hydrated")
       .find("div[role='listbox'] div span mark")
       .should("be.visible")
@@ -349,8 +359,7 @@ describe("Autosuggest", () => {
   });
 
   it("should escape special characters (only once)", () => {
-    cy.get("input").focus().type("'hardee");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("'hardee");
     cy.get("dso-autosuggest.hydrated")
       .find("div[role='listbox'] div span mark")
       .should("be.visible")
@@ -359,9 +368,8 @@ describe("Autosuggest", () => {
 
   it("should show custom not found text when notFoundLabel attribute is set and no results are found", () => {
     cy.get("dso-autosuggest.hydrated").invoke("attr", "not-found-label", "Er zijn geen resultaten gevonden.");
-    cy.get("input").focus().type("akjehfowef");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+    cy.get("dso-autosuggest.hydrated input").focus().type("akjehfowef");
+    getVisibleAutosuggestListbox();
     cy.get("dso-autosuggest.hydrated")
       .find("div[role='listbox'] div span")
       .should("be.visible")
@@ -369,17 +377,13 @@ describe("Autosuggest", () => {
   });
 
   it("should hide listbox when there is no input value", () => {
-    cy.get("input").focus().type("akjehfowef");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
-    cy.get("input").focus().clear();
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("akjehfowef");
+    getVisibleAutosuggestListbox().find("mark").should("have.text", "akjehfowef");
+    cy.get("dso-autosuggest.hydrated input").focus().clear();
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
-    cy.get("input").focus().type("ams");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
-    cy.get("input").focus().clear();
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("ams");
+    getVisibleAutosuggestListbox().find("div[role='option']").first().should("contain", "Amsterdam");
+    cy.get("dso-autosuggest.hydrated input").focus().clear();
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
   });
 
@@ -408,8 +412,7 @@ describe("Autosuggest", () => {
   });
 
   it("should include type and extras in the accessible name of an option", () => {
-    cy.get("input").focus().type("omgevingsplan groningen");
-    cy.wait(200);
+    cy.get("dso-autosuggest.hydrated input").focus().type("omgevingsplan groningen");
     cy.get("dso-autosuggest.hydrated").find("div[role='option']").first().should("not.have.attr", "aria-label");
     cy.get("dso-autosuggest.hydrated")
       .find("div[role='option']")
@@ -424,10 +427,8 @@ describe("Autosuggest", () => {
   it("should mark suggestion based on consumer provided AutosuggestMarkItems", () => {
     cy.visit("http://localhost:45000/iframe.html?id=core-autosuggest--with-provided-mark-function");
 
-    cy.get("input").focus().type("gro");
-    cy.wait(200);
-    cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
-    cy.get("dso-autosuggest.hydrated").find("div[role='option']").should("have.length", 2);
+    cy.get("dso-autosuggest.hydrated input").focus().type("gro");
+    waitForAutosuggestOptions(2);
 
     cy.get("dso-autosuggest.hydrated")
       .find("div[role='option'] .suggestion-row .value")
@@ -496,8 +497,7 @@ describe("Autosuggest", () => {
 
   it("should limit the block-size of the listbox-container to the available block-size within viewport", () => {
     cy.viewport(1000, 338);
-    cy.wait(200);
-    cy.get("input").focus().type("sugg");
+    cy.get("dso-autosuggest.hydrated input").focus().type("sugg");
     waitForAutosuggestListboxLayout();
     cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
     cy.matchImageSnapshot();
@@ -514,19 +514,15 @@ describe("Autosuggest", () => {
         cy.stub(win.Event.prototype, "stopPropagation");
       });
 
-      cy.get("input").focus().type("rotterdam");
-      cy.wait(200);
-
-      cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).trigger("mouseenter").realClick();
+      cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+      getVisibleAutosuggestListbox().find("div[role='option']").eq(0).trigger("mouseenter").realClick();
 
       cy.get("@documentClick").should("have.been.called");
     });
 
     it("option click should not propagate to document (regression for click-through bug)", () => {
-      cy.get("input").focus().type("rotterdam");
-      cy.wait(200);
-
-      cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).trigger("mouseenter").click();
+      cy.get("dso-autosuggest.hydrated input").focus().type("rotterdam");
+      getVisibleAutosuggestListbox().find("div[role='option']").eq(0).trigger("mouseenter").click();
 
       cy.get("@documentClick").should("not.have.been.called");
     });
@@ -553,22 +549,22 @@ describe("Autosuggest", () => {
     });
 
     it("ArrowDown selects first option", { browser: "!firefox" }, () => {
-      cy.get("input").focus().type("groep");
-      cy.wait(200);
+      cy.get("dso-autosuggest.hydrated input").focus().type("groep");
+      waitForAutosuggestOptions(12);
       cy.realPress("ArrowDown");
       cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(0).should("have.attr", "aria-selected", "true");
     });
 
     it("ArrowUp selects last option", { browser: "!firefox" }, () => {
-      cy.get("input").focus().type("groep");
-      cy.wait(200);
+      cy.get("dso-autosuggest.hydrated input").focus().type("groep");
+      waitForAutosuggestOptions(12);
       cy.realPress("ArrowUp");
       cy.get("dso-autosuggest.hydrated").find("div[role='option']").eq(11).should("have.attr", "aria-selected", "true");
     });
 
     it("ArrowDown and ArrowUp skips group labels", () => {
-      cy.get("input").focus().type("groep");
-      cy.wait(200);
+      cy.get("dso-autosuggest.hydrated input").focus().type("groep");
+      waitForAutosuggestOptions(12);
       cy.realPress("ArrowDown");
       cy.realPress("ArrowDown");
       cy.realPress("ArrowDown");
@@ -586,8 +582,7 @@ describe("Autosuggest", () => {
 
     it("should close suggestions when focus leaves the text input via Tab", { browser: "!firefox" }, () => {
       cy.get("dso-autosuggest.hydrated input").focus().type("ro");
-      cy.wait(200);
-      cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
+      waitForAutosuggestOptions(12);
 
       cy.realPress("Tab");
       cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
@@ -595,7 +590,7 @@ describe("Autosuggest", () => {
 
     it("should reopen suggestions when focus returns to the text input", { browser: "!firefox" }, () => {
       cy.get("dso-autosuggest.hydrated input").focus().type("ro");
-      cy.wait(200);
+      waitForAutosuggestOptions(12);
       cy.realPress("Tab");
       cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
 
@@ -608,7 +603,7 @@ describe("Autosuggest", () => {
       { browser: "!firefox" },
       () => {
         cy.get("dso-autosuggest.hydrated input").focus().type("ro");
-        cy.wait(200);
+        waitForAutosuggestOptions(12);
 
         cy.realPress("Tab");
         cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("not.exist");
