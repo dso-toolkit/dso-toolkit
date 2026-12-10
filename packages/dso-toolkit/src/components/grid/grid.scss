@@ -116,15 +116,6 @@ dso-hero-image + .row {
 @include css-grid-mixins.make-grid-columns();
 
 @include css-grid-mixins.make-grid(xs);
-
-@media (min-width: media-query-breakpoints.$screen-sm-min) {
-  @include css-grid-mixins.make-grid(sm);
-}
-
-@media (min-width: media-query-breakpoints.$screen-md-min) {
-  @include css-grid-mixins.make-grid(md);
-}
-
-@media (min-width: media-query-breakpoints.$screen-lg-min) {
-  @include css-grid-mixins.make-grid(lg);
-}
+@include css-grid-mixins.make-grid(sm, media-query-breakpoints.$screen-sm-min);
+@include css-grid-mixins.make-grid(md, media-query-breakpoints.$screen-md-min);
+@include css-grid-mixins.make-grid(lg, media-query-breakpoints.$screen-lg-min);

@@ -5,124 +5,140 @@
 @use "../link";
 @use "./navbar.variables.scss" as navbar;
 
-@mixin root() {
+@mixin declarations-below-screen($max-width) {
+  @if not $max-width {
+    @content;
+  } @else {
+    @media screen and (max-width: #{$max-width}) {
+      @content;
+    }
+  }
+}
+
+@mixin root($max-width: null) {
   .dso-navbar {
-    min-block-size: units.$u4;
+    @include declarations-below-screen($max-width) {
+      min-block-size: units.$u4;
 
-    .dso-navbar-header {
-      float: inline-start;
-    }
-
-    .dso-navbar-toggle {
-      border-radius: 4px;
-      min-inline-size: auto;
-      padding-block: #{units.$padding-base-block - 1};
-      padding-inline: 0;
-
-      dso-icon {
-        margin-inline-start: units.$u1;
-        margin-inline-end: units.$u1;
+      .dso-navbar-header {
+        float: inline-start;
       }
 
-      @media screen and (min-width: media-query-breakpoints.$screen-md-min) {
-        display: none;
-      }
-    }
+      .dso-navbar-toggle {
+        border-radius: 4px;
+        min-inline-size: auto;
+        padding-block: #{units.$padding-base-block - 1};
+        padding-inline: 0;
 
-    &.dso-has-navbar-extension {
-      .dso-nav {
-        > li:last-child {
-          margin-inline-end: 8rem;
+        dso-icon {
+          margin-inline-start: units.$u1;
+          margin-inline-end: units.$u1;
+        }
+
+        @media screen and (min-width: media-query-breakpoints.$screen-md-min) {
+          display: none;
+        }
+      }
+
+      &.dso-has-navbar-extension {
+        .dso-nav {
+          > li:last-child {
+            margin-inline-end: 8rem;
+          }
         }
       }
     }
 
-    &.dso-navbar-with-actions {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      column-gap: units.$u1;
+    @include declarations-below-screen($max-width) {
+      &.dso-navbar-with-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        column-gap: units.$u1;
 
-      > .dso-nav {
-        inline-size: auto;
-        margin-block-start: 0;
-        grid-column: 1;
-      }
+        > .dso-nav {
+          inline-size: auto;
+          margin-block-start: 0;
+          grid-column: 1;
+        }
 
-      > .dso-navbar-extension-action {
-        display: flex;
-        align-items: center;
-        gap: units.$u1;
-        padding-inline-end: units.$u1 * 0.5;
-        grid-column: 2;
-        grid-row: 1;
+        > .dso-navbar-extension-action {
+          display: flex;
+          align-items: center;
+          gap: units.$u1;
+          padding-inline-end: units.$u1 * 0.5;
+          grid-column: 2;
+          grid-row: 1;
+        }
       }
     }
   }
 
   .dso-nav {
-    list-style: none;
-    margin-block-end: 0;
-    padding-inline-start: 0;
+    @include declarations-below-screen($max-width) {
+      list-style: none;
+      margin-block-end: 0;
+      padding-inline-start: 0;
 
-    > li {
-      > button {
-        border: 0;
-        background-color: transparent;
-      }
-
-      > a,
-      > button {
-        display: block;
-
-        &,
-        &:hover,
-        &:focus,
-        &:visited {
-          color: colors.$bosgroen;
-        }
-      }
-
-      &.dso-active,
-      &.is-active {
-        > a,
-        > button {
-          @include nav-item-border(navbar.$selected-color);
-
-          font-weight: bold;
-        }
-      }
-    }
-
-    &.dso-nav-main {
       > li {
-        display: inline-block;
+        > button {
+          border: 0;
+          background-color: transparent;
+        }
 
         > a,
         > button {
-          @include link.reverse();
+          display: block;
 
-          font-size: 1.25em;
-          line-height: 1;
-          margin-block-start: units.$u1;
-          padding-block: units.$u1 #{units.$u1 - 1px};
-          padding-inline: units.$u2;
+          &,
+          &:hover,
+          &:focus,
+          &:visited {
+            color: colors.$bosgroen;
+          }
+        }
+
+        &.dso-active,
+        &.is-active {
+          > a,
+          > button {
+            @include nav-item-border(navbar.$selected-color);
+
+            font-weight: bold;
+          }
         }
       }
-    }
 
-    &.dso-nav-sub {
-      > li {
-        display: inline-block;
+      &.dso-nav-main {
+        > li {
+          display: inline-block;
 
-        > a,
-        > button {
-          @include link.reverse();
+          > a,
+          > button {
+            @include link.reverse();
 
-          font-size: typography.$font-size-base;
-          margin-block-start: (units.$u1 * 0.5);
-          padding-block: (units.$u1 * 0.5) #{units.$u1 * 0.5 - 1px};
-          padding-inline: units.$u1;
+            font-size: 1.25em;
+            line-height: 1;
+            margin-block-start: units.$u1;
+            padding-block: units.$u1 #{units.$u1 - 1px};
+            padding-inline: units.$u2;
+          }
+        }
+      }
+
+      &.dso-nav-sub {
+        > li {
+          display: inline-block;
+
+          > a,
+          > button {
+            @include link.reverse();
+
+            font-size: typography.$font-size-base;
+            margin-block-start: (units.$u1 * 0.5);
+            padding-block: (units.$u1 * 0.5) #{units.$u1 * 0.5 - 1px};
+            padding-inline: units.$u1;
+          }
         }
       }
     }

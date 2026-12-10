@@ -11,6 +11,21 @@
 
 @use "viewer-grid.variables" as core-viewer-grid-variables;
 
+$desktop-panels-min: media-query-breakpoints.$screen-md-min + units.$u5;
+$mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
+
+@mixin not-print {
+  :host(:not([print])) {
+    @content;
+  }
+}
+
+@mixin filter-open-main-panel {
+  :host(:not([print])[filter-panel-open]) .dso-main-panel {
+    @content;
+  }
+}
+
 @include utilities.box-sizing();
 
 :host {
@@ -27,7 +42,7 @@
   }
 }
 
-:host(:not([print])) {
+@include not-print() {
   display: flex;
   flex-direction: column;
   block-size: 100dvh;
@@ -255,44 +270,56 @@ slot[name="legend"] {
   }
 }
 
-@media screen and (min-width: #{media-query-breakpoints.$screen-md-min + units.$u5}) {
-  :host(:not([print])[main-size="small"]) .dso-main-panel {
+:host(:not([print])[main-size="small"]) .dso-main-panel {
+  @media screen and (min-width: $desktop-panels-min) {
     flex-basis: core-viewer-grid-variables.$main-panel-small;
     min-inline-size: 0;
     max-inline-size: core-viewer-grid-variables.$main-panel-small;
   }
+}
 
-  :host(:not([print])[main-size="medium"]) .dso-main-panel {
+:host(:not([print])[main-size="medium"]) .dso-main-panel {
+  @media screen and (min-width: $desktop-panels-min) {
     flex-basis: core-viewer-grid-variables.$main-panel-medium;
     min-inline-size: core-viewer-grid-variables.$main-panel-small;
     max-inline-size: core-viewer-grid-variables.$main-panel-medium;
   }
+}
 
-  :host(:not([print])[main-size="large"]) .dso-main-panel {
+:host(:not([print])[main-size="large"]) .dso-main-panel {
+  @media screen and (min-width: $desktop-panels-min) {
     flex-basis: core-viewer-grid-variables.$main-panel-large;
     min-inline-size: core-viewer-grid-variables.$main-panel-large-min;
     max-inline-size: core-viewer-grid-variables.$main-panel-large-max;
   }
+}
 
-  :host(:not([print])[document-panel-size="small"]) .dso-document-panel {
+:host(:not([print])[document-panel-size="small"]) .dso-document-panel {
+  @media screen and (min-width: $desktop-panels-min) {
     flex-basis: core-viewer-grid-variables.$document-panel-small;
     min-inline-size: core-viewer-grid-variables.$document-panel-small-min;
     max-inline-size: core-viewer-grid-variables.$document-panel-small-max;
   }
+}
 
-  :host(:not([print])[document-panel-size="medium"]) .dso-document-panel {
+:host(:not([print])[document-panel-size="medium"]) .dso-document-panel {
+  @media screen and (min-width: $desktop-panels-min) {
     flex-basis: core-viewer-grid-variables.$document-panel-medium;
     min-inline-size: core-viewer-grid-variables.$document-panel-medium-min;
     max-inline-size: core-viewer-grid-variables.$document-panel-medium-max;
   }
+}
 
-  :host(:not([print])[document-panel-size="large"]) .dso-document-panel {
+:host(:not([print])[document-panel-size="large"]) .dso-document-panel {
+  @media screen and (min-width: $desktop-panels-min) {
     flex-basis: core-viewer-grid-variables.$document-panel-large;
     min-inline-size: core-viewer-grid-variables.$document-panel-large-min;
     max-inline-size: core-viewer-grid-variables.$document-panel-large-max;
   }
+}
 
-  :host(:not([print])) {
+@include not-print() {
+  @media screen and (min-width: $desktop-panels-min) {
     .dso-main-panel.compact,
     .dso-main-panel.expanded {
       flex-basis: unset;
@@ -319,24 +346,26 @@ slot[name="legend"] {
       box-shadow: -2px 0 5px colors.$grijs-60;
     }
   }
+}
 
-  @media screen and (max-width: #{media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99}) {
-    :host(:not([print])[filter-panel-open]) .dso-main-panel {
-      margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
-      max-inline-size: calc(100vw - #{core-viewer-grid-variables.$filter-panel-max-inline-size});
-    }
-
-    :host(:not([print])) .filter-panel {
-      inline-size: core-viewer-grid-variables.$filter-panel-max-inline-size;
-      inset-inline-start: -(core-viewer-grid-variables.$filter-panel-max-inline-size);
-    }
+@include filter-open-main-panel() {
+  @media screen and (min-width: $desktop-panels-min) and (max-width: $mobile-max) {
+    margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
+    max-inline-size: calc(100vw - #{core-viewer-grid-variables.$filter-panel-max-inline-size});
   }
 }
 
-@media screen and (max-width: #{media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99}) {
-  @include navbar.root();
+:host(:not([print])) .filter-panel {
+  @media screen and (min-width: $desktop-panels-min) and (max-width: $mobile-max) {
+    inline-size: core-viewer-grid-variables.$filter-panel-max-inline-size;
+    inset-inline-start: -(core-viewer-grid-variables.$filter-panel-max-inline-size);
+  }
+}
 
-  .dso-navbar {
+@include navbar.root($mobile-max);
+
+.dso-navbar {
+  @media screen and (max-width: $mobile-max) {
     padding-inline: units.$u2;
 
     &.dso-navbar-with-actions {
@@ -350,8 +379,10 @@ slot[name="legend"] {
       }
     }
   }
+}
 
-  .dso-nav {
+.dso-nav {
+  @media screen and (max-width: $mobile-max) {
     @include navbar.nav-border();
 
     display: flex;
@@ -359,14 +390,18 @@ slot[name="legend"] {
     margin-block-start: 0;
     inline-size: calc(100vw - units.$u4);
   }
+}
 
-  .dso-tertiary {
+.dso-tertiary {
+  @media screen and (max-width: $mobile-max) {
     @include button.tertiary($modifiers: false);
 
     font-weight: 300;
   }
+}
 
-  :host(:not([print])) {
+@include not-print() {
+  @media screen and (max-width: $mobile-max) {
     .viewer-grid-columns {
       flex-direction: column;
     }
@@ -407,11 +442,9 @@ slot[name="legend"] {
   }
 }
 
-@media screen and (min-width: #{media-query-breakpoints.$screen-md-min}) {
-  :host(:not([print])[filter-panel-open]) {
-    .dso-main-panel {
-      margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
-    }
+@include filter-open-main-panel() {
+  @media screen and (min-width: #{media-query-breakpoints.$screen-md-min}) {
+    margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
   }
 }
 

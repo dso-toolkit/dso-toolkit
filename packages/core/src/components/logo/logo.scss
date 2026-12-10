@@ -103,6 +103,10 @@
     block-size: 28cqb;
     font-size: 25cqb;
   }
+
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-min) {
+    transform: rotate(3deg) translateY(-7px);
+  }
 }
 
 .inner {
@@ -117,9 +121,9 @@
   fill: #80bc00;
 }
 
-@media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
-  // if the logo has a label, hide the wordmark on smaller screens and replace it with the label
-  :host([label]) {
+// if the logo has a label, hide the wordmark on smaller screens and replace it with the label
+:host([label]) {
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     grid-template-areas: "target label";
     grid-template-columns: max-content minmax(130px, max-content);
 
@@ -137,16 +141,12 @@
       overflow-wrap: normal;
     }
   }
+}
 
-  :host([logo-url][ribbon]) {
+:host([logo-url][ribbon]) {
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     .logo-label-url + .logo-ribbon {
       grid-area: label;
     }
-  }
-}
-
-@media screen and (max-width: media-query-breakpoints.$screen-xs-min) {
-  .logo-ribbon {
-    transform: rotate(3deg) translateY(-7px);
   }
 }

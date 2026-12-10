@@ -57,10 +57,8 @@
       inline-size: auto;
     }
   }
-}
 
-@media screen and (min-width: #{media-query-breakpoints.$screen-xs-min + 1}) {
-  .dso-context-wrapper {
+  @media screen and (min-width: #{media-query-breakpoints.$screen-xs-min + 1}) {
     .dso-context-container {
       .dso-context-select {
         label {
@@ -69,10 +67,8 @@
       }
     }
   }
-}
 
-@media screen and (max-width: media-query-breakpoints.$screen-xs-min) {
-  .dso-context-wrapper {
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-min) {
     .dso-context-container {
       flex-basis: 100%;
 

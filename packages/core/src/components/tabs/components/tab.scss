@@ -15,14 +15,14 @@
   border-color: tab-variables.$color;
   // Make the list-items overlay the bottom border
   margin-block-end: -1px;
-}
 
-@media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
-  :host {
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     margin-block: 10px;
   }
+}
 
-  :host(:first-child) {
+:host(:first-child) {
+  @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     margin-block-start: 0;
   }
 }
