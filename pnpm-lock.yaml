@@ -198,6 +198,9 @@ catalogs:
     '@angular/common':
       specifier: ^22.3.3
       version: 22.3.3
+    '@angular/compiler':
+      specifier: ^22.3.3
+      version: 22.3.3
     '@angular/core':
       specifier: ^22.3.3
       version: 22.3.3
@@ -508,6 +511,10 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@24.19.4)(jsdom@25.0.1(supports-color@10.2.2))(vite@8.4.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.0))
+    devDependencies:
+      '@angular/compiler':
+        specifier: catalog:angular
+        version: 22.3.3
 
   packages/core:
     dependencies:

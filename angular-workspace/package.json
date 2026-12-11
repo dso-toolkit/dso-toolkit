@@ -25,5 +25,8 @@
   },
   "nx": {
     "includedScripts": []
+  },
+  "devDependencies": {
+    "@angular/compiler": "catalog:angular"
   }
 }
