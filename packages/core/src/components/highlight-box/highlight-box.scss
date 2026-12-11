@@ -87,11 +87,11 @@
   inline-size: calc(100% + #{units.$u4});
   max-inline-size: unset !important;
 
-  @container (min-width: 360px) and (max-width: 470px) {
+  @container (min-inline-size: 360px) and (max-inline-size: 470px) {
     aspect-ratio: 3 / 1;
   }
 
-  @container (min-width: 471px) {
+  @container (min-inline-size: 471px) {
     aspect-ratio: 3.5 / 1;
   }
 }

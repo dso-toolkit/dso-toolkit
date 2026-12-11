@@ -9,7 +9,6 @@ const preview: Preview = {
   globalTypes: {
     locale: {
       description: "Internationalization locale",
-      defaultValue: "nl",
       toolbar: {
         icon: "globe",
         items: [
@@ -31,12 +30,6 @@ const preview: Preview = {
       root: "#dt-i18n-decorator-container", // default: #root
       removeEmptyComments: true, // default: false
       removeComments: /\?.*/, // default: false
-    },
-    options: {
-      storySort: {
-        method: "alphabetically",
-        order: ["HTML|CSS", "Core", "Patronen", "Voor developers", ["Web Components"]],
-      },
     },
     docs: {
       codePanel: true,

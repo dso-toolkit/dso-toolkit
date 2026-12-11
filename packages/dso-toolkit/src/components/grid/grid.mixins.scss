@@ -6,15 +6,15 @@
 @use "grid.variables" as css-grid-variables;
 
 @mixin full-width-row($gutter: 0) {
-  margin-inline-start: calc(50% - 50vw);
-  margin-inline-end: calc(50% - 50vw);
+  margin-inline-start: calc(50% - 50vi);
+  margin-inline-end: calc(50% - 50vi);
 
   @if ($gutter > 0) {
-    padding-inline-start: calc(50vw - 50% - #{math.ceil($gutter * 0.5)});
-    padding-inline-end: calc(50vw - 50% - #{math.floor($gutter * 0.5)});
+    padding-inline-start: calc(50vi - 50% - #{math.ceil($gutter * 0.5)});
+    padding-inline-end: calc(50vi - 50% - #{math.floor($gutter * 0.5)});
   } @else {
-    padding-inline-start: calc(50vw - 50%);
-    padding-inline-end: calc(50vw - 50%);
+    padding-inline-start: calc(50vi - 50%);
+    padding-inline-end: calc(50vi - 50%);
   }
 }
 

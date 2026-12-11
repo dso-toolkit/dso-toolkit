@@ -71,7 +71,7 @@
   }
 
   .dso-rich-content:has(table) {
-    overflow-x: auto; // facilitate table overflow if needed
+    overflow-inline: auto; // facilitate table overflow if needed
   }
 
   legend + .dso-label-container {

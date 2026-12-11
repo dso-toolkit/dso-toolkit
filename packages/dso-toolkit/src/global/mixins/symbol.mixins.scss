@@ -5,7 +5,7 @@
   $flag: null;
 
   @if $important {
-    $flag: !important;
+    $flag:!important;
   }
 
   background-color: colors.$wit $flag;
@@ -15,7 +15,8 @@
   margin-block-start: $margin-block-start $flag;
   margin-inline-end: units.$u1 $flag;
   inline-size: $symbol-width $flag;
-  overflow: hidden $flag;
+  overflow-block: $flag;
+  overflow-inline: hidden;
   position: relative $flag;
 }
 

@@ -5,5 +5,13 @@
     "types": ["vitest/globals"]
   },
   "exclude": [],
-  "include": ["src/**/*.spec.ts", "vitest-setup.ts", "vitest.config.mts"]
+  "include": ["src/**/*.spec.ts", "vitest-setup.ts", "vitest.config.mts"],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

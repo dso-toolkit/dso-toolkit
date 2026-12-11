@@ -22,7 +22,7 @@
     "@docusaurus/types": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.1.1",
-    "@tsconfig/docusaurus": "^2.0.9",
+    "@tsconfig/docusaurus": "^2.0.10",
     "@types/react": "catalog:",
     "clsx": "catalog:",
     "docusaurus-plugin-sass": "^0.2.7",
