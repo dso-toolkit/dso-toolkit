@@ -88,7 +88,7 @@ div[popover] {
       position: absolute;
       inset-block-start: 100%;
       inset-inline: 0;
-      block-size: 100vh;
+      block-size: 100vb;
       background-color: rgba(header-variables.$dropdown-menu-background-color, 0.8);
     }
   }

@@ -163,14 +163,21 @@ describe("DsoDatePickerFieldControl", () => {
     expect(element.max).toBeUndefined();
   });
 
-  it("should restore explicit date boundaries on the next render after proxy writes", () => {
+  it.each([
+    ["01-01-2024", "31-12-2024"],
+    [undefined, undefined],
+  ])("should restore date boundaries (%s, %s) after proxy writes", (minDate, maxDate) => {
+    component.minimumDate.set(minDate);
+    component.maximumDate.set(maxDate);
+    fixture.detectChanges();
+
     element.min = 1;
     element.max = 100;
     component.model.set({ datum: "02-01-2024" });
     fixture.detectChanges();
 
-    expect(element.min).toBe("01-01-2024");
-    expect(element.max).toBe("31-12-2024");
+    expect(element.min).toBe(minDate);
+    expect(element.max).toBe(maxDate);
   });
 
   it("should retain out-of-range dates and expose their input errors", () => {

@@ -23,7 +23,8 @@
     position: relative;
 
     &::before {
-      border-color: colors.$wit transparent transparent;
+      border-block-color: colors.$wit transparent;
+      border-inline-color: transparent;
       border-style: solid;
       border-width: units.$u1 - 1 units.$u1 - 1 0;
       inset-block-end: units.$u2 * -1 + 2;
@@ -37,9 +38,11 @@
     }
 
     &::after {
-      border-color: description-variables.$border-color transparent transparent;
+      border-block-color: description-variables.$border-color transparent;
+      border-inline-color: transparent;
       border-style: solid;
-      border-width: units.$u1 units.$u1 0;
+      border-block-width: units.$u1 0;
+      border-inline-width: units.$u1;
       inset-block-end: units.$u2 * -1;
       content: "";
       block-size: 0;

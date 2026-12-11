@@ -60,7 +60,7 @@
   grid-area: wordmark;
 }
 
-@container logo (max-height: 47px) {
+@container logo (max-block-size: 47px) {
   .logo-wordmark,
   .logo-label {
     font-size: 50cqb;
@@ -99,7 +99,7 @@
   text-transform: uppercase;
   color: colors.$wit;
 
-  @container logo (max-height: 47px) {
+  @container logo (max-block-size: 47px) {
     block-size: 28cqb;
     font-size: 25cqb;
   }

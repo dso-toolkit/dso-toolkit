@@ -288,7 +288,7 @@ table {
 .dso-table-responsive,
 .dso-table-scroll-container {
   min-block-size: 0.01%;
-  overflow-x: auto;
+  overflow-inline: auto;
   position: relative;
 }
 

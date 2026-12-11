@@ -540,12 +540,52 @@ describe("Autosuggest", () => {
       cy.get("dso-autosuggest.hydrated input").focus().type("groep");
       waitForAutosuggestListboxLayout();
       cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
-      cy.dsoCheckA11y("dso-autosuggest.hydrated");
       cy.get("dso-autosuggest.hydrated").find("div[role='group']").should("have.length", 2);
       cy.get("dso-autosuggest.hydrated").find("div[role='option']").should("have.length", 12);
+      cy.get("dso-autosuggest.hydrated")
+        .find(".listbox-container")
+        .shadow()
+        .find(".dso-scroll-container")
+        .should("have.class", "dso-scroll-top");
+      cy.dsoCheckA11y("dso-autosuggest.hydrated", {
+        rules: {
+          // The combobox keeps focus and scrolls its active descendant into view.
+          "scrollable-region-focusable": { enabled: false },
+        },
+      });
 
       // Take the entire page, otherwise the list of suggestions will not be snapped
       cy.matchImageSnapshot();
+    });
+
+    it("keeps focus on the combobox while scrolling the active option into view", { browser: "!firefox" }, () => {
+      cy.get("dso-autosuggest.hydrated input").focus().type("groep");
+      waitForAutosuggestOptions(12);
+      waitForAutosuggestListboxLayout();
+
+      for (let i = 0; i < 12; i++) {
+        cy.realPress("ArrowDown");
+      }
+
+      cy.get("dso-autosuggest.hydrated input").should("be.focused");
+      cy.get("dso-autosuggest.hydrated").should(($autosuggest) => {
+        const input = $autosuggest.find("input").get(0);
+        const option = $autosuggest.find("div[role='option']").get(11);
+        const scrollContainer = $autosuggest[0]
+          .querySelector(".listbox-container")
+          ?.shadowRoot?.querySelector<HTMLElement>(".dso-scroll-container");
+        const optionRect = option?.getBoundingClientRect();
+        const scrollContainerRect = scrollContainer?.getBoundingClientRect();
+
+        expect(option).to.not.equal(undefined);
+        expect(scrollContainer).to.not.equal(null);
+        expect(scrollContainer).to.not.equal(undefined);
+        expect(option?.getAttribute("aria-selected")).to.equal("true");
+        expect(input?.getAttribute("aria-activedescendant")).to.equal(option?.id);
+        expect(scrollContainer?.scrollTop).to.be.greaterThan(0);
+        expect(optionRect?.top).to.be.at.least(scrollContainerRect?.top);
+        expect(optionRect?.bottom).to.be.at.most(scrollContainerRect?.bottom);
+      });
     });
 
     it("ArrowDown selects first option", { browser: "!firefox" }, () => {

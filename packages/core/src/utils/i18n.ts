@@ -45,6 +45,6 @@ export function i18n(
       i18NextInstance.changeLanguage(language);
     }
 
-    return i18NextInstance.t(key, variables);
+    return variables === undefined ? i18NextInstance.t(key) : i18NextInstance.t(key, variables);
   };
 }

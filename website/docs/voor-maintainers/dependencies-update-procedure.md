@@ -94,6 +94,8 @@ pnpm dedupe --check # zonder --check als nodig
 
 ## Angular
 
+ℹ️ Voor Angular ondersteunen we de twee meest recente major versies en gebruiken we zelf de oudste van die twee. Zo ontwikkelen en testen we met de oudste ondersteunde versie. Als we bijvoorbeeld Angular 21 en 22 ondersteunen, draait `angular-workspace` op Angular 21.
+
 Het update proces is een handmatige handeling waarbij een beetje met `pnpm --filter angular-workspace ng update @angular/cli @angular/core` wordt gedaan en versie nummers updaten (handmatig of met `pnpm update --interactive --recursive`).
 
 Als er een major release zijn er mogelijk migrations zijn:

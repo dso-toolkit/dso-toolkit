@@ -115,7 +115,8 @@
           border: solid;
           border-color: var(--_dso-selectable-color, selectable-variables.$valid-marker-color);
           border-block-start-color: transparent;
-          border-width: 0 0 3px 3px;
+          border-block-width: 0 3px;
+          border-inline-width: 3px 0;
           block-size: 8px;
           transform: rotate(-45deg);
           inline-size: 13px;

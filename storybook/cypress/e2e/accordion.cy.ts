@@ -491,6 +491,7 @@ describe("Accordion", () => {
           $section.on("dsoToggleClick", cy.stub().as("dsoToggleClick"));
         });
 
+      cy.get("@section").find('[slot="badge"] dso-badge.hydrated').should("contain.text", "!");
       cy.get("@section").find('[slot="badge"] dso-badge').click();
 
       cy.get("@dsoToggleClick").should("not.be.called");

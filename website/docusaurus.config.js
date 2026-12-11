@@ -7,8 +7,6 @@ const lightCodeTheme = require("prism-react-renderer").themes.github;
 const darkCodeTheme = require("prism-react-renderer").themes.dracula;
 
 function getVersion() {
-  console.info("Resolving version...");
-
   if (process.env.DT_VERSION) {
     console.warn(`Using DT_VERSION "${process.env.DT_VERSION}".`);
 
@@ -20,8 +18,6 @@ function getVersion() {
 
     return process.env.DT_REF;
   }
-
-  console.info("Unable to resolve version.");
 
   return undefined;
 }

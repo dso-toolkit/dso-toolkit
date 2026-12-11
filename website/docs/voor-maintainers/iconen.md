@@ -78,7 +78,10 @@ Om een icoon (en optioneel een kleur) beschikbaar te maken voor de `di` mixins, 
 // /packages/dso-toolkit/src/di.scss
 $icons: (
   // ...
-  "cross": ("grasgroen", "zwart") // ...
+  "cross": (
+    "grasgroen",
+    "zwart",
+  ), // ...
 );
 ```
 

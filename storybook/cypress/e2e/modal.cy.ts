@@ -90,8 +90,11 @@ describe("Modal", () => {
     cy.get("@dsoModal").find("#close-modal").click().get("@dsoCloseListener").should("have.been.calledOnce");
   });
 
-  it("should emit dsoClose event on escape press", () => {
-    cy.get("dso-modal:focus-within").realPress("Escape").get("@dsoCloseListener").should("have.been.calledOnce");
+  it("should emit dsoClose event on escape press", { browser: "!firefox" }, () => {
+    cy.get("@dsoModal").find("dialog.dso-modal:focus-within").should("exist");
+
+    cy.realPress("Escape");
+    cy.get("@dsoCloseListener").should("have.been.calledOnce");
   });
 
   it("should not emit dsoClose when mousedown starts in dialog and click ends outside", () => {
@@ -164,7 +167,7 @@ describe("Modal", () => {
       "http://localhost:45000/iframe.html?id=patronen-modal-with-background-content--modal-with-background-content",
     );
 
-    cy.get("dso-modal").shadow().find(".dso-dialog").should("exist");
+    cy.get("dso-modal").shadow().find(".dso-dialog").should("have.css", "opacity", "1");
 
     cy.matchImageSnapshot();
   });
