@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * Date Picker: Fix e2e test ([#3299](https://github.com/dso-toolkit/dso-toolkit/issues/3299))
 * Autosuggest: Flaky test(s) ([#3213](https://github.com/dso-toolkit/dso-toolkit/issues/3213))
 * SCSS: Bestaande root-level media queries nesten ([#4125](https://github.com/dso-toolkit/dso-toolkit/issues/4125))
+* Packages: Dependencies updates ([#4035](https://github.com/dso-toolkit/dso-toolkit/issues/4035))
 
 ## 😶‍🌫️ Release 105.0.1 - 2026-11-30
 

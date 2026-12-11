@@ -20,7 +20,7 @@
     "@types/lodash.startcase": "catalog:",
     "axe-core": "catalog:",
     "cheerio": "^1.2.0",
-    "cypress": "16.2.0",
+    "cypress": "16.5.1",
     "cypress-axe": "^1.7.0",
     "cypress-real-events": "^1.15.1",
     "dso-toolkit": "workspace:*",

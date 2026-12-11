@@ -93,8 +93,8 @@ button {
   padding-inline: tab-variables.$inline-padding;
 
   &:hover {
-    border-color: tab-variables.$link-hover-border-color tab-variables.$link-hover-border-color
-      tab-variables.$border-color;
+    border-block-color: tab-variables.$link-hover-border-color tab-variables.$border-color;
+    border-inline-color: tab-variables.$link-hover-border-color;
   }
 
   &:hover,

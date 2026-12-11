@@ -79,7 +79,7 @@
     inline-size: auto;
     block-size: auto;
     max-inline-size: 100%;
-    max-block-size: calc(100vh - #{image-overlay-variables.$reserved-block-size});
+    max-block-size: calc(100vb - #{image-overlay-variables.$reserved-block-size});
   }
 
   .figuur-bijschrift:not([hidden]) {

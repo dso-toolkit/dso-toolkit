@@ -6,25 +6,27 @@
     "clear": "rimraf .angular"
   },
   "dependencies": {
-    "@angular/common": "catalog:angular",
-    "@angular/core": "catalog:angular",
-    "@angular/platform-browser": "catalog:angular",
-    "@angular/forms": "catalog:angular",
-    "rxjs": "catalog:angular",
-    "tslib": "catalog:",
     "@angular-devkit/core": "catalog:angular",
     "@angular/build": "catalog:angular",
     "@angular/cdk": "catalog:angular",
     "@angular/cli": "catalog:angular",
+    "@angular/common": "catalog:angular",
+    "@angular/core": "catalog:angular",
+    "@angular/forms": "catalog:angular",
+    "@angular/platform-browser": "catalog:angular",
     "@dso-toolkit/core": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
     "ng-packagr": "catalog:angular",
     "rimraf": "catalog:",
-    "typescript": "catalog:",
+    "rxjs": "catalog:angular",
+    "tslib": "catalog:",
     "vitest": "catalog:"
   },
   "nx": {
     "includedScripts": []
+  },
+  "devDependencies": {
+    "@angular/compiler": "catalog:angular"
   }
 }

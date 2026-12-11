@@ -23,7 +23,7 @@
   .dso-table-body {
     border: 1px solid table.$border-color;
     margin-block-end: 0;
-    overflow-y: auto;
+    overflow-block: auto;
     inline-size: 100%;
   }
 }
