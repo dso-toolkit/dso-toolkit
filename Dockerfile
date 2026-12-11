@@ -73,6 +73,8 @@ ARG DT_REF
 
 RUN pnpm build
 
+RUN pnpm exec tsc --noEmit -p storybook/tsconfig.json
+
 RUN pnpm exec nx test angular-workspace --configuration=ci
 
 RUN pnpm build-www
