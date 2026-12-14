@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+## 🌲 Release 106.0.0 - 2026-12-14
+
 ### Changed
 * Navbar: Icon button toevoegen ([#4019](https://github.com/dso-toolkit/dso-toolkit/issues/4019))
 * **BREAKING** Form Group: Static legt geen relatie tussen label en waarde ([#4022](https://github.com/dso-toolkit/dso-toolkit/issues/4022))
