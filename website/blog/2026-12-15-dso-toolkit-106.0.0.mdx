@@ -5,9 +5,10 @@ date: 2026-12-15
 
 # DSO Toolkit v106.0.0 🌲
 
-Deze release bevat een **breaking** change voor het volgende component:
+Deze release bevat **breaking** changes voor de volgende componenten:
 
 - Button
+- Form Groups: Static, Radios en Checkboxes
 
 <!-- truncate -->
 
@@ -33,4 +34,57 @@ Een knop met zichtbare tekst verandert niet. Of het icoon voor of achter de teks
   label="Button label"
   tooltip-placement="top"
 ></dso-icon-button>
+```
+
+## Form Groups: Static, Radios en Checkboxes
+
+**Breaking:** Bij alle drie benoemt de zichtbare labeltekst de `fieldset`. Bij Static wees het oude `label[for]` niet naar een invoerveld. Bij Radios en Checkboxes kon de rijke toelichting niet in de `legend` staan: een `legend` mag geen `div` of `p` bevatten. Daarom stond de labeltekst zowel in een verborgen `legend` als in een zichtbare `span`, met de toelichting naast de `span`. Nu benoemt de zichtbare `span` de `fieldset` via `aria-labelledby` en staat de labeltekst maar één keer in de markup.
+
+### Migratiepad: Static
+
+Vervang de buitenste `div` door een `fieldset` en `label[for]` door een zichtbare `span` met een uniek `id` op de pagina. Verwijs met `aria-labelledby` naar die `span`. De waarde blijft gewone tekst; er komt geen tabstop bij.
+
+Plaats de toelichting en de eventuele toelichtingsknop naast de labeltekst, niet in de `span`. Verwijder `aria-describedby` van `.dso-field-container` als het daar staat. Zet `aria-describedby` alleen op de `fieldset` bij een vaste, actieve toelichting. Laat het weg bij een toelichting met een toelichtingsknop, ook als die openstaat.
+
+`aria-describedby` blijft op de `fieldset`. Behoud de verwijzing naar aanwezige hulptekst. Verwijs niet meer naar een toelichting op basis van `fixed` alleen: de toelichting moet vast én actief zijn. Laat het attribuut weg als er geen beschrijving is. Zet `aria-errormessage` alleen als de groep ongeldig is en de bijbehorende foutmelding wordt getoond.
+
+```html
+❌
+<div class="form-group dso-static">
+  <div class="dso-label-container">
+    <label class="control-label" for="mijn-geslacht">Geslacht</label>
+  </div>
+  <div class="dso-field-container">Man</div>
+</div>
+
+✅
+<fieldset class="form-group dso-static" aria-labelledby="geslacht-label">
+  <div class="dso-label-container">
+    <span class="control-label" id="geslacht-label">Geslacht</span>
+  </div>
+  <div class="dso-field-container">Man</div>
+</fieldset>
+```
+
+### Migratiepad: Radios en Checkboxes
+
+Behoud de `fieldset` en de opties. Verwijder de verborgen `legend` en haal `aria-hidden` van de zichtbare labeltekst. Geef die tekst een uniek `id` op de pagina en verwijs ernaar met `aria-labelledby`. Hieronder staat Radios. Voor Checkboxes pas je dezelfde wijziging toe, maar gebruik je `dso-checkboxes` op de `fieldset` en behoud je de bestaande checkboxopties.
+
+```html
+❌
+<fieldset class="form-group dso-radios">
+  <legend class="sr-only">Geslacht</legend>
+  <div class="dso-label-container">
+    <span class="control-label" aria-hidden="true">Geslacht</span>
+  </div>
+  <div class="dso-field-container">[...]</div>
+</fieldset>
+
+✅
+<fieldset class="form-group dso-radios" aria-labelledby="vraag-geslacht-label">
+  <div class="dso-label-container">
+    <span class="control-label" id="vraag-geslacht-label">Geslacht</span>
+  </div>
+  <div class="dso-field-container">[...]</div>
+</fieldset>
 ```

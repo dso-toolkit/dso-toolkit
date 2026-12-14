@@ -25,7 +25,7 @@ export interface FormGroupRadiosArgs {
 }
 
 export const formGroupRadiosArgs: FormGroupRadiosArgs = {
-  id: "mijn-id",
+  id: "mijn-radios",
   label: "Radios",
   required: false,
   disabled: false,

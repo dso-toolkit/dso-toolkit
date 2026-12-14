@@ -24,7 +24,7 @@ export interface FormGroupCheckboxesArgs {
 }
 
 export const formGroupCheckboxesArgs: FormGroupCheckboxesArgs = {
-  id: "mijn-id",
+  id: "mijn-checkboxes",
   label: "Checkboxes",
   required: false,
   disabled: false,

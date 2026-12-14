@@ -74,7 +74,8 @@
     overflow-x: auto; // facilitate table overflow if needed
   }
 
-  legend + .dso-label-container {
+  legend + .dso-label-container,
+  &:is(.dso-radios, .dso-checkboxes) > .dso-label-container {
     margin-block-end: units.$u1;
   }
 
@@ -173,7 +174,8 @@
     }
   }
 
-  > legend + .dso-label-container {
+  > legend + .dso-label-container,
+  &:is(.dso-radios, .dso-checkboxes) > .dso-label-container {
     @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
       padding-block-start: units.$u1;
     }
