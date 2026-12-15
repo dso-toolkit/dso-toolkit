@@ -24,11 +24,23 @@
 }
 
 // sRGB BT-709 BRIGHTNESS
-@function brightness($c) {
+@function _relative-luminance($c) {
   $rlin: de-gamma(math.div(color.channel($c, "red", $space: rgb), 255));
   $glin: de-gamma(math.div(color.channel($c, "green", $space: rgb), 255));
   $blin: de-gamma(math.div(color.channel($c, "blue", $space: rgb), 255));
-  @return re-gamma(0.2126 * $rlin + 0.7152 * $glin + 0.0722 * $blin) * 100;
+
+  @return 0.2126 * $rlin + 0.7152 * $glin + 0.0722 * $blin;
+}
+
+@function contrast-ratio($foreground, $background) {
+  $fg: _relative-luminance($foreground);
+  $bg: _relative-luminance($background);
+
+  @return math.div(math.max($fg, $bg) + 0.05, math.min($fg, $bg) + 0.05);
+}
+
+@function brightness($c) {
+  @return re-gamma(_relative-luminance($c)) * 100;
 }
 
 @function apply($color, $dark: colors.$contrast-dark, $light: colors.$contrast-light) {

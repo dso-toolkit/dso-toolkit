@@ -30,18 +30,24 @@
   text-decoration: underline;
   text-underline-offset: link-variables.$link-underline-offset;
 
-  @include pseudo();
-
-  .sr-only + dso-icon {
-    margin-inline-start: 0;
-  }
-
   @if ($is-html-a-element) {
-    &:visited {
+    &:visited:where(:not([aria-current="page"])) {
       color: var(--_dso-link-visited-color);
     }
   } @else {
     cursor: pointer;
+  }
+
+  @include pseudo();
+
+  @if ($is-html-a-element) {
+    &:active {
+      color: var(--_dso-link-hover-color);
+    }
+  }
+
+  .sr-only + dso-icon {
+    margin-inline-start: 0;
   }
 }
 
@@ -115,7 +121,8 @@
     $icon-hover-color: map.get($link-map, "icon-hover-color");
 
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    &:active {
       background-image: var(
         --_dso-link-icon-visibility,
         var(--_dso-link-#{$mode}-icon, var(#{di.custom-property($key, $icon-hover-color)}))

@@ -1,9 +1,23 @@
+@use "../../utilities";
+@use "../../variables/colors";
 @use "link.mixins" as link-mixins;
+@use "link.variables" as link-variables;
 
 a {
   @include link-mixins.root();
 
   &:where(:not(.dso-primary, .dso-secondary, .dso-tertiary, .dso-map)) {
     @include link-mixins.linkIcons();
+
+    &:where([href][aria-current="page"]) {
+      font-weight: link-variables.$link-current-font-weight;
+      text-decoration: none;
+    }
+
+    &:where([href]):focus-visible {
+      @include utilities.focus-outline();
+
+      outline-color: var(--_dso-link-focus-color, #{colors.$focus-outline-color});
+    }
   }
 }
