@@ -14,6 +14,10 @@ a {
       text-decoration: none;
     }
 
+    &:visited:where(:not([aria-current="page"])):not(:hover):not(:focus-visible):not(:active) dso-icon {
+      color: var(--_dso-link-color);
+    }
+
     &:where([href]):focus-visible {
       @include utilities.focus-outline();
 
