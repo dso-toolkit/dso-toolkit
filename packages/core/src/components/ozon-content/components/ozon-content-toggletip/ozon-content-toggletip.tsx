@@ -1,7 +1,8 @@
 import { Component, ComponentInterface, Element, Fragment, Listen, Prop, State, h } from "@stencil/core";
 
-import { ToggletipController, isEventOutside } from "../../../../functional-components/tooltip/toggletip.controller";
+import { ToggletipController } from "../../../../functional-components/tooltip/toggletip.controller";
 import { Tooltip } from "../../../../functional-components/tooltip/tooltip.functional-component";
+import { isEventInside } from "../../../../utils/is-event-inside";
 import { IconAlias } from "../../../icon/icon.interfaces";
 
 /**
@@ -45,19 +46,18 @@ export class OzonContentToggletip implements ComponentInterface {
   handleWindowClick(event: MouseEvent) {
     if (!this.active) return;
 
-    const path = event.composedPath();
-    const clickedInsideTooltip = this.tooltipElRef && path.includes(this.tooltipElRef);
+    if (!isEventInside([this.host, this.tooltipElRef], event)) {
+      this.toggle();
+      return;
+    }
 
-    if (isEventOutside(this.host, event) && !clickedInsideTooltip) {
+    if (isEventInside([this.tooltipElRef], event) && this.isEventOnButton(event)) {
       this.toggle();
     }
+  }
 
-    if (clickedInsideTooltip) {
-      const interactive = path.some((el) => el instanceof HTMLElement && el.tagName === "BUTTON");
-      if (interactive) {
-        this.toggle();
-      }
-    }
+  private isEventOnButton(event: Event): boolean {
+    return event.composedPath().some((target) => target instanceof HTMLElement && target.tagName === "BUTTON");
   }
 
   private toggle = () => {

@@ -12,9 +12,10 @@ import {
   h,
 } from "@stencil/core";
 
-import { ToggletipController, isEventOutside } from "../../functional-components/tooltip/toggletip.controller";
+import { ToggletipController } from "../../functional-components/tooltip/toggletip.controller";
 import { Tooltip } from "../../functional-components/tooltip/tooltip.functional-component";
 import { TooltipPlacement } from "../../functional-components/tooltip/tooltip.interfaces";
+import { isEventInside } from "../../utils/is-event-inside";
 
 import { InfoButtonToggleEvent } from "./info-button.interfaces";
 
@@ -111,7 +112,7 @@ export class InfoButton implements ComponentInterface {
       return;
     }
 
-    if (isEventOutside(this.host, event)) {
+    if (!isEventInside(this.host, event)) {
       this.closeToggletip();
     }
   };

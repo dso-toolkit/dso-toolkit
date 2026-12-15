@@ -14,6 +14,8 @@ import {
 import { createStore } from "@stencil/store";
 import { v4 as uuidv4 } from "uuid";
 
+import { isEventInside } from "../../utils/is-event-inside";
+
 import {
   DropdownMenuInternalState,
   DropdownMenuItemClickEvent,
@@ -81,7 +83,7 @@ export class DropdownMenu implements ComponentInterface {
 
   @Listen("pointerdown", { target: "document", capture: true })
   onDocumentPointerDown(event: PointerEvent) {
-    this.pointerDownOutside = this.open && !event.composedPath().includes(this.host);
+    this.pointerDownOutside = this.open && !isEventInside(this.host, event);
   }
 
   @Listen("pointercancel", { target: "document", capture: true })

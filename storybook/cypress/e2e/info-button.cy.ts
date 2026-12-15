@@ -52,6 +52,9 @@ describe("Info Button", () => {
   });
 
   describe("information toggletip", () => {
+    const tooltip = () => getComponent().shadow().find("> .dso-tooltip");
+    const button = () => getComponent().shadow().find("dso-icon-button").shadow().find("button");
+
     beforeEach(() => {
       visitStory("information");
       cy.viewport(1400, 720);
@@ -78,11 +81,33 @@ describe("Info Button", () => {
       });
     });
 
+    it("keeps the toggletip open on pointerdown inside and closes it on pointerdown outside", () => {
+      const pointerDown = ($target: JQuery<HTMLElement>) => {
+        const target = $target.get(0);
+        const { PointerEvent } = target.ownerDocument.defaultView!;
+        target.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true }));
+      };
+
+      getComponent().realClick();
+      tooltip().should("be.visible").then(pointerDown);
+      cy.window().then((win) => new Cypress.Promise((resolve) => win.requestAnimationFrame(() => resolve(null))));
+      button().should("have.attr", "aria-expanded", "true");
+      cy.get("body").then(pointerDown);
+      tooltip().should("have.css", "visibility", "hidden");
+    });
+
+    it("closes the toggletip when focus moves outside without a pointer event", () => {
+      cy.document().then((document) => {
+        document.body.appendChild(document.createElement("button")).id = "outside-button";
+      });
+
+      getComponent().realClick();
+      tooltip().should("be.visible");
+      cy.get("#outside-button").focus();
+      tooltip().should("have.css", "visibility", "hidden");
+    });
+
     it("should update aria-expanded and visibility when toggletip is toggled via keyboard", () => {
-      const button = () => getComponent().shadow().find("dso-icon-button").shadow().find("button");
-
-      const tooltip = () => getComponent().shadow().find("> .dso-tooltip");
-
       button().should("have.attr", "aria-expanded", "false");
       tooltip().should("have.css", "visibility", "hidden");
       button().should(($button) => expect($button[0]?.ariaDescribedByElements ?? []).to.be.empty);
