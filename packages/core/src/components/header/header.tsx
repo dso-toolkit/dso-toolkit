@@ -22,6 +22,7 @@ import { v4 as uuidv4 } from "uuid";
 import { TooltipClean } from "../../functional-components/tooltip/tooltip.interfaces";
 import { getActiveElement } from "../../utils/get-active-element";
 import { i18n } from "../../utils/i18n";
+import { isEventInside } from "../../utils/is-event-inside";
 import { isModifiedEvent } from "../../utils/is-modified-event";
 
 import { translations } from "./header.i18n";
@@ -475,17 +476,10 @@ export class Header implements ComponentInterface {
     return withButton ? tabbables : tabbables.filter((element) => element !== this.dropdownButtonElement);
   }
 
-  private isOnToggleOrOptions(event: Event): boolean {
-    const path = event.composedPath();
-
-    return [this.dropdownButtonElement, this.dropdownOptionsElement].some(
-      (element) => !!element && path.includes(element),
-    );
-  }
-
   @Listen("pointerdown", { target: "document", capture: true })
   onDocumentPointerDown(event: PointerEvent) {
-    this.pointerDownOutside = this.open && !this.isOnToggleOrOptions(event);
+    this.pointerDownOutside =
+      this.open && !isEventInside([this.dropdownButtonElement, this.dropdownOptionsElement], event);
   }
 
   @Listen("pointercancel", { target: "document", capture: true })

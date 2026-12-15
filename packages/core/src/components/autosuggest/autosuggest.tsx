@@ -17,6 +17,7 @@ import escapeStringRegexp from "escape-string-regexp";
 import { v4 } from "uuid";
 
 import { i18n } from "../../utils/i18n";
+import { isEventInside } from "../../utils/is-event-inside";
 
 import { translations } from "./autosuggest.i18n";
 import { AutosuggestMarkFunction, AutosuggestMarkItem, Suggestion, SuggestionGroup } from "./autosuggest.interfaces";
@@ -213,7 +214,7 @@ export class Autosuggest {
   private isEventInOwnSearchBar(event: Event): boolean {
     const searchBar = this.host.closest(".dso-search-bar");
 
-    return !!searchBar && event.composedPath().includes(searchBar);
+    return !!searchBar && isEventInside(searchBar, event);
   }
 
   private input?: HTMLInputElement;

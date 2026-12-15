@@ -64,11 +64,3 @@ export class ToggletipController {
     this.cleanUpFunction = undefined;
   }
 }
-
-/**
- * Determines whether an event originated outside `host`, based on `event.composedPath()`.
- * Used for outside-dismiss handling of a Toggletip.
- */
-export function isEventOutside(host: Element, event: Event): boolean {
-  return !event.composedPath().includes(host);
-}

@@ -124,6 +124,28 @@ describe("Ozon Content", () => {
       .matchImageSnapshot();
   });
 
+  describe("IntRef toggletip", () => {
+    const toggletip = () => cy.get("dso-ozon-content.hydrated").shadow().find("dso-ozon-content-toggletip");
+    const toggle = () => toggletip().shadow().find(".toggletip-button");
+
+    beforeEach(() => {
+      cy.visit("http://localhost:45000/iframe.html?id=core-ozon-content--int-ref-begrip");
+      toggle().realClick();
+      toggle().should("have.attr", "aria-expanded", "true");
+    });
+
+    it("stays open when clicking its text", () => {
+      toggletip().find("span[role=paragraph]").should("be.visible").realClick();
+      cy.window().then((win) => new Cypress.Promise((resolve) => win.requestAnimationFrame(() => resolve(null))));
+      toggle().should("have.attr", "aria-expanded", "true");
+    });
+
+    it("closes when clicking outside", () => {
+      cy.get("body").click("topLeft");
+      toggle().should("have.attr", "aria-expanded", "false");
+    });
+  });
+
   it("should open and close notes", () => {
     cy.visit("http://localhost:45000/iframe.html?id=core-ozon-content--inhoud-al-noot");
 
@@ -370,14 +392,14 @@ describe("Ozon Content", () => {
     });
 
     it("emits click with node='IntIoRef' on clicking the 'Kenmerken en kaart' Button ", () => {
-      cy.get("dso-ozon-content.hydrated")
-        .shadow()
-        .find("dso-ozon-content-toggletip")
-        .shadow()
-        .find(".toggletip-button")
-        .realClick();
+      const toggletip = () => cy.get("dso-ozon-content.hydrated").shadow().find("dso-ozon-content-toggletip");
+      const toggle = () => toggletip().shadow().find(".toggletip-button");
 
-      cy.get("dso-ozon-content.hydrated").shadow().find("dso-ozon-content-toggletip").find("button").click();
+      toggle().realClick();
+      toggle().should("have.attr", "aria-expanded", "true");
+
+      toggletip().find("button").click();
+      toggle().should("have.attr", "aria-expanded", "false");
 
       cy.get("@click").should("have.been.calledOnce");
 

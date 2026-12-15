@@ -598,6 +598,24 @@ describe("Autosuggest", () => {
       cy.get("dso-autosuggest.hydrated").find("div[role='listbox']").should("be.visible");
     });
 
+    it("ignores arrow keys outside its own Search Bar", { browser: "!firefox" }, () => {
+      cy.get("dso-autosuggest.hydrated input").focus().type("ro");
+      waitForAutosuggestOptions(12);
+      cy.realPress("Tab");
+      cy.get("dso-autosuggest.hydrated [role='listbox']").should("not.exist");
+
+      cy.document().then((document) => {
+        document.body.appendChild(document.createElement("button")).id = "outside-button";
+      });
+      cy.get("#outside-button").focus().should("have.focus");
+
+      for (const key of ["ArrowDown", "ArrowUp"] as const) {
+        cy.realPress(key);
+        cy.get("#outside-button").should("have.focus");
+        cy.get("dso-autosuggest.hydrated [role='listbox']").should("not.exist");
+      }
+    });
+
     it(
       "should move focus to the text input and highlight the first suggestion on ArrowDown from a Search Bar button",
       { browser: "!firefox" },
