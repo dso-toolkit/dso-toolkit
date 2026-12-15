@@ -1,5 +1,4 @@
 @use "../../variables/units";
-@use "../../variables/colors";
 
 @use "../link";
 @use "../list";
@@ -33,15 +32,16 @@
     &:last-child {
       margin-block-end: 0;
     }
+
+    a[aria-current="page"] {
+      font-weight: link.$link-current-font-weight;
+    }
   }
 
   a {
     @include link.reverse();
 
-    color: colors.$zwart;
-
     &:active {
-      color: colors.$zwart;
       text-decoration: none;
     }
   }

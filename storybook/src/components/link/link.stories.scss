@@ -1,0 +1,16 @@
+@use "dso-toolkit/src/variables/colors";
+@use "dso-toolkit/src/variables/units";
+@use "dso-toolkit/src/global/mixins/set-colors.mixin" as set-colors;
+
+.dso-storybook-link-on-light {
+  @include set-colors.apply(colors.$geel-20, "link-demo");
+}
+
+.dso-storybook-link-on-dark {
+  @include set-colors.apply(colors.$mauve, "link-demo");
+}
+
+.dso-storybook-link-on-light,
+.dso-storybook-link-on-dark {
+  padding: units.$u2;
+}

@@ -4,7 +4,7 @@ nav {
   display: block;
 
   .dso-link-list {
-    a:visited {
+    a:visited:where(:not(footer *)) {
       color: colors.$grasgroen;
     }
   }
