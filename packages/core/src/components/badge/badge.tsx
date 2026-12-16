@@ -1,10 +1,11 @@
-import { Component, ComponentInterface, Element, Host, Prop, State, h } from "@stencil/core";
+import { Component, ComponentInterface, Element, Host, Listen, Prop, State, h } from "@stencil/core";
 import { clsx } from "clsx";
 
 import { ToggletipController } from "../../functional-components/tooltip/toggletip.controller";
 import { TooltipController } from "../../functional-components/tooltip/tooltip.controller";
 import { Tooltip } from "../../functional-components/tooltip/tooltip.functional-component";
 import { TooltipPlacement } from "../../functional-components/tooltip/tooltip.interfaces";
+import { isEventInside } from "../../utils/is-event-inside";
 
 import { BadgeStatus } from "./badge.interfaces";
 
@@ -85,19 +86,28 @@ export class Badge implements ComponentInterface {
     this.tooltipController.hide();
   };
 
-  private keyDownHandler = (event: KeyboardEvent) => {
-    if (!this.toggletipActive) return;
-
-    if (event.key === "Escape") {
+  @Listen("keydown", { target: "document" })
+  onDocumentKeyDown(event: KeyboardEvent) {
+    if (this.toggletipActive && event.key === "Escape") {
       this.toggletipActive = false;
     }
-  };
+  }
 
-  private focusOutHandler = (event: FocusEvent) => {
-    if (!this.host.contains(event.relatedTarget as Node)) {
+  @Listen("focusin", { target: "document", capture: true })
+  onDocumentFocusIn(event: FocusEvent) {
+    this.handleOutsideEvent(event);
+  }
+
+  @Listen("pointerdown", { target: "document", capture: true })
+  onDocumentPointerDown(event: PointerEvent) {
+    this.handleOutsideEvent(event);
+  }
+
+  private handleOutsideEvent(event: Event) {
+    if (this.toggletipActive && !isEventInside(this.host, event)) {
       this.toggletipActive = false;
     }
-  };
+  }
 
   componentDidRender() {
     if (!this.hasToggletip) {
@@ -133,7 +143,7 @@ export class Badge implements ComponentInterface {
   render() {
     return (
       (this.hasToggletip && (
-        <Host onKeyDown={this.keyDownHandler} onFocusout={this.focusOutHandler}>
+        <Host>
           <button
             ref={(el) => (this.buttonElRef = el)}
             type="button"
