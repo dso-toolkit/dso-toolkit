@@ -155,12 +155,19 @@ describe("Plekinfo Card", () => {
     it("should render label and sublabel together in one dso-truncate", () => {
       cy.get("dso-plekinfo-card.hydrated")
         .find("dso-plekinfo-card-item.hydrated")
-        .first()
-        .shadow()
-        .find("dso-truncate")
-        .should("have.length", 1)
-        .find('slot[name="label"] ~ slot[name="sublabel"]')
-        .should("exist");
+        .should("have.length", 4)
+        .each(($item) => {
+          cy.wrap($item)
+            .shadow()
+            .find(".content")
+            .should("not.have.class", "no-sublabel")
+            .find("dso-truncate")
+            .should("have.length", 1)
+            .find('slot[name="label"] ~ slot[name="sublabel"]')
+            .should("exist");
+
+          cy.wrap($item).find("[slot='meta'] dso-label.hydrated").should("be.visible");
+        });
 
       cy.get("dso-plekinfo-card.hydrated").matchImageSnapshot();
     });

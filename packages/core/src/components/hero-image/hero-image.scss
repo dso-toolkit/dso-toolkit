@@ -22,7 +22,7 @@
 ::slotted([slot="image"]) {
   display: block;
   inline-size: 100%;
-  min-block-size: calc(100vw / 6 + 1dvi);
+  min-block-size: calc(100vi / 6 + 1dvi);
   background-color: var(--dso-hero-image-background-color);
   background-repeat: no-repeat;
   background-size: cover;
@@ -56,7 +56,7 @@
   ::slotted(*) {
     @media (min-width: media-query-breakpoints.$screen-md-min) {
       display: block;
-      inline-size: clamp(0px, 38vw, 545px);
+      inline-size: clamp(0px, 38vi, 545px);
     }
   }
 }

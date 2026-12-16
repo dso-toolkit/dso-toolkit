@@ -1,4 +1,4 @@
-FROM cypress/included:cypress-16.2.0-node-24.22.0-chrome-155.0.8059.79-1-ff-158.0-edge-155.0.4283.45-1
+FROM cypress/included:cypress-16.2.1-node-24.22.1-chrome-156.0.8078.73-1-ff-159.0-edge-156.0.4314.50-1
 RUN apt-get update && apt-get install --yes \
   apt-transport-https \
   ca-certificates \
@@ -41,7 +41,7 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*;
 
 # AzCopy install
-RUN curl -L https://github.com/Azure/azure-storage-azcopy/releases/download/v10.32.8/azcopy_linux_amd64_10.32.8.tar.gz \
+RUN curl -L https://github.com/Azure/azure-storage-azcopy/releases/download/v10.34.2/azcopy_linux_amd64_10.34.2.tar.gz \
   | tar --strip-components=1 -C /usr/local/bin --no-same-owner --exclude=*.txt -xzvf -
 
 WORKDIR /usr/src/app

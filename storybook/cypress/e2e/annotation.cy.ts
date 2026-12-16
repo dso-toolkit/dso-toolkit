@@ -162,6 +162,11 @@ function setupAnnotation(type: "activiteit" | "gebiedsaanwijzing" | "omgevingsno
   });
 
   it("matches snapshot", () => {
+    if (type !== "kaart") {
+      cy.get("@annotation").shadow().find(".meta").should("be.visible");
+      cy.get("@annotation").find("[slot='meta'].hydrated").should("exist");
+    }
+
     cy.get(`@annotation`).matchImageSnapshot();
   });
 

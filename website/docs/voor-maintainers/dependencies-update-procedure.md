@@ -6,16 +6,16 @@ Dependency updates doen we bij voorkeur aan het begin van een sprint zodat we de
 
 De TypeScript-versie wordt bepaald door de traagste consument in de monorepo. We koppelen de versie aan de strengste bovengrens van alle gebruikte tools.
 
-Huidige situatie (Stencil v4.45.2, Storybook v10.6.2, Angular v21):
+Huidige situatie (Stencil v4.45.6, Storybook v11.0.5, Angular v21):
 
-- Stencil ondersteunt momenteel TypeScript tot en met versie 5.9.x (Stencil v4.45.2 draait goed op 5.9.3, officieel max 5.8.3).
-- Storybook (v10) draait officieel op TypeScript 4.9, maar is compatibel met hogere versies.
+- Stencil v4.45.6 gebruikt zelf TypeScript `~5.8.3` als devDependency. De toolkit gebruikt deze Stencil-versie met TypeScript 5.9.3.
+- `@storybook/web-components-vite` v11.0.5 declareert TypeScript `^5.9.0 || ^6.0.0 || ^7.0.0` als peer dependency.
 - Angular (v21) ondersteunt TypeScript \>=5.9.0 \<6.0.0. Dit is de bepalende bovengrens: Angular's toolchain (`ng-packagr`, `@ngtools/webpack`) stelt een harde `<6.0` eis.
 
 De TypeScript-versie staat daarom op `~5.9.3` voor alle packages in de monorepo. Upgrade naar TypeScript 6.x pas als Angular die bovengrens ophoogt. Voer een check uit op:
 
 - Stencil TypeScript versie ondersteuning ([changelog](https://github.com/stenciljs/core/blob/main/CHANGELOG.md), [package.json](https://github.com/stenciljs/core/blob/main/package.json))
-- Storybook TypeScript versie ondersteuning ([documentatie](https://storybook.js.org/docs/configure/integration/typescript#typescript-49-support) Storybook)
+- Storybook TypeScript versie ondersteuning ([documentatie](https://storybook.js.org/docs/configure/integration/typescript) Storybook en de peer dependencies van het gebruikte framework)
 - Angular TypeScript versie ondersteuning ([documentatie](https://angular.dev/reference/versions#) Angular)
 
 Pas de TypeScript-versie dus alleen aan als alle gebruikte tools deze ondersteunen, óf als de build én ontwikkelervaring (IDE) geen fouten opleveren.
@@ -66,7 +66,7 @@ Let op de Docker base image in de Dockerfile.
 
 **Compatibiliteit Azure CLI**
 
-Azure CLI ondersteunt momenteel alleen Debian 11 (Bullseye) en Debian 12 (Bookworm). Debian 13 (Trixie) wordt nog niet ondersteund (We gebruiken Bookworm in plaats van Trixie).
+De Cypress base image draait op Debian 13 (Trixie), maar de Dockerfile installeert Azure CLI uit de Bookworm-repository. Controleer bij een nieuwe base image of die installatie nog werkt en of `pnpm exec cypress version` in de Storybook-workspace de versie uit `storybook/package.json` gebruikt.
 
 **Notitie:**
 
@@ -93,6 +93,8 @@ pnpm dedupe --check # zonder --check als nodig
 ```
 
 ## Angular
+
+ℹ️ Voor Angular ondersteunen we de twee meest recente major versies en gebruiken we zelf de oudste van die twee. Zo ontwikkelen en testen we met de oudste ondersteunde versie. Als we bijvoorbeeld Angular 21 en 22 ondersteunen, draait `angular-workspace` op Angular 21.
 
 Het update proces is een handmatige handeling waarbij een beetje met `pnpm --filter angular-workspace ng update @angular/cli @angular/core` wordt gedaan en versie nummers updaten (handmatig of met `pnpm update --interactive --recursive`).
 

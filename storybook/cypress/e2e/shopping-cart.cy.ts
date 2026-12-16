@@ -6,7 +6,8 @@ describe("Shopping Cart", () => {
     });
 
     it("matches image snapshot", () => {
-      cy.get("dso-shopping-cart.hydrated").matchImageSnapshot("shopping-cart-side");
+      cy.viewport(1000, 1300);
+      cy.matchImageSnapshot("shopping-cart-side");
     });
 
     it("should be accessible", () => {

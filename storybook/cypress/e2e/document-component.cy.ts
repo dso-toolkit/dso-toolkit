@@ -243,6 +243,20 @@ describe("Document Component", () => {
       kop: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Kop xmlns='https://standaarden.overheid.nl/stop/imop/tekst/'><Label>HOOFDSTUK</Label><Nummer>1</Nummer><Opschrift>ALGEMEEN</Opschrift></Kop>",
     });
 
+    cy.get("@document-component")
+      .shadow()
+      .find("dso-ozon-content.hydrated")
+      .shadow()
+      .find('[part="_kop"]')
+      .should("contain.text", "HOOFDSTUK")
+      .and("contain.text", "ALGEMEEN");
+    cy.get("@document-component")
+      .shadow()
+      .find("dso-ozon-content.hydrated")
+      .shadow()
+      .find('[part="_kop"]')
+      .should("have.css", "font-weight", "700");
+
     cy.get("@document-component").matchImageSnapshot();
   });
 

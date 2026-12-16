@@ -4,7 +4,7 @@
 :host {
   display: block;
   block-size: var(--_dso-scrollable-block-size, 100%);
-  overflow-y: hidden;
+  overflow-block: hidden;
   border-radius: var(--_dso-scrollable-border-radius, 0);
 }
 
@@ -20,7 +20,7 @@
     block-size: 100%;
     max-block-size: inherit;
     min-block-size: inherit;
-    overflow-y: hidden;
+    overflow-block: hidden;
     padding-inline: var(--_dso-scrollable-container-padding-inline, 0);
     padding-block: var(--_dso-scrollable-container-padding-block, 0);
     border-end-start-radius: var(--_dso-scrollable-container-border-end-start-radius, 0);
@@ -58,7 +58,7 @@
     &.dso-scroll-bottom,
     &.dso-scroll-top,
     &.dso-scroll-middle {
-      overflow-y: auto;
+      overflow-block: auto;
     }
 
     &.dso-scroll-bottom {

@@ -45,7 +45,7 @@ $mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
 @include not-print() {
   display: flex;
   flex-direction: column;
-  block-size: 100dvh;
+  block-size: 100dvb;
   overflow: clip;
   position: relative;
 
@@ -61,7 +61,7 @@ $mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
     min-block-size: 0;
 
     .content {
-      overflow-y: auto;
+      overflow-block: auto;
     }
   }
 }
@@ -174,7 +174,7 @@ button {
 
 .sizing-buttons,
 .toggle-button {
-  overflow-x: hidden;
+  overflow-inline: hidden;
   position: absolute;
   inset-block-start: core-viewer-grid-variables.$sizing-buttons-block-start;
   inline-size: core-viewer-grid-variables.$resize-button-size + units.$u1 * 0.5;
@@ -208,8 +208,8 @@ slot[name="legend"] {
   border: 0;
   block-size: 100%;
   margin-block: 0;
-  max-block-size: 100vh;
-  overflow-y: auto;
+  max-block-size: 100vb;
+  overflow-block: auto;
   z-index: zindex.$viewer-grid-main-panel + 1;
 }
 
@@ -225,7 +225,7 @@ slot[name="legend"] {
   transition: inset-inline-start core-viewer-grid-variables.$transition-time ease-in;
 
   @media screen and (max-width: core-viewer-grid-variables.$filter-panel-inline-size) {
-    inline-size: 100vw;
+    inline-size: 100vi;
 
     &::before {
       display: none !important;
@@ -266,7 +266,7 @@ slot[name="legend"] {
   }
 
   @media screen and (max-width: core-viewer-grid-variables.$overlay-inline-size) {
-    inline-size: 100vw;
+    inline-size: 100vi;
   }
 }
 
@@ -335,7 +335,7 @@ slot[name="legend"] {
 
     .filter-panel {
       margin-inline: 0 auto;
-      inline-size: calc(100vw - 40px);
+      inline-size: calc(100vi - 40px);
 
       &[open] {
         border-inline-end: 1px solid core-viewer-grid-variables.$filter-panel-border-color;
@@ -351,7 +351,7 @@ slot[name="legend"] {
 @include filter-open-main-panel() {
   @media screen and (min-width: $desktop-panels-min) and (max-width: $mobile-max) {
     margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
-    max-inline-size: calc(100vw - #{core-viewer-grid-variables.$filter-panel-max-inline-size});
+    max-inline-size: calc(100vi - #{core-viewer-grid-variables.$filter-panel-max-inline-size});
   }
 }
 
@@ -388,7 +388,7 @@ slot[name="legend"] {
     display: flex;
     gap: units.$u2;
     margin-block-start: 0;
-    inline-size: calc(100vw - units.$u4);
+    inline-size: calc(100vi - units.$u4);
   }
 }
 
@@ -421,19 +421,19 @@ slot[name="legend"] {
     }
 
     .overlay {
-      inline-size: calc(100vw - units.$u4);
+      inline-size: calc(100vi - units.$u4);
     }
 
     .filter-panel,
     .overlay {
-      max-inline-size: 100vw;
+      max-inline-size: 100vi;
       inset-block-start: 0;
     }
 
     .filter-panel {
       margin-inline: 0;
-      inset-inline-start: -100vw;
-      inline-size: 100vw;
+      inset-inline-start: -100vi;
+      inline-size: 100vi;
 
       &[open] {
         inset-inline-start: 0;
@@ -500,7 +500,7 @@ slot[name="legend"] {
       display: flex;
       flex-direction: row;
       gap: css-grid.$grid-gutter-width;
-      overflow-y: visible;
+      overflow-block: visible;
 
       slot[name="main"] {
         display: block;
@@ -532,7 +532,7 @@ slot[name="legend"] {
 
     .content {
       block-size: auto;
-      overflow-y: visible;
+      overflow-block: visible;
     }
   }
 

@@ -9,11 +9,8 @@
       "ignoreDependencies": ["axe-core", "eslint-config-prettier", "wait-on"]
     },
     "packages/dso-toolkit": {
-      "entry": ["gulp/**/*.js"],
-      "project": ["src/**/*.ts", "gulp/**/*.js"]
-    },
-    "packages/core": {
-      "entry": ["scripts/readme.ts"]
+      "entry": ["gulp/**/*.js", "src/dso.scss"],
+      "project": ["gulp/**/*.js", "src/**/*.{sass,scss}"]
     },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts"],
@@ -21,11 +18,11 @@
     },
     "storybook": {
       "entry": [".storybook/middleware.js", "scripts/*.ts"],
-      "project": ["src/**/*.ts", "scripts/**/*.ts", "cypress/**/*.ts"]
+      "project": ["src/**/*.{ts,mdx}", "scripts/**/*.ts", "cypress/**/*.ts"]
     },
     "website": {
       "entry": ["src/**/*.{ts,tsx}"],
-      "project": ["src/**/*.{ts,tsx}"]
+      "project": ["src/**/*.{ts,tsx,mdx,sass,scss}", "{blog,docs}/**/*.mdx"]
     }
   }
 }
