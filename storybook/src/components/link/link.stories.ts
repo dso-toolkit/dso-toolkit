@@ -1,11 +1,7 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
-import { html } from "lit-html";
 
 import { LinkArgs, linkArgTypes, linkArgsMapper } from "./link.args.js";
-import { Link } from "./link.models.js";
 import { linkTemplate } from "./link.template.js";
-
-import "./link.stories.scss";
 
 type LinkStory = StoryObj<LinkArgs>;
 
@@ -67,31 +63,4 @@ export const PhoneLinkWithIcon: LinkStory = {
     label: "Bel ons",
     url: "tel:012-34567891",
   },
-};
-
-const colorModeLinks: Link[] = [
-  { label: "Home", url: "#", ariaCurrent: "page" },
-  { label: "Vergunningen", url: "#vergunningen" },
-  { label: "Rijksoverheid", url: "https://www.rijksoverheid.nl/", mode: "extern" },
-  { label: "Download de afvalkalender", url: "afvalkalender.pdf", mode: "download" },
-];
-
-function renderColorMode(mode: "light" | "dark", label: string) {
-  return html`
-    <nav class="dso-storybook-link-on-${mode}" aria-label=${label}>
-      <ul>
-        ${colorModeLinks.map((link) => html`<li>${linkTemplate(link)}</li>`)}
-      </ul>
-    </nav>
-  `;
-}
-
-export const OnLightColorMode: LinkStory = {
-  name: "On Light color mode",
-  render: () => renderColorMode("light", "Links op een lichte achtergrond"),
-};
-
-export const OnDarkColorMode: LinkStory = {
-  name: "On Dark color mode",
-  render: () => renderColorMode("dark", "Links op een donkere achtergrond"),
 };

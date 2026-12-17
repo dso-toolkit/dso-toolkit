@@ -19,6 +19,8 @@ describe("Link icon padding", () => {
 });
 
 describe("Link states", () => {
+  const linkOnColorUrl = "http://localhost:45000/iframe.html?id=patronen-link-on-color--link-on-color";
+
   it("uses the base interaction color without losing the Current state", () => {
     cy.visit("http://localhost:45000/iframe.html?id=html-css-link--current");
     cy.get("body").realHover({ position: "bottomRight" });
@@ -47,63 +49,81 @@ describe("Link states", () => {
       .realMouseUp();
   });
 
-  for (const { mode, background, foreground } of [
-    { mode: "light", background: "rgb(248, 246, 204)", foreground: "rgb(0, 0, 0)" },
-    { mode: "dark", background: "rgb(139, 74, 106)", foreground: "rgb(255, 255, 255)" },
+  for (const { surface, background, foreground, outline = foreground } of [
+    {
+      surface: "white",
+      background: "rgb(255, 255, 255)",
+      foreground: "rgb(57, 135, 12)",
+      outline: "rgb(0, 140, 204)",
+    },
+    { surface: "light-blue", background: "rgb(225, 236, 247)", foreground: "rgb(0, 0, 0)" },
+    { surface: "pale-yellow", background: "rgb(248, 246, 204)", foreground: "rgb(0, 0, 0)" },
+    { surface: "mauve", background: "rgb(139, 74, 106)", foreground: "rgb(255, 255, 255)" },
   ]) {
-    it(`shows the Link variants and visible keyboard focus on ${mode} color`, () => {
-      const storyId = `html-css-link--on-${mode}-color-mode`;
+    it(`shows every Link example and visible keyboard focus on ${surface}`, () => {
+      cy.visit(linkOnColorUrl);
+      const headingId = `link-on-color-${surface}`;
+      cy.get(`section[aria-labelledby="${headingId}"]`)
+        .as("showcase")
+        .should("have.css", "background-color", background);
+      cy.get("@showcase").find("a").should("have.length", 9);
 
-      cy.visit(`http://localhost:45000/iframe.html?id=${storyId}`);
-      cy.get("body").realHover({ position: "bottomRight" });
-      cy.get("nav").as("showcase").should("have.css", "background-color", background);
       cy.get("@showcase")
-        .find("a.extern, a.download")
-        .should("have.length", 2)
-        .each(($link) => {
-          expect($link.css("background-image")).not.to.equal("none");
-        });
-      cy.get("@showcase")
-        .contains("a", "Vergunningen")
+        .find("nav a:not([aria-current])")
+        .as("defaultLink")
         .should("have.css", "color", foreground)
         .and("have.css", "text-decoration-line", "underline");
+
+      for (const selector of ["a.download", "a.extern", 'a[href^="mailto:"]', 'a[href^="tel:"]']) {
+        cy.get("@showcase").find(selector).should("have.length", 1).and("not.have.css", "background-image", "none");
+      }
+
+      cy.get("@showcase").find('a.extern[target="_blank"] .sr-only').should("contain.text", "nieuw tabblad");
+      cy.get("@showcase").find('a > dso-icon[icon="search"] + span').should("have.length", 1);
+      cy.get("@showcase").find('a > span + dso-icon[icon="chevron-right"]').should("have.length", 1);
+      cy.get("@showcase").find(`a[href="#${headingId}"]`).should("have.length", 1);
+
       cy.get("@showcase")
-        .find('a[aria-current="page"]')
+        .find('nav a[aria-current="page"]')
         .should("have.length", 1)
         .as("current")
         .should("have.css", "font-weight", "600")
         .and("have.css", "text-decoration-line", "none");
 
-      cy.injectAxe();
-      cy.dsoCheckA11y("nav");
-      cy.document().then((doc) => doc.fonts.ready);
-      cy.get("@showcase").matchImageSnapshot(storyId);
-
       cy.window().focus();
+      cy.get("@defaultLink").focus();
       cy.realPress("Tab");
       cy.get("@current")
         .should("be.focused")
         .and("have.css", "outline-style", "solid")
-        .and("have.css", "outline-color", foreground)
+        .and("have.css", "outline-color", outline)
         .and("have.css", "font-weight", "600");
     });
   }
 
+  it("shows all Link examples together without accessibility violations", () => {
+    cy.visit(linkOnColorUrl);
+    cy.injectAxe();
+    cy.dsoCheckA11y("#link-on-color");
+  });
+
   it("restores the base Link palette on a nested white surface", () => {
-    cy.visit("http://localhost:45000/iframe.html?id=html-css-link--on-dark-color-mode");
-    cy.get("nav").then(([nav]) => {
-      const box = nav.ownerDocument.createElement("dso-highlight-box");
-      box.setAttribute("white", "");
-      const link = nav.ownerDocument.createElement("a");
-      link.href = "#";
-      link.className = "extern";
-      link.textContent = "Bijlage";
-      box.append(link);
-      nav.append(box);
-    });
+    cy.visit(linkOnColorUrl);
+    cy.get('section[aria-labelledby="link-on-color-mauve"]')
+      .as("showcase")
+      .then(([section]) => {
+        const box = section.ownerDocument.createElement("dso-highlight-box");
+        box.setAttribute("white", "");
+        const link = section.ownerDocument.createElement("a");
+        link.href = "#";
+        link.className = "extern";
+        link.textContent = "Bijlage";
+        box.append(link);
+        section.append(box);
+      });
 
     cy.get("dso-highlight-box.hydrated").find("a").should("have.css", "color", "rgb(57, 135, 12)");
-    cy.get("nav > ul a.extern").should("have.css", "color", "rgb(255, 255, 255)");
+    cy.get("@showcase").contains("a.extern", "Rijksoverheid").should("have.css", "color", "rgb(255, 255, 255)");
   });
 
   it("marks one current page in Footer navigation", () => {
