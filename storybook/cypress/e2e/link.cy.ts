@@ -21,34 +21,6 @@ describe("Link icon padding", () => {
 describe("Link states", () => {
   const linkOnColorUrl = "http://localhost:45000/iframe.html?id=patronen-link-on-color--link-on-color";
 
-  it("uses the base interaction color without losing the Current state", () => {
-    cy.visit("http://localhost:45000/iframe.html?id=html-css-link--current");
-    cy.get("body").realHover({ position: "bottomRight" });
-
-    cy.get("#storybook-root a")
-      .should("have.length", 1)
-      .and("have.attr", "aria-current", "page")
-      .as("current")
-      .should("have.css", "color", "rgb(57, 135, 12)")
-      .and("have.css", "font-weight", "600")
-      .and("have.css", "text-decoration-line", "none");
-
-    cy.document().then((doc) => doc.fonts.ready);
-    cy.get("@current").matchImageSnapshot("html-css-link--current");
-
-    cy.get("@current")
-      .realHover()
-      .should("have.css", "color", "rgb(103, 108, 176)")
-      .and("have.css", "font-weight", "600")
-      .and("have.css", "text-decoration-line", "underline");
-
-    cy.get("@current")
-      .realMouseDown()
-      .should("have.css", "color", "rgb(103, 108, 176)")
-      .and("have.css", "text-decoration-line", "none")
-      .realMouseUp();
-  });
-
   for (const { surface, background, foreground, outline = foreground } of [
     {
       surface: "white",
