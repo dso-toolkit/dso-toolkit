@@ -21,6 +21,37 @@ describe("Link icon padding", () => {
 describe("Link states", () => {
   const linkOnColorUrl = "http://localhost:45000/iframe.html?id=patronen-link-on-color--link-on-color";
 
+  it("uses the regular link styling when hovering or pressing the current link", () => {
+    cy.visit(linkOnColorUrl);
+    cy.get('#storybook-root section[aria-labelledby="link-on-color-white"] nav a[aria-current="page"]')
+      .as("current")
+      .realHover()
+      .should("have.css", "font-weight", "400")
+      .and("have.css", "color", "rgb(103, 108, 176)")
+      .and("have.css", "text-decoration-line", "underline");
+
+    cy.get("@current")
+      .realMouseDown()
+      .should("have.css", "font-weight", "400")
+      .and("have.css", "color", "rgb(103, 108, 176)")
+      .and("have.css", "text-decoration-line", "none")
+      .realMouseUp();
+  });
+
+  it("gives each Default link a separate URL from the regular docs entry", () => {
+    cy.visit(linkOnColorUrl);
+    cy.get<HTMLAnchorElement>("#link-on-color nav a:not([aria-current])").should(($links) => {
+      expect($links).to.have.length(4);
+      const urls = $links.toArray().map((link) => new URL(link.href));
+
+      expect(new Set(urls.map((url) => url.href)).size).to.eq(urls.length);
+      for (const { searchParams } of urls) {
+        expect(searchParams.get("path")).to.eq("/docs/html-css-link--docs");
+        expect(searchParams.size).to.be.greaterThan(1);
+      }
+    });
+  });
+
   for (const { surface, background, foreground, outline = foreground } of [
     {
       surface: "white",
@@ -34,6 +65,7 @@ describe("Link states", () => {
   ]) {
     it(`shows every Link example and visible keyboard focus on ${surface}`, () => {
       cy.visit(linkOnColorUrl);
+      cy.get("body").realHover({ position: "bottomRight" });
       const headingId = `link-on-color-${surface}`;
       cy.get(`section[aria-labelledby="${headingId}"]`)
         .as("showcase")
@@ -69,7 +101,8 @@ describe("Link states", () => {
         .should("be.focused")
         .and("have.css", "outline-style", "solid")
         .and("have.css", "outline-color", outline)
-        .and("have.css", "font-weight", "600");
+        .and("have.css", "font-weight", "400")
+        .and("have.css", "text-decoration-line", "underline");
     });
   }
 
