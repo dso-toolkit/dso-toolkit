@@ -20,13 +20,6 @@ export const Default: LinkStory = {
   },
 };
 
-export const Current: LinkStory = {
-  args: {
-    ...Default.args,
-    ariaCurrent: "page",
-  },
-};
-
 export const DownloadLink: LinkStory = {
   args: {
     label: "Download Afvalkalender 2017",
