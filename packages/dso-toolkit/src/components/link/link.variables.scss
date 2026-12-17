@@ -3,6 +3,19 @@
 $link-color: colors.$grasgroen;
 $link-hover-color: colors.$scampi;
 $link-visited-color: colors.$mauve;
+$link-current-font-weight: 600;
+
+$link-on-light: (
+  "color": colors.$zwart,
+  "visited-color": colors.$grijs-80,
+  "icon-color": "zwart",
+);
+
+$link-on-dark: (
+  "color": colors.$wit,
+  "visited-color": colors.$grijs-10,
+  "icon-color": "wit",
+);
 
 $link-underline-offset: 15%;
 

@@ -27,6 +27,7 @@ export const linkArgTypes: ArgTypes<LinkArgs> = {
     },
   },
   mode: {
+    name: "Variant",
     options: [undefined, "download", "extern"],
     control: {
       type: "select",
