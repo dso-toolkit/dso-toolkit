@@ -23,11 +23,6 @@ const backgrounds = [
 
 const linkExample = "./iframe.html?id=html-css-link--link-with-icon";
 
-const navigationLinks: { kind: string; link: Link }[] = [
-  { kind: "Default", link: { label: "Link-documentatie", url: "./?path=/docs/html-css-link--docs" } },
-  { kind: "Current", link: { label: "Link on color", url: "#link-on-color", ariaCurrent: "page" } },
-];
-
 const otherLinks: { kind: string; link: Link }[] = [
   {
     kind: "Download Link",
@@ -57,7 +52,16 @@ export const LinkOnColor: StoryObj = {
           <section class="link-on-color__panel link-on-color__panel--${id}" aria-labelledby=${headingId}>
             <h2 class="sr-only" id=${headingId}>${label}</h2>
             <nav aria-label=${`Voorbeeldnavigatie op ${label}`}>
-              <dl class="link-on-color__examples">${navigationLinks.map(renderExample)}</dl>
+              <dl class="link-on-color__examples">
+                ${renderExample({
+                  kind: "Default",
+                  link: { label: "Link-documentatie", url: `./?path=/docs/html-css-link--docs&link-on-color=${id}` },
+                })}
+                ${renderExample({
+                  kind: "Current",
+                  link: { label: "Link on color", url: "#link-on-color", ariaCurrent: "page" },
+                })}
+              </dl>
             </nav>
             <dl class="link-on-color__examples">
               ${otherLinks.map(renderExample)}

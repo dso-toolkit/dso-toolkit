@@ -9,7 +9,7 @@ a {
   &:where(:not(.dso-primary, .dso-secondary, .dso-tertiary, .dso-map)) {
     @include link-mixins.linkIcons();
 
-    &:where([href][aria-current="page"]) {
+    &:where([href][aria-current="page"]:not(:hover, :focus-visible, :active)) {
       font-weight: link-variables.$link-current-font-weight;
       text-decoration: none;
     }
