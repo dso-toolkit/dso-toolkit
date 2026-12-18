@@ -15,7 +15,7 @@
   }
 }
 
-@mixin root($max-width: null) {
+@mixin root($max-width: null, $action-padding-block-end: units.$padding-base-block) {
   .dso-navbar {
     @include declarations-below-screen($max-width) {
       min-block-size: units.$u4;
@@ -66,6 +66,7 @@
           display: flex;
           align-items: center;
           gap: units.$u1;
+          padding-block-end: $action-padding-block-end;
           padding-inline-end: units.$u1 * 0.5;
           grid-column: 2;
           grid-row: 1;

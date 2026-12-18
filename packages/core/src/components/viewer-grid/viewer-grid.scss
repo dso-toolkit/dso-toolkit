@@ -362,7 +362,7 @@ slot[name="legend"] {
   }
 }
 
-@include navbar.root($mobile-max);
+@include navbar.root($mobile-max, core-viewer-grid-variables.$navbar-actions-padding-block-end);
 
 .dso-navbar {
   @media screen and (max-width: $mobile-max) {
