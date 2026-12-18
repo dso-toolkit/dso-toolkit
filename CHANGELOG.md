@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Fixed
+* Badge: Toggletip sluit bij een klik op de eigen inhoud ([#4130](https://github.com/dso-toolkit/dso-toolkit/issues/4130))
+
 ### Task
 * Core: Gedeelde helper isEventInside in utils ([#4129](https://github.com/dso-toolkit/dso-toolkit/issues/4129))
 * Packages: Dependencies updates ([#4035](https://github.com/dso-toolkit/dso-toolkit/issues/4035))

@@ -91,6 +91,24 @@ describe("AdvancedSelect", () => {
     cy.get("dso-advanced-select.hydrated").shadow().find("button.active-option").find("dso-label").should("exist");
   });
 
+  it("closes the first badge toggletip when tabbing to the second badge", { browser: "!firefox" }, () => {
+    cy.visit("http://localhost:45000/iframe.html?id=core-advanced-select--default");
+
+    const badge = (index: number) => cy.get("dso-advanced-select.hydrated").shadow().find("dso-badge").eq(index);
+    const button = (index: number) => badge(index).shadow().find(".toggletip-button");
+    const toggletip = (index: number) => badge(index).shadow().find(".dso-tooltip + .dso-tooltip");
+
+    button(0).focus().should("have.focus");
+    cy.realPress("Enter");
+    toggletip(0).should("match", ":popover-open");
+    cy.realPress("Tab");
+    button(1).should("have.focus");
+    toggletip(0).should("not.match", ":popover-open");
+    cy.realPress("Enter");
+    toggletip(1).should("match", ":popover-open");
+    toggletip(0).should("not.match", ":popover-open");
+  });
+
   it(
     "delegates focus to first interactive element when clicked on some non-interactive part",
     { browser: "!firefox" },

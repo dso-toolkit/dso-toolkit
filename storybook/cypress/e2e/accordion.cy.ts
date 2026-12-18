@@ -477,33 +477,6 @@ describe("Accordion", () => {
     });
   });
 
-  describe("With Badge", () => {
-    beforeEach(() => {
-      cy.viewport(360, 640);
-      cy.visit("http://localhost:45000/iframe.html?id=core-accordion--compact-black&args=badge:!true");
-    });
-
-    it("does not toggle the section when the badge is clicked", () => {
-      cy.get("dso-accordion.hydrated")
-        .find("dso-accordion-section:nth-child(2)")
-        .as("section")
-        .then(($section) => {
-          $section.on("dsoToggleClick", cy.stub().as("dsoToggleClick"));
-        });
-
-      cy.get("@section").find('[slot="badge"] dso-badge.hydrated').should("contain.text", "!");
-      cy.get("@section").find('[slot="badge"] dso-badge').click();
-
-      cy.get("@dsoToggleClick").should("not.be.called");
-
-      cy.get("@section").shadow().find(".dso-section-handle > button").click();
-
-      cy.get("@dsoToggleClick").should("be.calledOnce");
-
-      cy.get("dso-accordion.hydrated").matchImageSnapshot({ failureThreshold: 0 });
-    });
-  });
-
   ["compact", "compact-black"].forEach((variant) => {
     describe(`Nested ${variant}`, () => {
       beforeEach(() => {
@@ -603,6 +576,50 @@ describe("Accordion", () => {
             expect(gap, "gap below wrapped nested accordion as last element").to.be.closeTo(0, 0.5);
           });
       });
+    });
+  });
+});
+
+describe("Accordion", () => {
+  describe("With Badge", () => {
+    beforeEach(() => {
+      cy.viewport(360, 640);
+    });
+
+    function visitWithBadge(story: "default" | "compact-black") {
+      cy.visit(`http://localhost:45000/iframe.html?id=core-accordion--${story}&args=badge:!true`);
+      cy.get("dso-accordion.hydrated")
+        .find("dso-accordion-section:nth-child(2)")
+        .as("section")
+        .then(($section) => {
+          $section.on("dsoToggleClick", cy.stub().as("dsoToggleClick"));
+        });
+      cy.get("@section").find('[slot="badge"] dso-badge.hydrated').as("badge");
+    }
+
+    it("keeps the badge toggletip open when its text is clicked", { browser: "!firefox" }, () => {
+      const toggletip = () => cy.get("@badge").shadow().find(".dso-tooltip + .dso-tooltip");
+
+      visitWithBadge("default");
+      cy.get("@badge").shadow().find(".toggletip-button").realClick();
+      toggletip().should("match", ":popover-open").and("have.css", "opacity", "1");
+      cy.get("@badge").find('[slot="toggletip"]').realClick();
+      cy.window().then((win) => new Cypress.Promise((resolve) => win.requestAnimationFrame(() => resolve(null))));
+      toggletip().should("match", ":popover-open");
+      cy.get("@dsoToggleClick").should("not.have.been.called");
+      cy.document().then((document) => document.body.appendChild(document.createElement("button")).focus());
+      toggletip().should("not.match", ":popover-open");
+    });
+
+    it("does not toggle the section when the badge is clicked", () => {
+      visitWithBadge("compact-black");
+      cy.get("@badge").should("contain.text", "!").click();
+      cy.get("@dsoToggleClick").should("not.be.called");
+
+      cy.get("@section").shadow().find(".dso-section-handle > button").click();
+      cy.get("@dsoToggleClick").should("be.calledOnce");
+
+      cy.get("dso-accordion.hydrated").matchImageSnapshot({ failureThreshold: 0 });
     });
   });
 });

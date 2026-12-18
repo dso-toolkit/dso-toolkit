@@ -1,3 +1,5 @@
+import { emulateSafariMouseFocus } from "../support/focus-emulation";
+
 describe("Badge", () => {
   const stories = ["attention", "error", "info", "outline", "plain", "primary", "success", "warning"];
 
@@ -53,6 +55,60 @@ describe("Badge", () => {
         .find(".toggletip-button + .dso-tooltip")
         .should("have.css", "visibility", "visible")
         .should("have.css", "opacity", "1");
+    });
+
+    const toggletip = () => getComponent().shadow().find(".dso-tooltip + .dso-tooltip");
+    const toggleButton = () => getComponent().shadow().find(".toggletip-button");
+    const content = () => getComponent().find('[slot="toggletip"]');
+    const nextFrame = () =>
+      cy.window().then((win) => new Cypress.Promise((resolve) => win.requestAnimationFrame(() => resolve(null))));
+
+    const openToggletip = () => {
+      toggleButton().realClick();
+      toggletip().should("have.css", "opacity", "1");
+    };
+
+    it("keeps the toggletip open when clicking its text and closes on Escape", { browser: "!firefox" }, () => {
+      openToggletip();
+      content().realClick();
+      nextFrame();
+      getComponent().shadow().find(".dso-badge").should("have.class", "toggled");
+      cy.realPress("Escape");
+      toggletip().should("have.css", "visibility", "hidden");
+    });
+
+    it("delivers a link click without mouse focus as in Safari", { browser: "!firefox" }, () => {
+      const linkClick = cy.stub();
+      content().invoke("html", '<a href="#">Meer informatie</a>');
+      openToggletip();
+      content()
+        .find("a")
+        .then(($link) => {
+          $link.get(0)!.addEventListener("click", (event) => {
+            event.preventDefault();
+            linkClick();
+          });
+          emulateSafariMouseFocus($link);
+        })
+        .realClick();
+      cy.wrap(linkClick).should("have.been.calledOnce");
+      toggletip().should("have.css", "visibility", "visible");
+    });
+
+    it("closes on an outside pointerdown without moving focus", () => {
+      openToggletip();
+      cy.window().then((win) =>
+        win.document.body.dispatchEvent(new win.PointerEvent("pointerdown", { bubbles: true, composed: true })),
+      );
+      toggletip().should("have.css", "visibility", "hidden");
+    });
+
+    it("closes when focus moves outside the badge without a click", () => {
+      openToggletip();
+      content().invoke("attr", "tabindex", "-1").focus().should("have.focus");
+      toggletip().should("have.css", "visibility", "visible");
+      cy.document().then((document) => document.body.appendChild(document.createElement("button")).focus());
+      toggletip().should("have.css", "visibility", "hidden");
     });
 
     const placements = [
