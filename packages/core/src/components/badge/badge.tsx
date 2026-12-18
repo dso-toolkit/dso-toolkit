@@ -27,6 +27,7 @@ export class Badge implements ComponentInterface {
   private toggletipArrowElRef?: HTMLSpanElement;
   private mutationObserver?: MutationObserver;
   private restrictContentElement?: HTMLElement;
+  private pointerDownInside = false;
 
   private tooltipController = new TooltipController({
     getReferenceElement: () => this.buttonElRef,
@@ -95,18 +96,38 @@ export class Badge implements ComponentInterface {
 
   @Listen("focusin", { target: "document", capture: true })
   onDocumentFocusIn(event: FocusEvent) {
-    this.handleOutsideEvent(event);
+    if (this.toggletipActive && !this.pointerDownInside && !isEventInside(this.host, event)) {
+      this.toggletipActive = false;
+    }
   }
+
+  private focusOutListener = (event: FocusEvent) => {
+    const nextTarget = event.relatedTarget;
+
+    if (
+      this.toggletipActive &&
+      !this.pointerDownInside &&
+      nextTarget instanceof Node &&
+      !this.host.contains(nextTarget) &&
+      !this.host.shadowRoot?.contains(nextTarget)
+    ) {
+      this.toggletipActive = false;
+    }
+  };
 
   @Listen("pointerdown", { target: "document", capture: true })
   onDocumentPointerDown(event: PointerEvent) {
-    this.handleOutsideEvent(event);
-  }
+    this.pointerDownInside = this.toggletipActive && isEventInside(this.host, event);
 
-  private handleOutsideEvent(event: Event) {
-    if (this.toggletipActive && !isEventInside(this.host, event)) {
+    if (this.toggletipActive && !this.pointerDownInside) {
       this.toggletipActive = false;
     }
+  }
+
+  @Listen("pointerup", { target: "document", capture: true })
+  @Listen("pointercancel", { target: "document", capture: true })
+  onDocumentPointerEnd() {
+    this.pointerDownInside = false;
   }
 
   componentDidRender() {
@@ -143,7 +164,7 @@ export class Badge implements ComponentInterface {
   render() {
     return (
       (this.hasToggletip && (
-        <Host>
+        <Host onFocusout={this.focusOutListener}>
           <button
             ref={(el) => (this.buttonElRef = el)}
             type="button"
