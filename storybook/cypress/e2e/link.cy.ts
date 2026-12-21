@@ -96,41 +96,45 @@ describe("Link states", () => {
     });
   });
 
-  // Cypress's Electron runner doesn't reflect navigation in the painted :visited state.
-  it("paints visited text mauve and keeps the inline icon green", { browser: "chrome" }, () => {
-    const icon = 'section[aria-labelledby="link-on-color-white"] a > dso-icon[icon="search"]';
-    const text = `${icon} + span`;
-    const visitId = String(Date.now());
+  it(
+    "paints the forced Visited state mauve and keeps the inline icon green",
+    { browser: { family: "chromium" } },
+    () => {
+      const icon = 'section[aria-labelledby="link-on-color-white"] a > dso-icon[icon="search"]';
+      const text = `${icon} + span`;
 
-    function getLinkWithTestUrl() {
-      return cy
-        .get(icon)
+      cy.visit(linkOnColorUrl);
+      cy.get(icon)
         .closest<HTMLAnchorElement>("a")
         .then(([link]) => {
           const url = new URL(link.href);
-          url.searchParams.set("visit-check", visitId);
+          url.searchParams.set("visited-state-test", crypto.randomUUID());
           link.href = url.href;
-          return link;
         });
-    }
+      cy.get("body").realHover({ position: "bottomRight" });
+      cy.document().then((doc) => doc.fonts.ready);
+      expectPaintedColor(text, "link-text-before-visit", "green");
 
-    cy.visit(linkOnColorUrl);
-    getLinkWithTestUrl();
-    cy.get("body").realHover({ position: "bottomRight" });
-    cy.document().then((doc) => doc.fonts.ready);
-    expectPaintedColor(text, "link-text-before-visit", "green");
+      const cdp = (command: string, params = {}) => Cypress.automation("remote:debugger:protocol", { command, params });
 
-    cy.get(icon).closest("a").realClick();
-    cy.location("search").should("include", `visit-check=${visitId}`);
-    cy.go("back");
-    getLinkWithTestUrl().then((link) => link.blur());
-    cy.get("body").realHover({ position: "bottomRight" });
-    cy.document().then((doc) => doc.fonts.ready);
+      cy.then(async () => {
+        await cdp("DOM.enable");
+        await cdp("CSS.enable");
+        await cdp("DOM.getDocument");
+        const { result } = await cdp("Runtime.evaluate", {
+          expression: `document.querySelector('iframe.aut-iframe').contentDocument.querySelector(${JSON.stringify(icon)}).closest('a')`,
+        });
+        expect(result.objectId, JSON.stringify(result)).to.be.a("string");
+        const { nodeId } = await cdp("DOM.requestNode", { objectId: result.objectId });
+        expect(nodeId).to.be.greaterThan(0);
+        await cdp("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["visited"] });
+      });
 
-    // Computed styles intentionally hide visited colors; check the pixels the browser painted.
-    expectPaintedColor(text, "link-text-after-visit", "mauve");
-    expectPaintedColor(icon, "link-icon-after-visit", "green");
-  });
+      // Computed styles intentionally hide visited colors; check the pixels the browser paints.
+      expectPaintedColor(text, "link-text-after-visit", "mauve");
+      expectPaintedColor(icon, "link-icon-after-visit", "green");
+    },
+  );
 
   for (const { surface, background, foreground, outline = foreground } of [
     {
