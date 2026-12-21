@@ -582,10 +582,6 @@ describe("Accordion", () => {
 
 describe("Accordion", () => {
   describe("With Badge", () => {
-    beforeEach(() => {
-      cy.viewport(360, 640);
-    });
-
     function visitWithBadge(story: "default" | "compact-black") {
       cy.visit(`http://localhost:45000/iframe.html?id=core-accordion--${story}&args=badge:!true`);
       cy.get("dso-accordion.hydrated")
@@ -597,19 +593,42 @@ describe("Accordion", () => {
       cy.get("@section").find('[slot="badge"] dso-badge.hydrated').as("badge");
     }
 
-    it("keeps the badge toggletip open when its text is clicked", { browser: "!firefox" }, () => {
-      const toggletip = () => cy.get("@badge").shadow().find(".dso-tooltip + .dso-tooltip");
-
-      visitWithBadge("default");
-      cy.get("@badge").shadow().find(".toggletip-button").realClick();
-      toggletip().should("match", ":popover-open").and("have.css", "opacity", "1");
-      cy.get("@badge").find('[slot="toggletip"]').realClick();
-      cy.window().then((win) => new Cypress.Promise((resolve) => win.requestAnimationFrame(() => resolve(null))));
-      toggletip().should("match", ":popover-open");
-      cy.get("@dsoToggleClick").should("not.have.been.called");
-      cy.document().then((document) => document.body.appendChild(document.createElement("button")).focus());
-      toggletip().should("not.match", ":popover-open");
+    beforeEach(() => {
+      cy.viewport(360, 640);
     });
+
+    for (const action of ["realClick", "realTouch"] as const) {
+      const gesture = action === "realClick" ? "clicking" : "tapping";
+
+      const options = { browser: "!firefox", scrollBehavior: false } as const;
+
+      it(`keeps the badge toggletip open when ${gesture} its text`, options, () => {
+        const toggletip = () => cy.get("@badge").shadow().find(".dso-tooltip + .dso-tooltip");
+        const textClick = cy.stub();
+
+        if (action === "realTouch") {
+          cy.viewport(320, 568);
+        }
+
+        visitWithBadge("default");
+        cy.document().then((document) => document.fonts.ready);
+        cy.get("@badge").shadow().find(".toggletip-button").should("be.visible")[action]();
+        toggletip().should("match", ":popover-open").and("have.css", "opacity", "1");
+        cy.get("@badge")
+          .find('[slot="toggletip"]')
+          .as("content")
+          .then(($content) => {
+            $content.on("click", textClick);
+          });
+        cy.get("@content")[action]();
+        cy.wrap(textClick).should("have.been.calledOnce");
+        cy.window().then((win) => new Cypress.Promise((resolve) => win.requestAnimationFrame(() => resolve(null))));
+        toggletip().should("match", ":popover-open");
+        cy.get("@dsoToggleClick").should("not.have.been.called");
+        cy.document().then((document) => document.body.appendChild(document.createElement("button")).focus());
+        toggletip().should("not.match", ":popover-open");
+      });
+    }
 
     it("does not toggle the section when the badge is clicked", () => {
       visitWithBadge("compact-black");

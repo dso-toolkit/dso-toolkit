@@ -115,8 +115,11 @@ export class Badge implements ComponentInterface {
     }
   };
 
+  // Bij touch kan Chromium na pointerup nog mousedown afvuren vóór de focuswisseling.
+  // Daarom bewaken we ook de periode tussen mousedown en mouseup.
   @Listen("pointerdown", { target: "document", capture: true })
-  onDocumentPointerDown(event: PointerEvent) {
+  @Listen("mousedown", { target: "document", capture: true })
+  onDocumentPointerDown(event: MouseEvent) {
     this.pointerDownInside = this.toggletipActive && isEventInside(this.host, event);
 
     if (this.toggletipActive && !this.pointerDownInside) {
@@ -125,6 +128,7 @@ export class Badge implements ComponentInterface {
   }
 
   @Listen("pointerup", { target: "document", capture: true })
+  @Listen("mouseup", { target: "document", capture: true })
   @Listen("pointercancel", { target: "document", capture: true })
   onDocumentPointerEnd() {
     this.pointerDownInside = false;
