@@ -1,10 +1,11 @@
-import { Component, ComponentInterface, Element, Host, Prop, State, h } from "@stencil/core";
+import { Component, ComponentInterface, Element, Host, Listen, Prop, State, h } from "@stencil/core";
 import { clsx } from "clsx";
 
 import { ToggletipController } from "../../functional-components/tooltip/toggletip.controller";
 import { TooltipController } from "../../functional-components/tooltip/tooltip.controller";
 import { Tooltip } from "../../functional-components/tooltip/tooltip.functional-component";
 import { TooltipPlacement } from "../../functional-components/tooltip/tooltip.interfaces";
+import { isEventInside } from "../../utils/is-event-inside";
 
 import { BadgeStatus } from "./badge.interfaces";
 
@@ -26,6 +27,7 @@ export class Badge implements ComponentInterface {
   private toggletipArrowElRef?: HTMLSpanElement;
   private mutationObserver?: MutationObserver;
   private restrictContentElement?: HTMLElement;
+  private pointerDownInside = false;
 
   private tooltipController = new TooltipController({
     getReferenceElement: () => this.buttonElRef,
@@ -85,19 +87,52 @@ export class Badge implements ComponentInterface {
     this.tooltipController.hide();
   };
 
-  private keyDownHandler = (event: KeyboardEvent) => {
-    if (!this.toggletipActive) return;
+  @Listen("keydown", { target: "document" })
+  onDocumentKeyDown(event: KeyboardEvent) {
+    if (this.toggletipActive && event.key === "Escape") {
+      this.toggletipActive = false;
+    }
+  }
 
-    if (event.key === "Escape") {
+  @Listen("focusin", { target: "document", capture: true })
+  onDocumentFocusIn(event: FocusEvent) {
+    if (this.toggletipActive && !this.pointerDownInside && !isEventInside(this.host, event)) {
+      this.toggletipActive = false;
+    }
+  }
+
+  private focusOutListener = (event: FocusEvent) => {
+    const nextTarget = event.relatedTarget;
+
+    if (
+      this.toggletipActive &&
+      !this.pointerDownInside &&
+      nextTarget instanceof Node &&
+      !this.host.contains(nextTarget) &&
+      !this.host.shadowRoot?.contains(nextTarget)
+    ) {
       this.toggletipActive = false;
     }
   };
 
-  private focusOutHandler = (event: FocusEvent) => {
-    if (!this.host.contains(event.relatedTarget as Node)) {
+  // Bij touch kan Chromium na pointerup nog mousedown afvuren vóór de focuswisseling.
+  // Daarom bewaken we ook de periode tussen mousedown en mouseup.
+  @Listen("pointerdown", { target: "document", capture: true })
+  @Listen("mousedown", { target: "document", capture: true })
+  onDocumentPointerDown(event: MouseEvent) {
+    this.pointerDownInside = this.toggletipActive && isEventInside(this.host, event);
+
+    if (this.toggletipActive && !this.pointerDownInside) {
       this.toggletipActive = false;
     }
-  };
+  }
+
+  @Listen("pointerup", { target: "document", capture: true })
+  @Listen("mouseup", { target: "document", capture: true })
+  @Listen("pointercancel", { target: "document", capture: true })
+  onDocumentPointerEnd() {
+    this.pointerDownInside = false;
+  }
 
   componentDidRender() {
     if (!this.hasToggletip) {
@@ -133,7 +168,7 @@ export class Badge implements ComponentInterface {
   render() {
     return (
       (this.hasToggletip && (
-        <Host onKeyDown={this.keyDownHandler} onFocusout={this.focusOutHandler}>
+        <Host onFocusout={this.focusOutListener}>
           <button
             ref={(el) => (this.buttonElRef = el)}
             type="button"
