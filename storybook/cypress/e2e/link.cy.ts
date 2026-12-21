@@ -21,6 +21,50 @@ describe("Link icon padding", () => {
 describe("Link states", () => {
   const linkOnColorUrl = "http://localhost:45000/iframe.html?id=patronen-link-on-color--link-on-color";
 
+  function expectPaintedColor(selector: string, name: string, color: "green" | "mauve") {
+    let path: string;
+
+    cy.get(selector)
+      .screenshot(name, {
+        onAfterScreenshot: (_element, screenshot) => {
+          path = screenshot.path;
+        },
+      })
+      .then(() => cy.readFile(path, "base64"))
+      .then((base64: string) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${base64}`;
+
+        return image.decode().then(() => {
+          const canvas = document.createElement("canvas");
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          const context = canvas.getContext("2d");
+          if (!context) {
+            throw new Error("Cannot read the Link screenshot without a 2D canvas context");
+          }
+
+          context.drawImage(image, 0, 0);
+          const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+          function countPixelsNear(red: number, green: number, blue: number) {
+            let count = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              // Screenshots can shift RGB values slightly depending on the browser's color profile.
+              if (Math.hypot(data[i] - red, data[i + 1] - green, data[i + 2] - blue) <= 45) {
+                count++;
+              }
+            }
+            return count;
+          }
+
+          const green = countPixelsNear(57, 135, 12);
+          const mauve = countPixelsNear(139, 74, 106);
+          const [expected, other] = color === "green" ? [green, mauve] : [mauve, green];
+          expect(expected, `${name} paints ${color}`).to.be.greaterThan(Math.max(8, other));
+        });
+      });
+  }
+
   it("uses the regular link styling when hovering or pressing the current link", () => {
     cy.visit(linkOnColorUrl);
     cy.get('#storybook-root section[aria-labelledby="link-on-color-white"] nav a[aria-current="page"]')
@@ -50,6 +94,42 @@ describe("Link states", () => {
         expect(searchParams.size).to.be.greaterThan(1);
       }
     });
+  });
+
+  // Cypress's Electron runner doesn't reflect navigation in the painted :visited state.
+  it("paints visited text mauve and keeps the inline icon green", { browser: "chrome" }, () => {
+    const icon = 'section[aria-labelledby="link-on-color-white"] a > dso-icon[icon="search"]';
+    const text = `${icon} + span`;
+    const visitId = String(Date.now());
+
+    function getLinkWithTestUrl() {
+      return cy
+        .get(icon)
+        .closest<HTMLAnchorElement>("a")
+        .then(([link]) => {
+          const url = new URL(link.href);
+          url.searchParams.set("visit-check", visitId);
+          link.href = url.href;
+          return link;
+        });
+    }
+
+    cy.visit(linkOnColorUrl);
+    getLinkWithTestUrl();
+    cy.get("body").realHover({ position: "bottomRight" });
+    cy.document().then((doc) => doc.fonts.ready);
+    expectPaintedColor(text, "link-text-before-visit", "green");
+
+    cy.get(icon).closest("a").realClick();
+    cy.location("search").should("include", `visit-check=${visitId}`);
+    cy.go("back");
+    getLinkWithTestUrl().then((link) => link.blur());
+    cy.get("body").realHover({ position: "bottomRight" });
+    cy.document().then((doc) => doc.fonts.ready);
+
+    // Computed styles intentionally hide visited colors; check the pixels the browser painted.
+    expectPaintedColor(text, "link-text-after-visit", "mauve");
+    expectPaintedColor(icon, "link-icon-after-visit", "green");
   });
 
   for (const { surface, background, foreground, outline = foreground } of [
@@ -131,15 +211,38 @@ describe("Link states", () => {
     cy.get("@showcase").contains("a.extern", "Rijksoverheid").should("have.css", "color", "rgb(255, 255, 255)");
   });
 
-  it("marks one current page in Footer navigation", () => {
+  it("marks one current page in Footer navigation and uses regular weight when interacting", () => {
     cy.visit("http://localhost:45000/iframe.html?id=html-css-link-list--in-footer");
+    cy.get("body").realHover({ position: "bottomRight" });
     cy.get('footer nav[aria-label="Footernavigatie"]')
       .find('a[aria-current="page"]')
       .should("have.length", 1)
+      .as("footerCurrent")
       .and("have.css", "font-weight", "600")
       .and("have.css", "text-decoration-line", "none");
 
     cy.injectAxe();
     cy.dsoCheckA11y("footer");
+
+    cy.window().focus();
+    cy.get('footer nav[aria-label="Footernavigatie"] a.download').focus();
+    cy.realPress("Tab");
+    cy.get("@footerCurrent")
+      .should("be.focused")
+      .and("have.css", "font-weight", "400")
+      .and("have.css", "outline-style", "solid")
+      .and("have.css", "text-decoration-line", "underline");
+    cy.get("@footerCurrent").blur();
+
+    cy.get("@footerCurrent")
+      .realHover()
+      .should("have.css", "font-weight", "400")
+      .and("have.css", "text-decoration-line", "underline");
+
+    cy.get("@footerCurrent")
+      .realMouseDown()
+      .should("have.css", "font-weight", "400")
+      .and("have.css", "text-decoration-line", "none")
+      .realMouseUp();
   });
 });

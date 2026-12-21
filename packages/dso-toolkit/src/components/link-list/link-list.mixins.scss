@@ -34,7 +34,11 @@
     }
 
     a[aria-current="page"] {
-      font-weight: link.$link-current-font-weight;
+      font-weight: inherit;
+
+      &:not(:hover, :focus-visible, :active) {
+        font-weight: link.$link-current-font-weight;
+      }
     }
   }
 
