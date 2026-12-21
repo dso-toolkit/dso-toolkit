@@ -31,6 +31,8 @@ Externe links moeten `class="extern" target="_blank" rel="noopener noreferrer"` 
 
 ## Varianten
 
+Naast de standaardvariant zijn er twee varianten met een vast icoon:
+
 ### Download Link
 
 <Canvas of={Stories.DownloadLink} />
@@ -38,6 +40,41 @@ Externe links moeten `class="extern" target="_blank" rel="noopener noreferrer"` 
 ### External Link
 
 <Canvas of={Stories.ExternalLink} />
+
+## Kleurmodi
+
+In componenten zoals Alert, Banner en Highlight Box past de linkkleur zich automatisch aan de achtergrond van het
+component aan. Alleen een eigen `background-color` instellen op een element verandert de linkkleur niet.
+
+Bekijk alle linkvarianten op een witte, lichtblauwe, lichtgele en donkere achtergrond in
+[Patronen → Link on color](?path=/story/patronen-link-on-color--link-on-color).
+
+## Statussen
+
+<dl>
+  <dt>Normal</dt>
+  <dd>De link is onderstreept.</dd>
+  <dt>Hover &amp; Focus</dt>
+  <dd>De link is onderstreept. Bij toetsenbordfocus verschijnt ook een zichtbare rand.</dd>
+  <dt>Active</dt>
+  <dd>De onderstreping verdwijnt zolang de gebruiker de link ingedrukt houdt.</dd>
+  <dt>Current</dt>
+  <dd>De link verwijst naar de huidige pagina en is halfvet, zonder onderstreping in rust.</dd>
+  <dt>Visited</dt>
+  <dd>
+    De link is onderstreept. Alleen de tekst krijgt een bezoekkleur, mits het contrast voldoende blijft; het icoon
+    behoudt zijn normale kleur.
+  </dd>
+</dl>
+
+Hover, toetsenbordfocus en Active hebben voorrang op Visited. De browser bepaalt of een link bezocht is.
+Gebruik `aria-current="page"` om de huidige pagina aan te geven, bijvoorbeeld in de footer. Markeer hoogstens één link
+per navigatie als Current. Bij Hover, toetsenbordfocus en Active gelden de gewone linkstijlen. Een bezoek verandert de
+Current-stijl niet.
+
+Een Link heeft geen **Disabled**-status.
+
+## Aanvullende voorbeelden
 
 ### Link With Icon
 

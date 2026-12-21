@@ -1,6 +1,5 @@
 @use "../../variables/units";
 @use "../../variables/colors";
-@use "../button";
 @use "../link-list";
 
 @use "../../di";
@@ -13,6 +12,8 @@ footer {
   @include css-grid.full-width-row();
 
   @include set-colors.apply(colors.$grijs-5, "footer");
+
+  --_dso-link-visited-color: currentColor;
 
   border-block-start: 1px solid css-footer-variables.$border-color;
   display: block;
@@ -43,17 +44,5 @@ footer {
     margin-block-end: units.$u2;
     margin-block-start: units.$u2;
     padding-block-end: units.$u2;
-  }
-
-  a {
-    &#{button.$not-dso-buttons}:visited {
-      &,
-      &:hover,
-      &.active,
-      &:active,
-      &:focus {
-        color: currentColor;
-      }
-    }
   }
 }

@@ -58,5 +58,9 @@ export const InNav: LinkListStory = {
 };
 
 export const InFooter: LinkListStory = {
+  args: {
+    links: links().map((link) => (link.mode ? link : { ...link, ariaCurrent: "page" })),
+    navLabel: "Footernavigatie",
+  },
   render: (args) => html`<footer>${linkListTemplate(linkListArgsMapper(args))}</footer>`,
 };

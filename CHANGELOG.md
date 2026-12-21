@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Changed
+* Link: Visuele aanpassingen + state toegevoegd ([#3858](https://github.com/dso-toolkit/dso-toolkit/issues/3858))
+
 ### Fixed
 * Navbar: Uitlijning ([#4168](https://github.com/dso-toolkit/dso-toolkit/issues/4168))
 * Badge: Toggletip sluit bij een klik op de eigen inhoud ([#4130](https://github.com/dso-toolkit/dso-toolkit/issues/4130))

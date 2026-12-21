@@ -1,11 +1,7 @@
-@use "../../variables/colors";
-
 nav {
   display: block;
 
-  .dso-link-list {
-    a:visited {
-      color: colors.$grasgroen;
-    }
+  .dso-link-list:where(:not(footer *)) {
+    --_dso-link-visited-color: var(--_dso-link-color);
   }
 }

@@ -1,0 +1,39 @@
+@use "dso-toolkit/src/global/mixins/set-colors.mixin" as set-colors;
+@use "dso-toolkit/src/variables/colors";
+@use "dso-toolkit/src/variables/units";
+
+.link-on-color {
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: units.$u2;
+    padding: units.$u2;
+
+    &--white {
+      background-color: colors.$wit;
+    }
+
+    &--light-blue {
+      @include set-colors.apply(colors.$lichtblauw-20, "link-demo");
+    }
+
+    &--pale-yellow {
+      @include set-colors.apply(colors.$geel-20, "link-demo");
+    }
+
+    &--mauve {
+      @include set-colors.apply(colors.$mauve, "link-demo");
+    }
+  }
+
+  &__examples {
+    display: flex;
+    flex-direction: column;
+    gap: units.$u2;
+    margin-block: 0;
+
+    dd {
+      margin-inline-start: 0;
+    }
+  }
+}

@@ -8,6 +8,61 @@
 
 @use "../functions/contrast-color.functions" as contrast-color-functions;
 
+@function _link-palette($background-color, $is-dark-contrast) {
+  $preferred: link-variables.$link-on-light;
+  $fallback: link-variables.$link-on-dark;
+
+  @if not $is-dark-contrast {
+    $preferred: link-variables.$link-on-dark;
+    $fallback: link-variables.$link-on-light;
+  }
+
+  @if contrast-color-functions.contrast-ratio(map.get($preferred, "color"), $background-color) >= 4.5 {
+    @return $preferred;
+  }
+
+  @return $fallback;
+}
+
+@mixin _apply-link-colors($background-color, $is-white-bg, $is-dark-contrast, $icon-color) {
+  $default: currentColor;
+  $hover: currentColor;
+  $visited: currentColor;
+  $focus: initial;
+  $link-icon-color: $icon-color;
+
+  @if $is-white-bg {
+    $default: link-variables.$link-color;
+    $hover: link-variables.$link-hover-color;
+    $visited: link-variables.$link-visited-color;
+    $link-icon-color: null;
+  } @else if color.channel($background-color, "alpha") == 1 {
+    $palette: _link-palette($background-color, $is-dark-contrast);
+    $default: map.get($palette, "color");
+    $hover: $default;
+    $focus: $default;
+    $link-icon-color: map.get($palette, "icon-color");
+    $visited: map.get($palette, "visited-color");
+
+    @if contrast-color-functions.contrast-ratio($visited, $background-color) < 4.5 {
+      $visited: $default;
+    }
+  }
+
+  --_dso-link-color: #{$default};
+  --_dso-link-hover-color: #{$hover};
+  --_dso-link-visited-color: #{$visited};
+  --_dso-link-focus-color: #{$focus};
+
+  @each $mode, $cfg in link-variables.$linkIcons {
+    @if $link-icon-color {
+      --_dso-link-#{$mode}-icon: var(#{di.custom-property(map.get($cfg, "icon"), $link-icon-color)});
+    } @else {
+      --_dso-link-#{$mode}-icon: initial;
+    }
+  }
+}
+
 // Automatically applies accessible (WCAG-compliant) text and UI colors based on a given background color.
 
 // This mixin determines an appropriate contrast color for text (`light` or `dark`)
@@ -50,14 +105,8 @@
     }
   }
 
-  @if $self != "link" and not $is-white-bg {
-    --_dso-link-color: currentColor;
-    --_dso-link-hover-color: currentColor;
-    --_dso-link-visited-color: currentColor;
-
-    @each $mode, $cfg in link-variables.$linkIcons {
-      --_dso-link-#{$mode}-icon: var(#{di.custom-property(map.get($cfg, "icon"), $icon-color)});
-    }
+  @if $self != "link" and (not $is-white-bg or color.channel($background-color, "alpha") == 1) {
+    @include _apply-link-colors($background-color, $is-white-bg, $is-dark-contrast, $icon-color);
   }
 
   @if $self != "link-list" and not $is-white-bg {
