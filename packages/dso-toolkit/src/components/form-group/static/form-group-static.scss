@@ -21,12 +21,12 @@
 
     &.dso-edit {
       .dso-field-container {
-        padding-inline-end: units.$u5;
+        padding-inline-end: units.$u10;
         position: relative;
 
         dso-icon-button {
           position: absolute;
-          inset-inline-end: units.$u2;
+          inset-inline-end: units.$u4;
           inset-block-start: 0;
         }
       }

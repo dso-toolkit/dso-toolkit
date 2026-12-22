@@ -80,16 +80,16 @@
     }
   } @else if $variant != tertiary {
     dso-icon:has(+ span:not(.sr-only)) {
-      margin-inline-start: units.$u1 * -1;
+      margin-inline-start: units.$u2 * -1;
     }
 
     span:not(.sr-only) + dso-icon {
-      margin-inline-start: units.$u1;
-      margin-inline-end: units.$u1 * -1;
+      margin-inline-start: units.$u2;
+      margin-inline-end: units.$u2 * -1;
     }
 
     dso-icon + span:not(.sr-only) {
-      margin-inline-start: units.$u1;
+      margin-inline-start: units.$u2;
     }
   }
 }
@@ -99,14 +99,14 @@
   background-repeat: no-repeat;
   content: "";
   display: inline-block;
-  block-size: units.$u3;
+  block-size: units.$u6;
   vertical-align: $valign;
-  inline-size: units.$u3;
+  inline-size: units.$u6;
 
   @if $position == inline-start {
-    margin-inline-end: units.$u1;
+    margin-inline-end: units.$u2;
   } @else if $position == inline-end {
-    margin-inline-start: units.$u1;
+    margin-inline-start: units.$u2;
   }
 }
 
@@ -155,21 +155,21 @@
   &.extern::after,
   &.download::after,
   &.dso-spinner::before {
-    margin-block-end: units.$u1 * -0.5;
-    margin-block-start: units.$u1 * -0.5;
+    margin-block-end: units.$u1 * -1;
+    margin-block-start: units.$u1 * -1;
   }
 
   &.dso-spinner-left {
     &::before {
-      block-size: units.$u2;
-      inline-size: units.$u2;
+      block-size: units.$u4;
+      inline-size: units.$u4;
     }
   }
 
   &.dso-spinner-right {
     &::after {
-      block-size: units.$u2;
-      inline-size: units.$u2;
+      block-size: units.$u4;
+      inline-size: units.$u4;
     }
   }
 }
@@ -323,8 +323,8 @@
       &.dso-small:hover,
       &.dso-small:focus-visible {
         &::before {
-          block-size: units.$u2;
-          inline-size: units.$u2;
+          block-size: units.$u4;
+          inline-size: units.$u4;
         }
       }
     }
@@ -346,8 +346,8 @@
       &.dso-small:hover,
       &.dso-small:focus-visible {
         &::after {
-          block-size: units.$u2;
-          inline-size: units.$u2;
+          block-size: units.$u4;
+          inline-size: units.$u4;
         }
       }
     }
@@ -460,7 +460,7 @@
   } @else {
     dso-icon + span:not(.sr-only),
     span:not(.sr-only) + dso-icon {
-      margin-inline-start: units.$u1 * 0.5;
+      margin-inline-start: units.$u1;
     }
 
     dso-icon,
@@ -490,13 +490,13 @@
 
   border: 0;
   font-weight: 600;
-  margin-inline-end: units.$u2;
-  padding-block: units.$u1;
-  padding-inline: units.$u2;
+  margin-inline-end: units.$u4;
+  padding-block: units.$u2;
+  padding-inline: units.$u4;
   white-space: nowrap; // stylelint-disable-line declaration-property-value-disallowed-list -- No word wrapping in buttons on maps
 
   &:has(span.sr-only):has(dso-icon) {
-    padding: units.$u1;
+    padding: units.$u2;
     min-inline-size: auto;
     block-size: button-variables.$map-size;
     inline-size: button-variables.$map-size;

@@ -11,9 +11,9 @@
 
 .segmented-button {
   display: inline-flex;
-  gap: units.$u1 * 0.5;
+  gap: units.$u1;
   border: 1px solid colors.$grijs-20;
-  border-radius: units.$u1 * 1.5;
+  border-radius: units.$u3;
   flex-wrap: nowrap;
 
   label {
@@ -59,12 +59,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    block-size: units.$u3;
+    block-size: units.$u6;
     font-size: typography.$font-size-base;
     font-weight: 500;
     background: colors.$wit;
     color: colors.$grasgroen;
-    border-radius: units.$u1 * 1.5;
-    padding-inline: units.$u1 * 1.5;
+    border-radius: units.$u3;
+    padding-inline: units.$u3;
   }
 }

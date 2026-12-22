@@ -16,7 +16,8 @@ Uitgangspunt is: De voertaal van de DSO Toolkit is Nederlands, tenzij:
 
 ## Branch namen
 
-- Gebruik geen speciale tekens in branch namen. Gebruik alleen letters, cijfers en koppeltekens (`-`).
+- Begin elke branchnaam van een GitHub-issue met `#<issue-nummer>`, gevolgd door een koppelteken en een korte titel in kebab-case: `#<issue-nummer>-<korte-titel>` (bijvoorbeeld: `#4091-units-grid-van-8px-naar-4px`).
+- Gebruik verder geen speciale tekens in branchnamen. Buiten de verplichte `#` aan het begin gebruik je alleen letters, cijfers en koppeltekens (`-`).
 - Verwijder branches na het mergen van een PR.
 
 ## Pull Requests

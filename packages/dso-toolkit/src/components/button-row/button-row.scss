@@ -5,7 +5,7 @@
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: units.$u2;
+  gap: units.$u4;
 
   .dso-primary,
   .dso-secondary,
@@ -21,8 +21,8 @@
 
   &.dso-emphasized {
     background-color: colors.$grijs-5;
-    gap: units.$u4;
-    padding: units.$u2;
+    gap: units.$u8;
+    padding: units.$u4;
 
     .dso-tertiary {
       color: colors.$zwart;

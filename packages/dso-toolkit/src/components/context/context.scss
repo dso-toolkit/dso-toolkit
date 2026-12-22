@@ -11,13 +11,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  margin-block-end: units.$u1;
-  row-gap: units.$u2;
+  margin-block-end: units.$u2;
+  row-gap: units.$u4;
 
   &.dso-align-left {
     justify-content: flex-start;
-    column-gap: units.$u3;
-    row-gap: units.$u1;
+    column-gap: units.$u6;
+    row-gap: units.$u2;
 
     .dso-context-container {
       margin-inline-start: 0;
@@ -40,8 +40,8 @@
     display: flex;
 
     label {
-      margin-block-end: units.$u1;
-      margin-inline-end: units.$u1;
+      margin-block-end: units.$u2;
+      margin-inline-end: units.$u2;
     }
 
     select {
@@ -50,10 +50,10 @@
 
       -moz-appearance: none;
       -webkit-appearance: none;
-      background-position: calc(100% - #{units.$u1});
+      background-position: calc(100% - #{units.$u2});
       background-repeat: no-repeat;
       background-size: icon.$size icon.$size;
-      padding-inline-end: units.$u4;
+      padding-inline-end: units.$u8;
       inline-size: auto;
     }
   }

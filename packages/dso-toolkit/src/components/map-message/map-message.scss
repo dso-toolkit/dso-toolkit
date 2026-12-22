@@ -13,8 +13,8 @@
 .map-message-content {
   @include set-colors.apply(map-message-variables.$background, "map-message");
 
-  padding-inline: units.$u3;
-  padding-block: units.$u2;
+  padding-inline: units.$u6;
+  padding-block: units.$u4;
   inline-size: fit-content;
   max-inline-size: 100%;
   overflow-wrap: break-word;
@@ -23,13 +23,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: units.$u2;
-    padding-inline: units.$u2;
+    gap: units.$u4;
+    padding-inline: units.$u4;
   }
 
   &.has-icon {
-    padding-inline-end: units.$u2;
-    padding-inline-start: calc(#{map-message-variables.$icon-size} + #{units.$u3});
+    padding-inline-end: units.$u4;
+    padding-inline-start: calc(#{map-message-variables.$icon-size} + #{units.$u6});
   }
 
   .map-message-body {
@@ -37,7 +37,7 @@
 
     .map-message-icon {
       position: absolute;
-      inset-inline-start: calc((#{map-message-variables.$icon-size} + #{units.$u1}) * -1);
+      inset-inline-start: calc((#{map-message-variables.$icon-size} + #{units.$u2}) * -1);
       inset-block-start: 0;
     }
   }
@@ -45,7 +45,7 @@
   slot[name="actions"] {
     display: flex;
     flex-wrap: wrap;
-    gap: units.$u2;
+    gap: units.$u4;
   }
 }
 

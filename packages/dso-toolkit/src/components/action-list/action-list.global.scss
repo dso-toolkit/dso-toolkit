@@ -8,7 +8,7 @@
 dso-action-list {
   dso-action-list-item + .dso-rich-content {
     @media screen and (min-width: media-query-breakpoints.$screen-xs-min) {
-      margin-inline-start: units.$u1;
+      margin-inline-start: units.$u2;
     }
   }
 

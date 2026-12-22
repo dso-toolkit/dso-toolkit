@@ -4,7 +4,7 @@
 .dso-justify-form-groups {
   display: flex;
   flex-direction: column;
-  gap: units.$u2;
+  gap: units.$u4;
 
   .form-group {
     display: block;
@@ -22,7 +22,7 @@
 
   @media (min-width: media-query-breakpoints.$screen-sm-min) {
     display: grid;
-    gap: units.$u1;
+    gap: units.$u2;
     grid-template-rows: repeat(2, auto);
 
     @for $i from 1 through 3 {

@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Changed
+* **BREAKING** Units: Grid van 8px naar 4px ([#4091](https://github.com/dso-toolkit/dso-toolkit/issues/4091))
+
 ## 🧹 Release 107.0.1 - 2026-12-31
 
 ### Docs
