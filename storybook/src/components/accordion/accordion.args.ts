@@ -18,7 +18,7 @@ import {
 } from "./accordion.models.js";
 
 export interface AccordionArgs {
-  variant: undefined | "default" | "compact" | "conclusion" | "neutral" | "compact-black";
+  variant: undefined | "default" | "compact" | "conclusion" | "neutral" | "compact-black" | "segmentation";
   reverseAlign: boolean;
   dsoToggleClick: HandlerFunction;
   dsoAnimationStart: HandlerFunction;
@@ -64,7 +64,7 @@ export const accordionArgs: Pick<
 
 export const accordionArgTypes: ArgTypes<AccordionArgs> = {
   variant: {
-    options: [undefined, "default", "compact", "conclusion", "neutral", "compact-black"],
+    options: [undefined, "default", "compact", "conclusion", "neutral", "compact-black", "segmentation"],
     control: {
       type: "select",
     },

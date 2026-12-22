@@ -580,6 +580,54 @@ describe("Accordion", () => {
   });
 });
 
+describe("Accordion - Segmentation", () => {
+  it("shows the divider only when open and opens content at full width", () => {
+    function checkClosedTheme() {
+      cy.get("@section").should("have.css", "border-bottom-style", "none");
+      cy.get("@heading").should("have.css", "background-color", "rgb(229, 229, 229)");
+    }
+
+    function checkOpenTheme() {
+      cy.get("@section")
+        .should("have.css", "border-bottom-style", "solid")
+        .and("have.css", "border-bottom-color", "rgb(204, 204, 204)")
+        .and(($section) => {
+          expect(parseFloat($section.css("border-bottom-width"))).to.be.closeTo(1, 0.25);
+        });
+      cy.get("@heading").should("have.css", "background-color", "rgb(229, 229, 229)");
+    }
+
+    cy.visit("http://localhost:45000/iframe.html?id=core-accordion--segmentation");
+    cy.get("dso-accordion-section.dso-accordion-segmentation").first().as("section");
+    cy.get("@section").shadow().find(".dso-section-handle").as("heading");
+    cy.get<JQuery<HTMLDsoAccordionSectionElement>>("@section").then(([section]) => {
+      section.addEventListener("dsoToggleClick", (event) => (section.open = event.detail.open));
+    });
+    checkClosedTheme();
+    cy.get("@heading").find("button").as("handle").should("have.attr", "aria-expanded", "false");
+    cy.get("@handle").focus().realPress("Enter");
+    cy.get("@handle").should("be.focused").and("have.attr", "aria-expanded", "true");
+    checkOpenTheme();
+    cy.get("@section")
+      .children("div:not([slot])")
+      .should("be.visible")
+      .and(($content) => {
+        const content = $content[0].getBoundingClientRect();
+        const section = $content.closest("dso-accordion-section")[0].getBoundingClientRect();
+        expect(content.left).to.be.closeTo(section.left, 0.5);
+        expect(content.right).to.be.closeTo(section.right, 0.5);
+      })
+      .find("p")
+      .first()
+      .should("be.visible");
+    cy.injectAxe();
+    cy.dsoCheckA11y("dso-accordion.hydrated");
+    cy.get("@handle").realPress("Space");
+    cy.get("@handle").should("be.focused").and("have.attr", "aria-expanded", "false");
+    cy.get("@section").find("p").first().should("not.be.visible");
+  });
+});
+
 describe("Accordion", () => {
   describe("With Badge", () => {
     function visitWithBadge(story: "default" | "compact-black") {

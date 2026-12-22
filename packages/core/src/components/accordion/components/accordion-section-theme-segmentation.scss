@@ -1,0 +1,27 @@
+@use "~dso-toolkit/src/variables/colors";
+@use "../accordion.variables" as accordion-variables;
+
+@mixin dso-web-component-accordion-segmentation() {
+  .dso-section-handle {
+    background-color: accordion-variables.$segmentation-bgcolor;
+
+    a,
+    button {
+      color: colors.$zwart;
+
+      &:hover,
+      &:active,
+      &.active {
+        background-color: accordion-variables.$segmentation-hover-bgcolor;
+      }
+    }
+  }
+
+  .dso-section-body-content {
+    padding-inline: 0;
+  }
+}
+
+@mixin dso-web-component-accordion-segmentation-open() {
+  border-block-end: 1px solid accordion-variables.$segmentation-border-color;
+}
