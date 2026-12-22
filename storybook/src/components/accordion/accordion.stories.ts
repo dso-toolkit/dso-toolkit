@@ -15,6 +15,7 @@ import {
   nestedCompactSections,
   nestedSections,
   renvooiSections,
+  segmentationSections,
 } from "./accordion.content.js";
 import { accordionTemplate } from "./accordion.template.js";
 import { manageAccordionState } from "./manage-accordion-state.js";
@@ -69,6 +70,17 @@ export const Neutral: AccordionStory = {
     variant: "neutral",
   },
   render: (args) => accordionTemplate(accordionArgsMapper(args, basicSections(), badgeChildren)),
+};
+
+export const Segmentation: AccordionStory = {
+  args: {
+    variant: "segmentation",
+  },
+  render: (args) => {
+    const sections = args.variant === "segmentation" ? segmentationSections() : basicSections();
+
+    return accordionTemplate(accordionArgsMapper(args, sections, badgeChildren));
+  },
 };
 
 export const Conclusion: AccordionStory = {
