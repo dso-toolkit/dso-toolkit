@@ -1,8 +1,5 @@
 @use "../../variables/units";
 @use "../../variables/colors";
-@use "../link-list";
-
-@use "../../di";
 
 @use "../grid" as css-grid;
 @use "footer.variables" as css-footer-variables;
@@ -20,21 +17,6 @@ footer {
   margin-block-start: units.$u6;
   padding-block-end: units.$u6;
   padding-block-start: units.$u3;
-
-  .dso-link-list {
-    @include link-list.exotic();
-
-    a {
-      &,
-      &:active,
-      &:focus,
-      &:hover {
-        &::before {
-          @include di.base("chevron-right", "zwart");
-        }
-      }
-    }
-  }
 
   h2 {
     border-block-end: 1px solid css-footer-variables.$header-border-color;

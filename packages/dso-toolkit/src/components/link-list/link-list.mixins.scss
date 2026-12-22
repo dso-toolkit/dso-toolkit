@@ -14,32 +14,6 @@
     &:last-child {
       margin-block-end: 0;
     }
-
-    a[aria-current="page"] {
-      font-weight: 700;
-    }
-  }
-
-  a {
-    @include link.reverse();
-  }
-}
-
-@mixin exotic() {
-  li {
-    margin-block-end: units.$u2;
-
-    &:last-child {
-      margin-block-end: 0;
-    }
-
-    a[aria-current="page"] {
-      font-weight: inherit;
-
-      &:not(:hover, :focus-visible, :active) {
-        font-weight: link.$link-current-font-weight;
-      }
-    }
   }
 
   a {

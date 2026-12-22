@@ -1,7 +1,3 @@
 nav {
   display: block;
-
-  .dso-link-list:where(:not(footer *)) {
-    --_dso-link-visited-color: var(--_dso-link-color);
-  }
 }
