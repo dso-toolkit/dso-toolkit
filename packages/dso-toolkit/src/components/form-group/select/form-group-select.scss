@@ -23,10 +23,10 @@
 
     -moz-appearance: none;
     -webkit-appearance: none;
-    background-position: calc(100% - #{units.$u1});
+    background-position: calc(100% - #{units.$u2});
     background-repeat: no-repeat;
     background-size: icon.$size icon.$size;
-    padding-inline-end: units.$u4;
+    padding-inline-end: units.$u8;
 
     &:disabled {
       @include di.variant("caret-down", "grijs-40");

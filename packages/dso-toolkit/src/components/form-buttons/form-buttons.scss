@@ -7,7 +7,7 @@
 .dso-form-buttons {
   display: flex;
   justify-content: flex-end;
-  gap: units.$u2;
+  gap: units.$u4;
 
   @media screen and (max-width: media-query-breakpoints.$screen-xs-min) {
     flex-direction: column;

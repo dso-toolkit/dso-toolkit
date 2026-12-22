@@ -26,12 +26,12 @@
       border-block-color: colors.$wit transparent;
       border-inline-color: transparent;
       border-style: solid;
-      border-width: units.$u1 - 1 units.$u1 - 1 0;
-      inset-block-end: units.$u2 * -1 + 2;
+      border-width: units.$u2 - 1 units.$u2 - 1 0;
+      inset-block-end: units.$u4 * -1 + 2;
       content: "";
       block-size: 0;
       inset-inline-start: 50%;
-      margin-inline-start: units.$u1 * -1 + 1px;
+      margin-inline-start: units.$u2 * -1 + 1px;
       position: absolute;
       inline-size: 0;
       z-index: zindex.$description-open + 1;
@@ -41,13 +41,13 @@
       border-block-color: description-variables.$border-color transparent;
       border-inline-color: transparent;
       border-style: solid;
-      border-block-width: units.$u1 0;
-      border-inline-width: units.$u1;
-      inset-block-end: units.$u2 * -1;
+      border-block-width: units.$u2 0;
+      border-inline-width: units.$u2;
+      inset-block-end: units.$u4 * -1;
       content: "";
       block-size: 0;
       inset-inline-start: 50%;
-      margin-inline-start: units.$u1 * -1;
+      margin-inline-start: units.$u2 * -1;
       position: absolute;
       inline-size: 0;
       z-index: zindex.$description-open;
@@ -65,10 +65,10 @@
   & + #{$content-selector} {
     background-color: description-variables.$background-color;
     border: 1px description-variables.$border-color solid;
-    margin-block: units.$u1 * 0.5 0;
+    margin-block: units.$u1 0;
     margin-inline: 0;
-    padding-block: units.$u1;
-    padding-inline: units.$u4 units.$u1;
+    padding-block: units.$u2;
+    padding-inline: units.$u8 units.$u2;
     position: relative;
 
     > a {

@@ -36,12 +36,12 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
 
     ::slotted([slot="name"]) {
       font-weight: 600;
       line-height: 1.375em;
-      margin-inline-end: units.$u1 * 0.5;
+      margin-inline-end: units.$u1;
     }
   }
 }

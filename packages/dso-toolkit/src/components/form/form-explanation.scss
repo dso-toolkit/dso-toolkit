@@ -4,11 +4,11 @@
 
 .form-explanation {
   &:first-child {
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
   }
 
   &:last-child {
-    padding-block-start: units.$u1;
+    padding-block-start: units.$u2;
 
     border-block-start: 2px solid colors.$grijs-20;
   }

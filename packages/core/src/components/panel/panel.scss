@@ -11,7 +11,7 @@
   display: block;
 
   border: 1px solid colors.$grijs-30;
-  border-radius: units.$u1 * 0.5;
+  border-radius: units.$u1;
 
   overflow: hidden;
 }
@@ -20,18 +20,18 @@
 
 .panel-heading {
   display: flex;
-  gap: units.$u2;
+  gap: units.$u4;
   justify-content: space-between;
   align-items: flex-start;
 
-  padding-block: units.$u1;
+  padding-block: units.$u2;
   padding-inline-start: var(--panel-heading-padding-inline-start, panel-variables.$panel-heading-padding-inline-start);
-  padding-inline-end: units.$u1;
+  padding-inline-end: units.$u2;
 
   border-block-end: 1px solid colors.$grijs-30;
 
-  border-start-start-radius: units.$u1 * 0.5;
-  border-start-end-radius: units.$u1 * 0.5;
+  border-start-start-radius: units.$u1;
+  border-start-end-radius: units.$u1;
   border-color: colors.$grijs-30;
 
   @include set-colors.apply(colors.$grijs-10, "panel");
@@ -54,7 +54,7 @@
 }
 
 .panel-body {
-  padding-block: units.$u2;
+  padding-block: units.$u4;
   padding-inline: var(--panel-body-padding-inline, panel-variables.$panel-body-padding-inline);
 
   background-color: var(--_dso-panel-body-background-color, transparent);

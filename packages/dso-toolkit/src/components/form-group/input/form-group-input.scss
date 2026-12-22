@@ -12,8 +12,8 @@
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start;
-    column-gap: units.$u1;
-    row-gap: units.$u1;
+    column-gap: units.$u2;
+    row-gap: units.$u2;
 
     .dso-label-container {
       grid-column: 1 / -1;

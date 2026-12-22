@@ -13,10 +13,10 @@
 .history-item {
   border-block-end: 1px solid history-item-variables.$border-color;
   display: flex;
-  gap: units.$u1;
+  gap: units.$u2;
   inline-size: 100%;
-  padding-block: units.$u2;
-  padding-inline: units.$u1;
+  padding-block: units.$u4;
+  padding-inline: units.$u2;
 }
 
 :host(:not([type="waarschuwing"])) {
@@ -65,7 +65,7 @@
 
   dso-icon {
     flex-shrink: 0;
-    margin-inline-end: units.$u1;
+    margin-inline-end: units.$u2;
   }
 }
 
@@ -76,8 +76,8 @@
 .history-item-title,
 .history-item-explanation,
 .history-item-warning {
-  margin-block-start: units.$u1;
-  margin-inline-start: units.$u4;
+  margin-block-start: units.$u2;
+  margin-inline-start: units.$u8;
 }
 
 .history-item-title {
@@ -102,6 +102,6 @@
   }
 
   dso-icon {
-    margin-inline-start: units.$u1 * 0.5;
+    margin-inline-start: units.$u1;
   }
 }

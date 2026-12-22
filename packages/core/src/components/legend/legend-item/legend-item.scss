@@ -7,7 +7,7 @@
 
 :host {
   display: block;
-  padding-block: units.$u1 * 0.5;
+  padding-block: units.$u1;
 }
 
 @include utilities.box-sizing();
@@ -28,7 +28,7 @@
 }
 
 ::slotted([slot="options"]) {
-  margin-block-start: units.$u1;
+  margin-block-start: units.$u2;
 }
 
 .legend-item {
@@ -36,7 +36,7 @@
   position: relative;
 
   &.legend-item-symbol + .options {
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
   }
 }
 
@@ -45,6 +45,6 @@
   display: flex;
 
   dso-icon-button {
-    margin-inline-start: units.$u1 * 0.5;
+    margin-inline-start: units.$u1;
   }
 }

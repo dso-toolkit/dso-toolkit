@@ -19,7 +19,7 @@
 @mixin nav-item-main {
   font-size: 1.25em;
   line-height: 1;
-  padding-block: units.$u2;
+  padding-block: units.$u4;
   padding-inline: 0;
 }
 
@@ -29,7 +29,7 @@
 
 :host([is-compact]) {
   ::slotted([slot="logo"]) {
-    --_dso-logo-block-size: #{units.$ru5} !important;
+    --_dso-logo-block-size: #{units.$ru10} !important;
   }
 
   .dso-header {
@@ -108,9 +108,9 @@ div[popover] {
 
 .logo-container {
   flex: 1 1 12.5rem;
-  margin-inline-end: units.$u3;
-  padding-block-end: units.$u2;
-  padding-block-start: units.$u2;
+  margin-inline-end: units.$u6;
+  padding-block-end: units.$u4;
+  padding-block-start: units.$u4;
 }
 
 .dso-header-session {
@@ -148,15 +148,15 @@ div[popover] {
     @media screen and (min-width: #{media-query-breakpoints.$screen-xs-min + 1px}) {
       border-inline-start: 3px solid header-variables.$dropdown-menu-border-color;
       block-size: 20px;
-      margin-inline-start: units.$u1;
-      padding-inline-start: units.$u1;
+      margin-inline-start: units.$u2;
+      padding-inline-start: units.$u2;
     }
   }
 
   .help {
     a {
       @media screen and (min-width: #{media-query-breakpoints.$screen-xs-min + 1px}) {
-        gap: units.$u1 * 0.5;
+        gap: units.$u1;
       }
     }
   }
@@ -184,7 +184,7 @@ div[popover] {
     padding-inline-start: 0;
 
     &::after {
-      margin-inline-start: units.$u1;
+      margin-inline-start: units.$u2;
       position: absolute;
       inset-inline-end: 0;
       inset-block-start: 50%;
@@ -198,10 +198,9 @@ div[popover] {
     }
 
     dso-icon {
-      inline-size: units.$u3;
-      block-size: units.$u3;
-      margin-inline-start: units.$u1;
-      padding-block-start: units.$u1 * 0.25;
+      inline-size: units.$u6;
+      block-size: units.$u6;
+      margin-inline-start: units.$u2;
     }
   }
 
@@ -243,7 +242,7 @@ div[popover] {
           font-size: typography.$font-size-large;
           font-weight: 400;
           line-height: 1.5;
-          padding: units.$u2;
+          padding: units.$u4;
           text-decoration: none;
           overflow-wrap: anywhere;
 
@@ -312,7 +311,7 @@ div[popover] {
   }
 
   align-items: end;
-  column-gap: units.$u4;
+  column-gap: units.$u8;
   display: flex;
   list-style: none;
   margin-block-end: 0;
@@ -360,7 +359,7 @@ div[popover] {
 
     .dropdown-menu {
       .dropdown-menu-options {
-        inset-inline-start: units.$ru2 * -1 !important;
+        inset-inline-start: units.$ru4 * -1 !important;
         inset-block-start: 3px !important;
       }
 
@@ -377,7 +376,7 @@ div[popover] {
         }
 
         &::after {
-          margin-inline-start: units.$u1;
+          margin-inline-start: units.$u2;
           position: absolute;
           inset-inline-end: 0px;
           inset-block-start: auto;
@@ -389,7 +388,7 @@ div[popover] {
 
   .main-menu-item-icon {
     block-size: 1em;
-    margin-inline-end: units.$u1;
+    margin-inline-end: units.$u2;
     position: relative;
     inset-block-start: -2px;
     inline-size: 1.2em;

@@ -1,0 +1,69 @@
+---
+authors: [iterox]
+date: 2027-01-04
+---
+
+# DSO Toolkit v107.0.0 🎯
+
+Deze release bevat een **breaking** change voor styling met SCSS units.
+
+<!-- truncate -->
+
+## Units (8px-grid naar 4px-grid)
+
+**Breaking:** In `dso-toolkit/src/variables/units.scss` is het grid aangepast van 8px naar 4px.
+
+- `$u1` is nu `4px` (was `8px`)
+- `$ru1` is nu `0.25rem` (was `0.5rem`)
+
+Daardoor blijven bestaande namen technisch bestaan, maar krijgen ze zonder migratie een andere waarde.
+
+### Migratiepad
+
+Migreer naar **waarde-equivalente tokens**:
+
+- `$uN` → `$u2N`
+- `$ruN` → `$ru2N`
+- Halve unit-berekeningen vervangen door directe token
+
+```scss
+❌
+margin-block-end: units.$u2;
+padding-inline: units.$u1 * 0.5;
+padding-block: units.$u1 * 1.5;
+border-radius: units.$ru1;
+
+✅
+margin-block-end: units.$u4;
+padding-inline: units.$u1;
+padding-block: units.$u3;
+border-radius: units.$ru2;
+```
+
+Betekenisvolle vermenigvuldiging blijft behouden, maar op de nieuwe basis:
+
+```scss
+❌
+margin-inline-start: units.$u2 * -1;
+padding-inline: units.$u2 * 2;
+
+✅
+margin-inline-start: units.$u4 * -1;
+padding-inline: units.$u4 * 2;
+```
+
+Correcties met pixels blijven correcties met pixels:
+
+```scss
+❌
+inline-size: units.$u2 - 1px;
+
+✅
+inline-size: units.$u4 - 1px;
+```
+
+### Snelle checklist voor afnemers
+
+1. Vervang alle `$uN` en `$ruN` naar waarde-equivalente tokens.
+2. Vervang `* 0.5` en `* 1.5` door directe tokens.
+3. Controleer visueel componenten met optische correcties, shadows en vaste breedtes.

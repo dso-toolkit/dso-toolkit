@@ -6,11 +6,15 @@ sidebar_position: 4
 
 ## Verticale lay-out
 
-Voor de verticale layout en hiërarchie wordt het 8px grid gebruikt. Het 8px grid betekent het volgende: gebruik increments van 8px om de grootte van en ruimte tussen de elementen te tonen op een pagina. Dus height, width, padding, margin bestaan allemaal uit increments van 8.
+Voor de verticale layout en hiërarchie gebruiken we een combinatie van een **4px unit-grid** en een **8px ritme-grid**:
+
+- Tussen componenten en in de pagina-layout gebruik je veelvouden van **8px**.
+- Binnen componenten gebruik je veelvouden van **4px**.
+- Maak geen ruimtes kleiner dan **4px**.
 
 ### Baseline grid
 
-Alle componenten worden uitgelijnd op een 8px baseline grid voor mobiel, tablet en desktop. De hoogte van elk component is een veelvoud van 8px. De breedte kan variëren op basis van het responsive grid.
+Alle componenten worden uitgelijnd op een 8px baseline grid voor mobiel, tablet en desktop. De hoogte van elk component is een veelvoud van **8px**. Zo blijft het ritme intact als componenten onder elkaar staan. De breedte kan variëren op basis van het responsive grid.
 
 ![Voorbeeld van het 8px grid op een mobiel layout](/docs/layout/layout_2.png)
 
@@ -20,7 +24,7 @@ Een voorbeeld van een button in het 8px grid:
 
 ### Softgrid
 
-Deze individuele elementen worden vervolgens relatieve gepositioneerd in increments van 8px tegenover elkaar. Net zoals het verschil tussen `h1`, `h2`, `h3`, `h4` en `h5` waar belangrijke titels groter zijn dan minder belangrijke titels, houd zo ook een groter verschil aan tussen elementen.
+Deze individuele elementen worden vervolgens relatief gepositioneerd in increments van **8px** tegenover elkaar. Binnen één component werk je met increments van **4px**.
 
 De meest populaire groottes van schermen zijn te delen door 8. Op zijn minst op één axis maar vaak beiden. Wat scalibility verbetert. Door 8px increments te gebruiken haal je 7 tot 8 spacing opties weg, wat het aantal keuzes reduceert en vervolgens sneller gecodeerd kan worden.
 

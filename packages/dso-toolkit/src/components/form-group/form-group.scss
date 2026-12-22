@@ -51,7 +51,7 @@
 
   > dso-info {
     float: inline-start;
-    margin-block: units.$u2;
+    margin-block: units.$u4;
     margin-inline: 0;
   }
 
@@ -65,7 +65,7 @@
   .control-label {
     display: inline;
     font-weight: bold;
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
     max-inline-size: 100%;
     text-align: start;
   }
@@ -76,11 +76,11 @@
 
   legend + .dso-label-container,
   &:is(.dso-radios, .dso-checkboxes) > .dso-label-container {
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
   }
 
   .dso-label-container + .dso-field-container {
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
   }
 
   &.has-feedback {
@@ -99,7 +99,7 @@
     }
 
     .form-control {
-      padding-inline-end: units.$u6 - form-control.$border-width; // Feedback icon: 16px padding + 16px size + 16px padding - border
+      padding-inline-end: units.$u12 - form-control.$border-width; // Feedback icon: 16px padding + 16px size + 16px padding - border
     }
 
     .form-control-feedback {
@@ -112,11 +112,11 @@
       inset-inline-end: 0;
       text-align: center;
       inset-block-start: 0;
-      inline-size: units.$u6;
+      inline-size: units.$u12;
       z-index: zindex.$form-control-feedback; // Ensure icon is above input groups
 
       dso-icon {
-        margin-block-start: #{units.$u1 - 1};
+        margin-block-start: #{units.$u2 - 1};
       }
     }
   }
@@ -132,7 +132,7 @@
 
     .dso-message {
       color: form-group-variables.$field-invalid-message-color;
-      padding-inline-start: units.$u4;
+      padding-inline-start: units.$u8;
       position: relative;
 
       &::before {
@@ -148,7 +148,7 @@
 
   .dso-message,
   .dso-help-block {
-    margin-block: units.$u1 0;
+    margin-block: units.$u2 0;
     margin-inline: 0;
   }
 
@@ -166,18 +166,18 @@
     @include grid.make-sm-column(form-group-variables.$label-column);
 
     @media screen and (min-width: media-query-breakpoints.$screen-sm-min) {
-      padding-block-start: units.$u1;
+      padding-block-start: units.$u2;
     }
 
     > dso-info {
-      margin-block-start: units.$u1;
+      margin-block-start: units.$u2;
     }
   }
 
   > legend + .dso-label-container,
   &:is(.dso-radios, .dso-checkboxes) > .dso-label-container {
     @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
-      padding-block-start: units.$u1;
+      padding-block-start: units.$u2;
     }
   }
 
@@ -194,8 +194,8 @@
   }
 
   > dso-info {
-    margin: units.$u2;
-    inline-size: calc(100% - #{units.$u4});
+    margin: units.$u4;
+    inline-size: calc(100% - #{units.$u8});
   }
 }
 
@@ -213,8 +213,8 @@
     .dso-label-container {
       > dso-info {
         font-weight: 400;
-        margin-block-end: units.$u2;
-        margin-block-start: units.$u1;
+        margin-block-end: units.$u4;
+        margin-block-start: units.$u2;
       }
     }
   }

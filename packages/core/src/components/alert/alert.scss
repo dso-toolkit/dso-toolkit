@@ -19,7 +19,7 @@
 }
 
 :host(:not(:first-child)) {
-  margin-block-start: units.$u3;
+  margin-block-start: units.$u6;
 }
 
 .alert {
@@ -32,12 +32,12 @@
   @media screen and (min-width: #{media-query-breakpoints.$screen-xs-min + 1}) {
     padding-block: (alert-variables.$block-padding - alert-variables.$border-size);
     padding-inline: (alert-variables.$inline-start-padding - alert-variables.$border-size)
-      (units.$u5 - alert-variables.$border-size);
+      (units.$u10 - alert-variables.$border-size);
 
     &.dso-compact {
       padding-block: alert-variables.$block-padding * 0.5 - alert-variables.$border-size;
       padding-inline: (alert-variables.$inline-padding - alert-variables.$border-size)
-        (units.$u5 - alert-variables.$border-size);
+        (units.$u10 - alert-variables.$border-size);
     }
   }
 
@@ -54,14 +54,14 @@
 
   dso-icon-button {
     position: absolute;
-    inset-block-start: units.$u1 - alert-variables.$border-size;
-    inset-inline-end: units.$u1 - alert-variables.$border-size;
+    inset-block-start: units.$u2 - alert-variables.$border-size;
+    inset-inline-end: units.$u2 - alert-variables.$border-size;
   }
 
   &.dso-compact {
-    border-end-end-radius: units.$u1;
-    border-start-end-radius: units.$u1;
-    margin-inline-start: units.$u1;
+    border-end-end-radius: units.$u2;
+    border-start-end-radius: units.$u2;
+    margin-inline-start: units.$u2;
     min-block-size: alert-variables.$inline-padding;
 
     &::before {
@@ -69,10 +69,10 @@
       position: absolute;
       inset-block-start: alert-variables.$border-size * -1;
       inset-block-end: alert-variables.$border-size * -1;
-      inset-inline-start: (units.$u1 + alert-variables.$border-size) * -1;
-      border-start-start-radius: units.$u1;
-      border-end-start-radius: units.$u1;
-      inline-size: units.$u1;
+      inset-inline-start: (units.$u2 + alert-variables.$border-size) * -1;
+      border-start-start-radius: units.$u2;
+      border-end-start-radius: units.$u2;
+      inline-size: units.$u2;
     }
   }
 
@@ -160,8 +160,8 @@
   --_dso-heading-h5-line-height: #{typography.$line-height-base};
   --_dso-heading-h6-line-height: #{typography.$line-height-base};
 
-  --_dso-heading-margin-large-margin-block-end: #{units.$u1};
-  --_dso-heading-margin-large-margin-block-start: #{units.$u1};
-  --_dso-heading-margin-small-margin-block-end: #{units.$u1};
-  --_dso-heading-margin-small-margin-block-start: #{units.$u1};
+  --_dso-heading-margin-large-margin-block-end: #{units.$u2};
+  --_dso-heading-margin-large-margin-block-start: #{units.$u2};
+  --_dso-heading-margin-small-margin-block-end: #{units.$u2};
+  --_dso-heading-margin-small-margin-block-start: #{units.$u2};
 }

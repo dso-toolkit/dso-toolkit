@@ -14,17 +14,17 @@ footer {
 
   border-block-start: 1px solid css-footer-variables.$border-color;
   display: block;
-  margin-block-start: units.$u6;
-  padding-block-end: units.$u6;
-  padding-block-start: units.$u3;
+  margin-block-start: units.$u12;
+  padding-block-end: units.$u12;
+  padding-block-start: units.$u6;
 
   h2 {
     border-block-end: 1px solid css-footer-variables.$header-border-color;
     color: colors.$zwart;
     font-size: 1.25em;
     font-weight: 700;
-    margin-block-end: units.$u2;
-    margin-block-start: units.$u2;
-    padding-block-end: units.$u2;
+    margin-block-end: units.$u4;
+    margin-block-start: units.$u4;
+    padding-block-end: units.$u4;
   }
 }

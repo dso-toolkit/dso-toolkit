@@ -11,7 +11,7 @@
 @include tooltip.include($padding-block-inner: 0, $padding-inline-inner: 0, $max-inline-size: 640px);
 
 :host {
-  --_dso-scrollable-border-radius: #{units.$u1 * 0.5};
+  --_dso-scrollable-border-radius: #{units.$u1};
   --_dso-scrollable-container-padding-inline: #{tooltip.$padding-inline};
   --_dso-scrollable-container-padding-block: #{tooltip.$padding-block};
 
@@ -32,8 +32,8 @@
   font-size: 0.875em;
   line-height: 1;
   min-inline-size: 1.5rem;
-  padding-block: units.$u1 * 0.5;
-  padding-inline: units.$u1;
+  padding-block: units.$u1;
+  padding-inline: units.$u2;
   text-align: center;
 
   @include badge-mixins.variant(badge-variables.$default-bg-color);
@@ -163,6 +163,6 @@
   padding: 0;
 
   + {
-    @include tooltip.include(colors.$grijs-60, 4px, units.$u1, 0, units.$u1);
+    @include tooltip.include(colors.$grijs-60, 4px, units.$u2, 0, units.$u2);
   }
 }

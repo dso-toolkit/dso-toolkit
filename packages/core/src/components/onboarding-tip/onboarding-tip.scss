@@ -98,7 +98,7 @@
   z-index: zindex.$onboarding-tip;
 
   @media screen and (max-width: onboarding-tip-variables.$max-inline-size) {
-    padding-inline-start: units.$u1 !important;
+    padding-inline-start: units.$u2 !important;
   }
 }
 
@@ -113,7 +113,7 @@
   --_dso-link-hover-color: #{colors.$grijs-30};
   --_dso-link-visited-color: #{colors.$grijs-50};
 
-  max-inline-size: min(#{onboarding-tip-variables.$max-inline-size}, calc(100vi - 2 * #{units.$u1}));
+  max-inline-size: min(#{onboarding-tip-variables.$max-inline-size}, calc(100vi - 2 * #{units.$u2}));
   max-block-size: calc(100vb - 10px); // 10px is the padding given to floating-ui
   overflow: auto;
   padding-block: onboarding-tip-variables.$padding-block;
@@ -142,8 +142,8 @@
 }
 
 .onboarding-tip-content-wrapper {
-  padding-inline: units.$u2;
-  padding-block-end: units.$u2;
+  padding-inline: units.$u4;
+  padding-block-end: units.$u4;
 }
 
 .onboarding-tip-content-heading {

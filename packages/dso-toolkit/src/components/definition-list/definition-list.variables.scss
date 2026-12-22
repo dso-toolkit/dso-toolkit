@@ -2,8 +2,8 @@
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 
-$gutter: units.$u2;
-$block-space: units.$u1;
+$gutter: units.$u4;
+$block-space: units.$u2;
 $term-inline-size: 200px;
 $horizontal-breakpoint: media-query-breakpoints.$screen-sm-min; // mq's not logical!
 $highlight-color: colors.$grasgroen;

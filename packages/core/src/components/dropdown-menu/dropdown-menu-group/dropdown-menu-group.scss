@@ -14,11 +14,11 @@
   font-size: (math.div(14, 16) * 1em);
   font-weight: 400;
   margin: 0;
-  padding-block: (units.$u1 * 0.5) (units.$u1 * 0.25);
+  padding-block: units.$u1;
   padding-inline: dropdown-menu-variables.$inline-padding;
   text-transform: uppercase;
 
   &.checkable {
-    padding-inline-start: units.$u5;
+    padding-inline-start: units.$u10;
   }
 }

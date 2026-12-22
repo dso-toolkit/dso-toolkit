@@ -17,10 +17,10 @@
 .dso-plekinfo-card-item-container {
   display: flex;
   align-items: flex-start;
-  column-gap: units.$u1;
+  column-gap: units.$u2;
   inline-size: 100%;
-  padding-block: units.$u1;
-  padding-inline: units.$u1;
+  padding-block: units.$u2;
+  padding-inline: units.$u2;
 
   ::slotted([slot="symbol"]) {
     @include symbol-mixins.symbolContainer(
@@ -40,7 +40,7 @@
   min-inline-size: 0;
   display: flex;
   align-items: baseline;
-  gap: units.$u1 * 0.5;
+  gap: units.$u1;
   flex: 1 1 auto;
 }
 
@@ -65,5 +65,5 @@ slot[name="label"] {
   display: flex;
   flex-wrap: wrap;
   flex: 0 0 auto;
-  gap: units.$u1 * 0.5;
+  gap: units.$u1;
 }

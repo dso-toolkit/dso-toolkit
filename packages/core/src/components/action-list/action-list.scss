@@ -11,10 +11,10 @@
 :host {
   display: block;
   padding-block: action-list-variables.$padding-block;
-  padding-inline: units.$u2;
+  padding-inline: units.$u4;
 
   @media screen and (min-width: media-query-breakpoints.$screen-sm-min) {
-    padding-inline-end: units.$u12;
+    padding-inline-end: units.$u24;
   }
 
   @include set-colors.apply(colors.$lichtblauw-20, "action-list");
@@ -23,7 +23,7 @@
 @include utilities.box-sizing();
 
 h2 {
-  margin-block: 0 units.$u2;
+  margin-block: 0 units.$u4;
 
   @include heading.base();
   @include heading.h2();

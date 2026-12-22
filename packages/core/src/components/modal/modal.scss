@@ -57,13 +57,13 @@ button {
   padding: 0;
   border: 0;
   inline-size: var(--_dso-modal-inline-size, fit-content);
-  max-inline-size: min(calc(100% - (units.$u2 * 2)), var(--_dso-modal-inline-size, modal-variables.$max-inline-size));
+  max-inline-size: min(calc(100% - (units.$u4 * 2)), var(--_dso-modal-inline-size, modal-variables.$max-inline-size));
   margin: var(--_dso-modal-margin, auto);
 
   @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     --_dso-button-inline-size: 100%;
     --_dso-button-after-button-margin-inline-start: 0;
-    --_dso-button-after-button-margin-block-start: #{units.$u1};
+    --_dso-button-after-button-margin-block-start: #{units.$u2};
     --_dso-button-text-align: center;
 
     .dso-dialog {
@@ -100,7 +100,7 @@ button {
     grid-template-rows: auto minmax(0, 1fr) auto;
     inline-size: var(--_dso-modal-dialog-inline-size, modal-variables.$max-inline-size);
     max-inline-size: 100%;
-    max-block-size: calc(100dvb - (units.$u2 * 2));
+    max-block-size: calc(100dvb - (units.$u4 * 2));
     margin-block-start: var(--_dso-modal-dialog-margin-block-start, 0);
     margin-inline-start: var(--_dso-modal-dialog-margin-inline-start, auto);
     margin-inline-end: var(--_dso-modal-dialog-margin-inline-end, auto);
@@ -108,7 +108,7 @@ button {
     background-color: modal-variables.$content-bg;
 
     opacity: 1;
-    box-shadow: 0 #{units.$u1} #{units.$u3} 0 rgba(25, 25, 25, 0.4);
+    box-shadow: 0 #{units.$u2} #{units.$u6} 0 rgba(25, 25, 25, 0.4);
     animation: 200ms ease-out 0s 1 ModalFadeIn;
 
     @media screen and (max-height: modal-variables.$small-modal-vh) {
@@ -122,7 +122,7 @@ button {
     border-block-end: 1px solid modal-variables.$border-color;
 
     h2 {
-      max-inline-size: calc(100% - #{units.$u3});
+      max-inline-size: calc(100% - #{units.$u6});
       margin: 0;
       color: colors.$bosgroen;
     }
@@ -130,12 +130,12 @@ button {
     dso-icon-button {
       position: absolute;
       inset-block-start: 22px;
-      inset-inline-end: units.$u2;
+      inset-inline-end: units.$u4;
     }
 
     @media screen and (max-height: modal-variables.$small-modal-vh) {
-      padding-block: units.$u1;
-      padding-inline: units.$u2;
+      padding-block: units.$u2;
+      padding-inline: units.$u4;
 
       dso-icon-button {
         inset-block-start: 14px;
@@ -147,7 +147,7 @@ button {
     min-block-size: modal-variables.$body-min-block-size;
 
     &.narrow {
-      max-block-size: calc(100dvb - #{2 * units.$u2});
+      max-block-size: calc(100dvb - #{2 * units.$u4});
     }
   }
 
@@ -159,8 +159,8 @@ button {
 
   .dso-body {
     @media screen and (max-height: modal-variables.$small-modal-vh) {
-      padding-block: units.$u2;
-      padding-inline: units.$u3;
+      padding-block: units.$u4;
+      padding-inline: units.$u6;
     }
 
     &:focus-visible {
@@ -176,7 +176,7 @@ button {
 
     @media screen and (min-width: media-query-breakpoints.$screen-sm-min) {
       #{button.$button-adjacent-secondary} {
-        margin-inline-start: units.$u2;
+        margin-inline-start: units.$u4;
       }
 
       #{button.$button-adjacent-tertiary} {

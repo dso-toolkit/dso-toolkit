@@ -79,7 +79,7 @@ describe("Image Overlay", () => {
     cy.get("dso-image-overlay")
       .shadow()
       .find(".figuur-bijschrift")
-      .should("have.css", "padding-top", "10px")
+      .should("have.css", "padding-top", "8px")
       .and("have.css", "padding-bottom", "4px");
 
     cy.get("dso-image-overlay")

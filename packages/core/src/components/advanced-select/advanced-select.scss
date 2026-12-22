@@ -81,8 +81,8 @@
   display: flex;
   justify-content: space-between;
   gap: advanced-select.$block-padding;
-  padding-block-start: units.$u1;
-  padding-inline-start: units.$u1;
+  padding-block-start: units.$u2;
+  padding-inline-start: units.$u2;
 
   @container (max-inline-size: 480px) {
     justify-content: flex-start;
@@ -183,7 +183,7 @@
 .option {
   display: flex;
   align-items: flex-start;
-  gap: units.$u1;
+  gap: units.$u2;
   inline-size: 100%;
   padding-block: advanced-select.$block-padding * 2;
   padding-inline: advanced-select.$inline-padding;

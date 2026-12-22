@@ -18,7 +18,7 @@
 a {
   position: absolute;
   inset-inline-start: 50%;
-  inset-block-start: units.$u2;
+  inset-block-start: units.$u4;
 
   display: inline-block;
 
@@ -45,7 +45,7 @@ a {
     inline-size: auto;
     block-size: auto;
 
-    padding: units.$u1;
+    padding: units.$u2;
 
     clip-path: none;
 

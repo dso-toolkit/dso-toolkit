@@ -5,9 +5,9 @@
 blockquote {
   border-inline-start: 5px solid css-blockquote-variables.$border-color;
   font-size: css-blockquote-variables.$font-size;
-  margin-block: 0 units.$u2;
+  margin-block: 0 units.$u4;
   margin-inline: 0;
-  padding: units.$u2;
+  padding: units.$u4;
 
   p {
     &:last-child {

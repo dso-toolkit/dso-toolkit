@@ -18,8 +18,8 @@
   position: relative;
   z-index: 1;
 
-  margin-block-start: units.$u2;
-  padding: units.$u2;
+  margin-block-start: units.$u4;
+  padding: units.$u4;
   margin-block-end: units.$block-spacing-large;
 
   block-size: var(--_dso-highlight-box-block-size, unset);
@@ -67,7 +67,7 @@
 
 :host([border]) {
   border: 1px solid colors.$grijs-20;
-  padding: #{units.$u2 - 1};
+  padding: #{units.$u4 - 1};
 }
 
 :host([border]:not([grey], [yellow])) {
@@ -79,12 +79,12 @@
 }
 
 ::slotted([slot="image"]) {
-  --_dso-image-margin-inline: #{units.$u2 * -1 units.$u2 * -1};
-  --_dso-image-margin-block: #{units.$u2 * -1 units.$u1};
+  --_dso-image-margin-inline: #{units.$u4 * -1 units.$u4 * -1};
+  --_dso-image-margin-block: #{units.$u4 * -1 units.$u2};
 
   aspect-ratio: 2.38 / 1;
   object-fit: cover;
-  inline-size: calc(100% + #{units.$u4});
+  inline-size: calc(100% + #{units.$u8});
   max-inline-size: unset !important;
 
   @container (min-inline-size: 360px) and (max-inline-size: 470px) {

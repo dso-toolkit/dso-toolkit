@@ -1,11 +1,12 @@
 @use "~dso-toolkit/src/utilities";
 @use "~dso-toolkit/src/variables/colors";
+@use "~dso-toolkit/src/variables/units";
 
 :host {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding-block: 0.5rem;
+  padding-block: units.$ru2;
   inline-size: 100%;
 }
 
@@ -23,10 +24,10 @@
   cursor: pointer;
 
   &::-webkit-slider-runnable-track {
-    block-size: 0.5rem;
+    block-size: units.$ru2;
     background-color: colors.$grijs-10;
     border: 1px solid colors.$grijs-60;
-    border-radius: 0.5rem;
+    border-radius: units.$ru2;
 
     &:hover {
       background-color: colors.$grijs-20;
@@ -48,10 +49,10 @@
 
   &::-moz-range-track {
     box-sizing: border-box;
-    block-size: 0.5rem;
+    block-size: units.$ru2;
     background-color: colors.$grijs-10;
     border: 1px solid colors.$grijs-60;
-    border-radius: 0.5rem;
+    border-radius: units.$ru2;
 
     &:hover {
       background-color: colors.$grijs-20;
@@ -63,7 +64,7 @@
     block-size: 1.5rem;
     inline-size: 1.5rem;
     appearance: none;
-    margin-block-start: -0.5rem;
+    margin-block-start: units.$ru2 * -1;
     background-color: colors.$grasgroen;
     border-radius: 50%;
     border-color: transparent;

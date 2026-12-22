@@ -2,7 +2,7 @@
 
 @mixin fullscreen-size() {
   inline-size: 100dvi;
-  max-inline-size: calc(100% - (units.$u2 * 2));
+  max-inline-size: calc(100% - (units.$u4 * 2));
   block-size: 100dvb;
 }
 

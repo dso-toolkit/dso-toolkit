@@ -47,12 +47,12 @@
     }
 
     .dso-section-body-content {
-      padding-block: units.$u2 units.$u3;
-      padding-inline: units.$u2;
+      padding-block: units.$u4 units.$u6;
+      padding-inline: units.$u4;
 
       @media screen and (min-width: media-query-breakpoints.$screen-xs-min) {
-        padding-block: units.$u2 units.$u3;
-        padding-inline: units.$u4;
+        padding-block: units.$u4 units.$u6;
+        padding-inline: units.$u8;
       }
     }
   }

@@ -15,9 +15,9 @@
 .dso-document-header {
   @include set-colors.apply(colors.$grijs-5, "document-header");
 
-  padding-block: units.$u1 calc(grid-variables.$grid-gutter-width * 0.5);
-  padding-inline: units.$u3;
-  margin-inline: -#{units.$u2} -#{units.$u2};
+  padding-block: units.$u2 calc(grid-variables.$grid-gutter-width * 0.5);
+  padding-inline: units.$u6;
+  margin-inline: -#{units.$u4} -#{units.$u4};
 
   &:has(.dso-document-header-status) {
     padding-block-start: 0;
@@ -60,7 +60,7 @@
       position: sticky;
       inset-inline-start: 0;
       inset-block-start: 0;
-      padding-block: 0 calc(#{units.$u1} * 0.5);
+      padding-block: 0 calc(#{units.$u2} * 0.5);
       border-block-start: document-header-variables.$sticky-border-width-style colors.$grijs-5;
 
       &.dso-variant-ontwerp {
@@ -91,8 +91,8 @@
 
           span {
             display: inline-block;
-            margin-inline-end: units.$u1;
-            max-inline-size: calc(100% - #{units.$u2 * 2});
+            margin-inline-end: units.$u2;
+            max-inline-size: calc(100% - #{units.$u4 * 2});
           }
         }
       }
@@ -106,21 +106,21 @@
 
   h1,
   h3 {
-    margin-block: 0 units.$u1;
+    margin-block: 0 units.$u2;
   }
 
   .dso-document-header-status {
     display: flex;
     align-items: center;
-    gap: units.$u1;
-    padding-block: units.$ru1;
-    padding-inline: units.$u3;
-    margin-block-end: units.$u1;
-    margin-inline: -#{units.$u3} -#{units.$u3};
+    gap: units.$u2;
+    padding-block: units.$ru2;
+    padding-inline: units.$u6;
+    margin-block-end: units.$u2;
+    margin-inline: -#{units.$u6} -#{units.$u6};
 
     > dso-label,
     > .dso-label {
-      margin-inline-end: calc(units.$u1 * -1);
+      margin-inline-end: calc(units.$u2 * -1);
     }
 
     .dso-document-header-badges {
@@ -140,12 +140,12 @@
   }
 
   .dso-document-header-owner-wrapper {
-    padding-inline-end: icon.$size + units.$u1;
+    padding-inline-end: icon.$size + units.$u2;
   }
 
   .dso-document-header-type,
   .dso-document-header-owner {
-    margin-block: 0 units.$u1;
+    margin-block: 0 units.$u2;
     margin-inline: 0;
     display: inline-block;
   }
@@ -159,16 +159,16 @@
   }
 
   .dso-document-header-features-wrapper {
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
   }
 
   dl.dso-document-header-features {
-    margin-block-start: units.$u2;
+    margin-block-start: units.$u4;
 
     &:last-child {
       border-block-end: 1px solid colors.$grijs-20;
-      padding-block-end: units.$u1;
-      margin-block-end: calc(#{units.$u1} * 0.5);
+      padding-block-end: units.$u2;
+      margin-block-end: calc(#{units.$u2} * 0.5);
     }
   }
 }

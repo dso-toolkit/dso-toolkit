@@ -28,18 +28,18 @@ button {
 
 .item {
   background-color: colors.$wit;
-  padding-block: units.$u2;
-  padding-inline: units.$u1;
+  padding-block: units.$u4;
+  padding-inline: units.$u2;
 }
 
 .sub-items {
   --_dso-shopping-cart-item-name-weight: normal;
-  --_dso-shopping-cart-item-name-indent: #{units.$u3};
+  --_dso-shopping-cart-item-name-indent: #{units.$u6};
 
   display: flex;
   flex-direction: column;
-  gap: units.$u1;
-  margin-block: units.$u1 0;
+  gap: units.$u2;
+  margin-block: units.$u2 0;
   margin-inline: 0;
   padding-block: 0;
   padding-inline: 0;
@@ -49,22 +49,22 @@ button {
 .item-edit {
   display: flex;
   flex-direction: column;
-  gap: units.$u2;
-  padding-block: units.$u3;
-  padding-inline: units.$u3;
+  gap: units.$u4;
+  padding-block: units.$u6;
+  padding-inline: units.$u6;
 }
 
 .item-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: units.$u1;
+  gap: units.$u2;
 }
 
 .item-name {
   display: flex;
   align-items: flex-start;
-  gap: units.$ru1;
+  gap: units.$ru2;
   min-inline-size: 0;
   padding-inline-start: var(--_dso-shopping-cart-item-name-indent, 0);
 
@@ -84,7 +84,7 @@ button {
 }
 
 ::slotted([slot="info"]) {
-  margin-block: units.$ru1 0 !important;
+  margin-block: units.$ru2 0 !important;
   margin-inline: 0 !important;
   font-size: typography.$font-size-small !important;
 }
@@ -93,14 +93,14 @@ button {
   flex: none;
   display: flex;
   align-items: center;
-  gap: units.$ru1;
+  gap: units.$ru2;
 }
 
 .item-edit-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: units.$u2;
+  gap: units.$u4;
 
   ::slotted([slot="name"]) {
     margin-block: 0 !important;

@@ -8,10 +8,10 @@
   @include utilities.clearfix();
 
   list-style: none;
-  margin-block-end: units.$u2;
-  margin-block-start: units.$u2;
+  margin-block-end: units.$u4;
+  margin-block-start: units.$u4;
   padding-block: 0;
-  padding-inline: units.$u1;
+  padding-inline: units.$u2;
 
   > li {
     display: flex;

@@ -8,14 +8,14 @@
 :host {
   display: block;
 
-  padding-block: units.$u2;
-  padding-inline: units.$u2 units.$u4;
+  padding-block: units.$u4;
+  padding-inline: units.$u4 units.$u8;
   position: relative;
 
   @include set-colors.apply(colors.$grijs-5, "info");
 
   --_dso-image-display: block;
-  --_dso-image-margin-block: #{units.$u1};
+  --_dso-image-margin-block: #{units.$u2};
   --_dso-image-margin-inline: auto;
 
   --_dso-rich-content-margin-block-start: 0;
@@ -29,6 +29,6 @@
 
 dso-icon-button {
   position: absolute;
-  inset-inline-end: units.$u1;
-  inset-block-start: units.$u1;
+  inset-inline-end: units.$u2;
+  inset-block-start: units.$u2;
 }

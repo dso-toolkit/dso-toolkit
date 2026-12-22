@@ -34,7 +34,7 @@
   }
 
   .zoom-buttons {
-    inset-block-start: units.$u2;
+    inset-block-start: units.$u4;
   }
 }
 
@@ -44,7 +44,7 @@
   @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     display: inline-block;
     position: absolute;
-    inset-block-start: units.$u2;
+    inset-block-start: units.$u4;
     inset-inline-end: calc(100% + core-map-controls-variables.$controls-inset);
   }
 }
@@ -67,7 +67,7 @@ button.toggle-visibility-button {
   inset-block-start: core-map-controls-variables.$controls-inset;
 
   @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
-    inset-block-start: units.$u9;
+    inset-block-start: units.$u18;
   }
 }
 
@@ -86,7 +86,7 @@ section:not([hidden]) {
 
 header,
 .content {
-  padding: units.$u2;
+  padding: units.$u4;
 }
 
 header {

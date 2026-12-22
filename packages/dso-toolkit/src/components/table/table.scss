@@ -304,8 +304,8 @@ table {
 
 .dso-table-filter-wrapper {
   .dso-search-bar {
-    margin-block-end: units.$u2;
-    inline-size: table.$filter-wrapper-inline-size - units.$u4;
+    margin-block-end: units.$u4;
+    inline-size: table.$filter-wrapper-inline-size - units.$u8;
   }
 }
 
@@ -333,5 +333,5 @@ dso-table.dso-is-responsive {
 }
 
 dso-icon-button + dso-icon-button {
-  margin-inline-start: units.$u2;
+  margin-inline-start: units.$u4;
 }

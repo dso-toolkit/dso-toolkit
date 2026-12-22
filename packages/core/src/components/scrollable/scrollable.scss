@@ -29,10 +29,10 @@
     &::before,
     &::after {
       background-repeat: no-repeat;
-      background-size: 100% units.$u3;
+      background-size: 100% units.$u6;
       content: "";
       display: block;
-      block-size: units.$u3;
+      block-size: units.$u6;
       inset-inline-start: 0;
       opacity: 0;
       overflow: visible;

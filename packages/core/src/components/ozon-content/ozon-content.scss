@@ -37,7 +37,7 @@ span[role="paragraph"] {
   margin-block: var(--_dso-span-role-paragraph-margin-block, 0);
 
   + span[role="paragraph"] {
-    margin-block: var(--_dso-span-role-paragraph-margin-block, units.$u2 0);
+    margin-block: var(--_dso-span-role-paragraph-margin-block, units.$u4 0);
 
     .dso-tertiary {
       margin-block-start: -3px;
@@ -84,7 +84,7 @@ a {
 
 .dso-ozon-figuur {
   text-align: var(--_dso-ozon-content-illustratie-uitlijning);
-  margin-block-end: units.$u1;
+  margin-block-end: units.$u2;
 
   .figuur-bijschrift {
     display: block;
@@ -94,13 +94,13 @@ a {
 
   &.bijschrift-boven {
     .figuur-bijschrift {
-      padding-block-end: 0.25rem;
+      padding-block-end: units.$ru1;
     }
   }
 
   &.bijschrift-onder {
     .figuur-bijschrift {
-      padding-block-start: 0.25rem;
+      padding-block-start: units.$ru1;
     }
   }
 
@@ -108,7 +108,7 @@ a {
     color: colors.$mauve;
     display: block;
     font-weight: 500;
-    padding-block-end: 0.5rem;
+    padding-block-end: units.$ru2;
   }
 
   > dso-image-overlay {
@@ -127,15 +127,15 @@ a {
 .dso-ozon-lijst {
   span.od-Lijstaanhef,
   span.od-Lijstsluiting {
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
   }
 
   ul {
-    margin-block-end: units.$u1 !important;
-    margin-block-start: units.$u1;
+    margin-block-end: units.$u2 !important;
+    margin-block-start: units.$u2;
 
     p {
-      margin-block-end: units.$u1;
+      margin-block-end: units.$u2;
     }
 
     &.expliciet {
@@ -146,9 +146,9 @@ a {
 
         > span.od-LiNummer {
           position: absolute;
-          inset-inline-start: units.$u6 * -1 + 4;
+          inset-inline-start: units.$u12 * -1 + 4;
           text-align: end;
-          inline-size: units.$u5;
+          inline-size: units.$u10;
         }
       }
     }
@@ -165,8 +165,8 @@ a {
 
 .od-Kadertekst {
   border: 1px solid #e5e5e5;
-  margin-block-end: units.$u1;
-  padding: units.$u1;
+  margin-block-end: units.$u2;
+  padding: units.$u2;
 }
 
 p,
@@ -192,8 +192,8 @@ ins {
 
   &.editaction-add {
     display: inline-block;
-    margin-block-end: units.$u1;
-    padding: units.$u1;
+    margin-block-end: units.$u2;
+    padding: units.$u2;
 
     @include insert.root();
 
@@ -210,8 +210,8 @@ del {
 
   &.editaction-remove {
     display: inline-block;
-    margin-block-end: units.$u1;
-    padding: units.$u1;
+    margin-block-end: units.$u2;
+    padding: units.$u2;
     @include delete.root();
 
     p:last-child {
@@ -239,14 +239,14 @@ del {
 .subtitel {
   color: ozon-content-variables.$subtitel-color;
   font-weight: 700;
-  margin-block: 0 units.$u2;
+  margin-block: 0 units.$u4;
   margin-inline: 0;
 
   &:has(del, ins) {
     display: inline-block;
     inline-size: 100%;
-    margin-inline: units.$u1 * -0.5;
-    padding-inline: units.$u1 * 0.5;
+    margin-inline: units.$u1 * -1;
+    padding-inline: units.$u1;
   }
 
   &:has(del:not(.removed-text)) {

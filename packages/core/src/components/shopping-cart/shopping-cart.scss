@@ -16,8 +16,8 @@
 }
 
 .content {
-  padding-block: units.$u2;
-  padding-inline: units.$u2;
+  padding-block: units.$u4;
+  padding-inline: units.$u4;
 }
 
 .header {
@@ -26,8 +26,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: units.$u2;
-  margin-block-end: units.$u2;
+  gap: units.$u4;
+  margin-block-end: units.$u4;
 }
 
 ::slotted([slot="heading"]) {
@@ -46,7 +46,7 @@
 .items {
   display: flex;
   flex-direction: column;
-  gap: units.$u1;
+  gap: units.$u2;
   margin-block: 0;
   margin-inline: 0;
   padding-block: 0;
@@ -57,8 +57,8 @@
 ::slotted([slot="warning"]) {
   margin-block: 0 !important;
   margin-inline: 0 !important;
-  padding-block: units.$u2 !important;
-  padding-inline: units.$u2 !important;
+  padding-block: units.$u4 !important;
+  padding-inline: units.$u4 !important;
   background-color: colors.$wit !important;
 }
 

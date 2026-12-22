@@ -17,17 +17,17 @@
     box-shadow: none;
     display: block;
     font-weight: 600;
-    padding-block: units.$u2;
-    padding-inline: units.$u6;
+    padding-block: units.$u4;
+    padding-inline: units.$u12;
     position: relative;
     text-align: start;
 
     dso-icon {
       @include utilities.transition(transform);
 
-      inset-inline-start: units.$u2;
+      inset-inline-start: units.$u4;
       position: absolute;
-      margin-inline-end: units.$u1;
+      margin-inline-end: units.$u2;
       transform: rotate(0);
     }
 
@@ -40,7 +40,7 @@
 
   span.dso-status {
     display: inline-block;
-    padding-inline-start: units.$u2;
+    padding-inline-start: units.$u4;
   }
 
   .dso-status,
@@ -61,7 +61,7 @@
 
     > .dso-delete {
       position: absolute;
-      inline-size: units.$u3;
+      inline-size: units.$u6;
       z-index: zindex.$shopping-cart;
     }
 
@@ -70,7 +70,7 @@
     }
 
     + .dso-warning {
-      margin-block-start: units.$u2;
+      margin-block-start: units.$u4;
     }
   }
 
@@ -97,24 +97,24 @@
   }
 
   li {
-    padding-block-end: units.$u2;
-    padding-block-start: units.$u2;
+    padding-block-end: units.$u4;
+    padding-block-start: units.$u4;
     position: relative;
 
     > dso-icon {
       float: inline-start;
-      block-size: units.$u3;
-      margin-inline-end: units.$u1;
+      block-size: units.$u6;
+      margin-inline-end: units.$u2;
       text-align: center;
-      inline-size: units.$u3;
+      inline-size: units.$u6;
     }
   }
 
   .dso-items {
     > li {
       font-weight: 600;
-      padding-inline-start: units.$u2;
-      padding-inline-end: units.$u10;
+      padding-inline-start: units.$u4;
+      padding-inline-end: units.$u20;
 
       &:first-child {
         border-block-start: 0;
@@ -123,14 +123,14 @@
 
     .dso-activities, // .dso-activities is deprecated
     .dso-subitems {
-      margin-inline-end: units.$u8 * -1;
-      margin-block-start: units.$u2;
+      margin-inline-end: units.$u16 * -1;
+      margin-block-start: units.$u4;
 
       li {
-        margin-inline-start: units.$u2 * -1;
-        margin-inline-end: units.$u2 * -1;
-        padding-block: units.$u2;
-        padding-inline: units.$u6;
+        margin-inline-start: units.$u4 * -1;
+        margin-inline-end: units.$u4 * -1;
+        padding-block: units.$u4;
+        padding-inline: units.$u12;
 
         &:last-child {
           padding-block-end: 0;
@@ -149,26 +149,26 @@
     border: 0;
     box-shadow: none;
     color: colors.$grasgroen;
-    block-size: units.$u3;
+    block-size: units.$u6;
     padding: 0;
     position: absolute;
     text-align: center;
-    inset-block-start: units.$u2;
-    inline-size: units.$u3;
+    inset-block-start: units.$u4;
+    inline-size: units.$u6;
   }
 
   .dso-delete {
-    inset-inline-end: units.$u2;
+    inset-inline-end: units.$u4;
   }
 
   .dso-edit-cart-item {
-    inset-inline-end: units.$u6;
+    inset-inline-end: units.$u12;
   }
 
   .dso-edit-additive {
     font-weight: 400;
-    margin-inline-end: units.$u8 * -1;
-    margin-block-start: units.$u1;
+    margin-inline-end: units.$u16 * -1;
+    margin-block-start: units.$u2;
 
     label {
       @include utilities.sr-only();
@@ -176,8 +176,8 @@
   }
 
   .dso-empty {
-    padding-block: (units.$u3 * 0.5);
-    padding-inline: units.$u2;
+    padding-block: (units.$u3);
+    padding-inline: units.$u4;
   }
 
   // demo

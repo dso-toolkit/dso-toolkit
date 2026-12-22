@@ -11,8 +11,8 @@
 }
 
 .dso-document-card-container {
-  padding-block: units.$u2;
-  padding-inline: units.$u2;
+  padding-block: units.$u4;
+  padding-inline: units.$u4;
   inline-size: 100%;
 
   .dso-document-card-heading {
@@ -63,14 +63,14 @@
 
   .icon-container {
     position: relative;
-    padding-inline-end: units.$u3;
+    padding-inline-end: units.$u6;
 
     dso-icon {
       position: absolute;
       inset-inline-end: 0;
       inset-block-end: -3px;
-      block-size: units.$u3;
-      inline-size: units.$u3;
+      block-size: units.$u6;
+      inline-size: units.$u6;
     }
   }
 }
@@ -79,22 +79,22 @@
   --_dso-info-button-margin-inline-start: 0;
 
   display: flex !important;
-  gap: units.$u1 !important;
+  gap: units.$u2 !important;
 }
 
 .dso-document-card-heading + .dso-document-card-type,
 .dso-document-card-heading + .dso-document-card-status,
 .dso-document-card-type + .dso-document-card-status,
 .dso-document-card-status + .dso-document-card-labels {
-  margin-block-start: units.$u1;
+  margin-block-start: units.$u2;
 }
 
 ::slotted([slot="meta"]) {
-  margin-inline-end: units.$u1;
+  margin-inline-end: units.$u2;
 }
 
 ::slotted([slot="status"]) {
-  margin-inline-end: units.$u1;
+  margin-inline-end: units.$u2;
 }
 
 ::slotted([slot="labels"]) {
