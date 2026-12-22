@@ -115,6 +115,13 @@ export function basicSections(): AccordionSection[] {
   ];
 }
 
+export function segmentationSections(): AccordionSection[] {
+  return basicSections().map((section) => ({
+    ...section,
+    content: html`<div style="padding-inline: 16px">${section.content}</div>`,
+  }));
+}
+
 export function compactSections(): AccordionSection[] {
   return [...basicSections(), sectionWithHeadings()];
 }

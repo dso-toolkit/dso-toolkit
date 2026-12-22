@@ -12,6 +12,7 @@
 @use "accordion-section-theme-conclusion";
 @use "accordion-section-theme-default";
 @use "accordion-section-theme-neutral";
+@use "accordion-section-theme-segmentation";
 
 @include utilities.box-sizing();
 
@@ -230,4 +231,13 @@
 
 :host(.dso-accordion-neutral.dso-nested-accordion[open]:not([open="false"])) {
   @include accordion-section-theme-neutral.dso-web-component-accordion-neutral-open-nested();
+}
+
+// Segmentation
+:host(.dso-accordion-segmentation) {
+  @include accordion-section-theme-segmentation.dso-web-component-accordion-segmentation();
+}
+
+:host(.dso-accordion-segmentation[open]:not([open="false"])) {
+  @include accordion-section-theme-segmentation.dso-web-component-accordion-segmentation-open();
 }
