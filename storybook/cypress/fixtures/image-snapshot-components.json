@@ -149,13 +149,19 @@
   {
     "name": "link-list",
     "selector": ".dso-link-list",
-    "stories": ["ul", "ol", "in-nav", "in-footer"],
+    "stories": ["ul", "ol"],
     "type": "html-css"
   },
   {
     "name": "link-list",
+    "selector": ".dso-link-list",
+    "stories": ["in-nav", "in-footer"],
+    "type": "patronen"
+  },
+  {
+    "name": "link-list",
     "stories": ["in-highlight-box"],
-    "type": "html-css"
+    "type": "patronen"
   },
   {
     "name": "list",

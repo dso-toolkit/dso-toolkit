@@ -1,4 +1,3 @@
-@use "../../variables/units";
 @use "../link-list";
 
 @use "../../di";
@@ -12,11 +11,10 @@
 
       content: "";
       display: inline-block;
-      margin-inline-start: units.$u1 * -1;
     }
 
     &:active,
-    &:focus,
+    &:focus-visible,
     &:hover {
       &::before {
         @include di.variant("chevron-right", "scampi", $override-property: --_dso-link-list-chevron-icon);

@@ -1,28 +1,67 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks";
 import * as Stories from "./link-list.stories";
+import * as PatternStories from "../../example-pages/Patronen/link-list.stories";
 
 <Meta of={Stories} />
 
 # Link List
 
-<Canvas of={Stories.Ul} />
-
-Een link lijst heeft andere styling (donkergrijze linkkleur en iconen) op een gekleurde achtergrond: bv. in een Highlight Box en in de Footer.
+Een Link List is een lijst met links. Voor elke link staat een chevron.
 
 ## Varianten
+
+De twee componentvarianten zijn visueel identiek. Gebruik `<ul>` als de volgorde van de links niet betekenisvol is.
+Gebruik `<ol>` als de volgorde wel betekenisvol is.
+
+### Ul
+
+<Canvas of={Stories.Ul} />
 
 ### Ol
 
 <Canvas of={Stories.Ol} />
 
+## Statussen
+
+Een Link List heeft dezelfde statussen als [Link](?path=/docs/html-css-link--docs), maar de links zijn alleen bij Hover
+en toetsenbordfocus onderstreept.
+
+<dl>
+  <dt>Normal</dt>
+  <dd>De link is niet onderstreept.</dd>
+  <dt>Hover &amp; Focus</dt>
+  <dd>De link is onderstreept. Bij toetsenbordfocus verschijnt ook een zichtbare rand.</dd>
+  <dt>Active</dt>
+  <dd>De onderstreping verdwijnt zolang de gebruiker de link ingedrukt houdt.</dd>
+  <dt>Current</dt>
+  <dd>De link verwijst naar de huidige pagina en is in rust halfvet.</dd>
+  <dt>Visited</dt>
+  <dd>
+    Alleen de tekst krijgt een bezoekkleur, mits het contrast voldoende blijft; de chevron behoudt zijn normale kleur.
+    In de footer blijft ook de tekst neutraal.
+  </dd>
+</dl>
+
+Gebruik `aria-current="page"` om de huidige pagina aan te geven. Plaats de lijst dan in een `<nav>` met een
+`aria-label` en markeer hoogstens één link per navigatie als Current.
+
+## Kleurmodi
+
+In componenten zoals Highlight Box en in de footer passen de link, de chevron en de andere iconen zich automatisch aan
+de achtergrond aan. Alleen een eigen `background-color` instellen op een element verandert deze kleuren niet.
+
+<Canvas of={PatternStories.OnColor} />
+
+## Patronen
+
 ### In Highlight Box
 
-<Canvas of={Stories.InHighlightBox} />
+<Canvas of={PatternStories.InHighlightBox} />
 
 ### In Nav
 
-<Canvas of={Stories.InNav} />
+<Canvas of={PatternStories.InNav} />
 
 ### In Footer
 
-<Canvas of={Stories.InFooter} />
+<Canvas of={PatternStories.InFooter} />

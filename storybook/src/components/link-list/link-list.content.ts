@@ -19,6 +19,10 @@ export function links(): Link[] {
   ];
 }
 
+export function linksWithCurrent(): Link[] {
+  return links().map((link) => (link.mode ? link : { ...link, ariaCurrent: "page" }));
+}
+
 export function navLinks(): Link[] {
   return [
     {

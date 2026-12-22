@@ -54,6 +54,12 @@
   --_dso-link-visited-color: #{$visited};
   --_dso-link-focus-color: #{$focus};
 
+  @if $link-icon-color {
+    --_dso-link-list-chevron-icon: var(#{di.custom-property("chevron-right", $link-icon-color)});
+  } @else {
+    --_dso-link-list-chevron-icon: initial;
+  }
+
   @each $mode, $cfg in link-variables.$linkIcons {
     @if $link-icon-color {
       --_dso-link-#{$mode}-icon: var(#{di.custom-property(map.get($cfg, "icon"), $link-icon-color)});
@@ -107,10 +113,6 @@
 
   @if $self != "link" and (not $is-white-bg or color.channel($background-color, "alpha") == 1) {
     @include _apply-link-colors($background-color, $is-white-bg, $is-dark-contrast, $icon-color);
-  }
-
-  @if $self != "link-list" and not $is-white-bg {
-    --_dso-link-list-chevron-icon: var(#{di.custom-property("chevron-right", $icon-color)});
   }
 
   @if $self != "icon-button" and not $is-white-bg {
