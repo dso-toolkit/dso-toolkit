@@ -11,8 +11,8 @@
 
 @use "viewer-grid.variables" as core-viewer-grid-variables;
 
-$desktop-panels-min: media-query-breakpoints.$screen-md-min + units.$u5;
-$mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
+$desktop-panels-min: media-query-breakpoints.$screen-md-min + units.$u10;
+$mobile-max: media-query-breakpoints.$screen-sm-max + units.$u10 + 0.99;
 
 @mixin not-print {
   :host(:not([print])) {
@@ -30,9 +30,9 @@ $mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
 
 :host {
   .overlay {
-    block-size: calc(100% - units.$u4);
-    margin-block: units.$u2;
-    margin-inline: auto units.$u2;
+    block-size: calc(100% - units.$u8);
+    margin-block: units.$u4;
+    margin-inline: auto units.$u4;
   }
 
   .dso-main-panel {
@@ -77,7 +77,7 @@ button {
 .overlay-close-button {
   position: absolute;
   line-height: 1;
-  inset-block-start: units.$u1;
+  inset-block-start: units.$u2;
   inset-inline-end: css-grid.$grid-gutter-width * 0.5;
 }
 
@@ -133,8 +133,8 @@ button {
   .toggle-button {
     inset-inline-start: calc(100% + 1px);
     transition: inset-inline-start core-viewer-grid-variables.$transition-time ease-in;
-    padding-block: 0 units.$u1;
-    padding-inline: 0 units.$u1 * 0.5;
+    padding-block: 0 units.$u2;
+    padding-inline: 0 units.$u1;
   }
 
   .toggle-button {
@@ -159,8 +159,8 @@ button {
     inset-block-end: core-viewer-grid-variables.$sizing-buttons-block-start;
     inset-inline-end: calc(100% + 1px);
     transition: inset-inline-end core-viewer-grid-variables.$transition-time ease-in;
-    padding-block: 0 units.$u1;
-    padding-inline: units.$u1 * 0.5 0;
+    padding-block: 0 units.$u2;
+    padding-inline: units.$u1 0;
 
     .shrink,
     .expand {
@@ -177,7 +177,7 @@ button {
   overflow-inline: hidden;
   position: absolute;
   inset-block-start: core-viewer-grid-variables.$sizing-buttons-block-start;
-  inline-size: core-viewer-grid-variables.$resize-button-size + units.$u1 * 0.5;
+  inline-size: core-viewer-grid-variables.$resize-button-size + units.$u1;
   z-index: zindex.$viewer-grid-sizing-buttons;
 }
 
@@ -197,8 +197,8 @@ button {
 slot[name="legend"] {
   display: block;
   position: absolute;
-  inset-block-end: units.$u2;
-  inset-inline-start: units.$u2;
+  inset-block-end: units.$u4;
+  inset-inline-start: units.$u4;
   z-index: 1;
 }
 
@@ -216,7 +216,7 @@ slot[name="legend"] {
 .filter-panel {
   display: block;
   position: absolute;
-  padding-block: units.$u1;
+  padding-block: units.$u2;
   padding-inline: css-grid.$grid-gutter-width * 0.5;
   inset-block-start: 0;
   block-size: 100%;
@@ -256,7 +256,7 @@ slot[name="legend"] {
 }
 
 .overlay {
-  padding-block: units.$u5 units.$u1;
+  padding-block: units.$u10 units.$u2;
   padding-inline: css-grid.$grid-gutter-width * 0.5;
   inset-inline-end: 0;
   inline-size: core-viewer-grid-variables.$overlay-inline-size;
@@ -330,7 +330,7 @@ slot[name="legend"] {
 
     .dso-main-panel,
     .dso-document-panel {
-      box-shadow: units.$u1 * 0.25 0 units.$u1 0 rgba(0, 0, 0, 0.4);
+      box-shadow: 2px 0 units.$u2 0 rgba(0, 0, 0, 0.4);
     }
 
     .filter-panel {
@@ -366,12 +366,12 @@ slot[name="legend"] {
 
 .dso-navbar {
   @media screen and (max-width: $mobile-max) {
-    padding-inline: units.$u2;
+    padding-inline: units.$u4;
 
     &.dso-navbar-with-actions {
       @include navbar.nav-border-with-actions();
 
-      margin-inline: units.$u2;
+      margin-inline: units.$u4;
       padding-inline: 0;
 
       > .dso-nav {
@@ -386,9 +386,9 @@ slot[name="legend"] {
     @include navbar.nav-border();
 
     display: flex;
-    gap: units.$u2;
+    gap: units.$u4;
     margin-block-start: 0;
-    inline-size: calc(100vi - units.$u4);
+    inline-size: calc(100vi - units.$u8);
   }
 }
 
@@ -421,7 +421,7 @@ slot[name="legend"] {
     }
 
     .overlay {
-      inline-size: calc(100vi - units.$u4);
+      inline-size: calc(100vi - units.$u8);
     }
 
     .filter-panel,

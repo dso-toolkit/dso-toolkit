@@ -22,14 +22,14 @@
 }
 
 :host([not-collapsible]:where([wijzigactie="verwijder"], [wijzigactie="voegtoe"])) {
-  padding-inline-start: units.$u1;
-  margin-inline-end: units.$u1;
+  padding-inline-start: units.$u2;
+  margin-inline-end: units.$u2;
 }
 
 :host(:where([wijzigactie="verwijder"], [wijzigactie="voegtoe"])),
 :host(:where([wijzigactie="nieuweContainer"], [wijzigactie="verwijderContainer"])) .heading-container {
-  padding-block-start: units.$u1 * 0.5;
-  padding-block-end: units.$u1 * 0.5;
+  padding-block-start: units.$u1;
+  padding-block-end: units.$u1;
 }
 
 :host([wijzigactie="verwijderContainer"]) .heading-container,
@@ -68,7 +68,7 @@
 :host([open-annotation]) {
   .annotation-container,
   .heading-container {
-    margin-block-end: units.$u1;
+    margin-block-end: units.$u2;
   }
 }
 
@@ -193,13 +193,13 @@
 .addons {
   margin-inline-start: auto;
   display: flex;
-  gap: units.$u1;
+  gap: units.$u2;
 }
 
 .heading {
   display: flex;
   align-items: start;
-  gap: units.$u1;
+  gap: units.$u2;
 }
 
 :host([type="ARTIKEL"]:not([alternative-title]):not([mode="table-of-contents"])) {
@@ -212,26 +212,26 @@
 
 :host([type="LID"][open-annotation]) {
   .annotation-container {
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
   }
 }
 
 .editaction-label {
   font-style: italic;
-  margin-inline-start: units.$u1;
+  margin-inline-start: units.$u2;
 }
 
 .content,
 .heading-container {
-  padding-inline-end: units.$u1;
+  padding-inline-end: units.$u2;
 }
 
 .content {
-  --_dso-alert-margin-block-end: #{units.$u1};
+  --_dso-alert-margin-block-end: #{units.$u2};
 }
 
 .annotation-container {
-  padding-inline-end: units.$u1;
+  padding-inline-end: units.$u2;
 
   dso-panel {
     --_dso-panel-body-background-color: #{colors.$wit};

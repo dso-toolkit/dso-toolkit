@@ -16,7 +16,7 @@
   --_dso-modal-dialog-margin-inline-end: 1rem;
 
   display: block;
-  margin-block-end: units.$u3;
+  margin-block-end: units.$u6;
 }
 
 :host([is-responsive="true"]) {
@@ -32,7 +32,7 @@
   align-items: center;
   display: flex;
   justify-content: flex-end;
-  margin-block-end: units.$u1;
+  margin-block-end: units.$u2;
 
   &:has(.dso-responsive-message) {
     justify-content: space-between;
@@ -49,7 +49,7 @@
 
 .dso-responsive-message {
   font-size: 0.8em;
-  margin-block-end: units.$u1;
+  margin-block-end: units.$u2;
   position: relative;
   text-align: center;
 }

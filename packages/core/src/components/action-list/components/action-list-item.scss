@@ -20,11 +20,11 @@
 :host(.divider) {
   .dso-action-list-item {
     &::after {
-      border-block-end: 0.25rem dashed colors.$lichtblauw;
+      border-block-end: units.$ru1 dashed colors.$lichtblauw;
       inset-block-end: 0;
       content: "";
       display: block;
-      block-size: units.$u3;
+      block-size: units.$u6;
       position: absolute;
       inset-inline-start: calc(action-list-variables.$content-indent - action-list-item-variables.$step-counter-margin);
       inline-size: calc(
@@ -44,9 +44,9 @@
 }
 
 h3 {
-  margin-block-end: units.$u2;
+  margin-block-end: units.$u4;
   margin-block-start: 0;
-  min-block-size: units.$u6;
+  min-block-size: units.$u12;
   padding-block-start: 9px;
 
   @include heading.base();
@@ -73,6 +73,6 @@ h3 {
 }
 
 dso-icon {
-  block-size: units.$u6;
-  inline-size: units.$u6;
+  block-size: units.$u12;
+  inline-size: units.$u12;
 }

@@ -46,7 +46,7 @@ dl {
       }
 
       dd {
-        margin-inline-start: calc(units.$u1 * 0.5);
+        margin-inline-start: calc(units.$u1);
 
         p {
           display: inline;
@@ -59,13 +59,13 @@ dl {
     text-align: end;
 
     .dso-inline-group + .dso-inline-group {
-      margin-inline-start: units.$u2;
+      margin-inline-start: units.$u4;
     }
   }
 
   &.dso-inline {
     .dso-inline-group {
-      margin-inline-end: units.$u2;
+      margin-inline-end: units.$u4;
     }
   }
 
@@ -73,7 +73,7 @@ dl {
     > .dso-group {
       display: flex;
       flex-wrap: nowrap;
-      column-gap: units.$u1;
+      column-gap: units.$u2;
     }
 
     dt,
@@ -123,7 +123,7 @@ dl {
   &.dso-columns {
     @media screen and (min-width: media-query-breakpoints.$screen-sm-min) {
       break-inside: avoid;
-      column-gap: units.$u2;
+      column-gap: units.$u4;
 
       dd:last-of-type {
         margin-block-end: 0;
@@ -133,11 +133,11 @@ dl {
         column-count: 2;
 
         dt {
-          inline-size: calc(50% - #{units.$u1});
+          inline-size: calc(50% - #{units.$u2});
         }
 
         dd {
-          margin-inline-start: calc(50% + #{units.$u1});
+          margin-inline-start: calc(50% + #{units.$u2});
         }
       }
 
@@ -145,11 +145,11 @@ dl {
         column-count: 3;
 
         dt {
-          inline-size: calc(50% - #{units.$u1});
+          inline-size: calc(50% - #{units.$u2});
         }
 
         dd {
-          margin-inline-start: calc(50% + #{units.$u1});
+          margin-inline-start: calc(50% + #{units.$u2});
         }
       }
 
@@ -223,7 +223,7 @@ dl {
 
       &.dso-columns {
         break-inside: avoid;
-        column-gap: units.$u2;
+        column-gap: units.$u4;
 
         dt,
         dd {

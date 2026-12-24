@@ -41,26 +41,26 @@
 .dso-img-list {
   display: flex;
   flex-direction: column;
-  gap: units.$u1;
+  gap: units.$u2;
   list-style: none;
   padding-inline-start: 0;
 
   li {
     align-items: flex-start;
     display: flex;
-    gap: units.$u1;
+    gap: units.$u2;
 
     img {
-      block-size: units.$u3;
-      inline-size: units.$u3;
+      block-size: units.$u6;
+      inline-size: units.$u6;
     }
   }
 
   &.dso-img-list-spaced {
-    gap: units.$u2;
+    gap: units.$u4;
 
     li {
-      gap: units.$u2;
+      gap: units.$u4;
     }
   }
 }
@@ -68,7 +68,7 @@
 ul,
 ol {
   margin-block-start: 0;
-  margin-block-end: units.$u2;
+  margin-block-end: units.$u4;
 
   &.dso-columns-list {
     list-style: none;
@@ -90,8 +90,8 @@ ol {
 
   li {
     dso-info {
-      margin-block-end: units.$u1;
-      margin-block-start: units.$u1;
+      margin-block-end: units.$u2;
+      margin-block-start: units.$u2;
     }
   }
 
@@ -178,7 +178,7 @@ ul.dso-action-list {
     position: absolute;
     inset-block-start: 1.25rem;
     inset-inline-start: 1.375rem;
-    inline-size: units.$u1 * 0.5;
+    inline-size: units.$u1;
   }
 }
 

@@ -1,10 +1,10 @@
 @use "~dso-toolkit/src/variables/units";
 @use "~dso-toolkit/src/variables/states";
 
-$inline-start-padding: units.$u6;
+$inline-start-padding: units.$u12;
 
-$small-padding-block-start: units.$u5 - 1px;
-$small-padding-inline: units.$u2;
+$small-padding-block-start: units.$u10 - 1px;
+$small-padding-inline: units.$u4;
 
 $warning-bg: states.$warning-bg;
 $warning-border: states.$warning-border;

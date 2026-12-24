@@ -30,9 +30,8 @@
         justify-content: center;
         position: relative;
         min-inline-size: pagination-variables.$item-size;
-        padding: #{units.$u1 * 0.25};
-        padding-block: units.$u1 * 0.25;
-        padding-inline: units.$u1 * 0.25;
+        padding-block: units.$u1;
+        padding-inline: units.$u1;
       }
 
       > a:active {
@@ -76,7 +75,7 @@
       }
 
       & + li {
-        margin-inline-start: units.$u1;
+        margin-inline-start: units.$u2;
       }
     }
   }

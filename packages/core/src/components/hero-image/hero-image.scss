@@ -40,17 +40,17 @@
   z-index: 1;
   box-sizing: border-box;
   inline-size: 100%;
-  padding-inline: units.$u2;
-  padding-block-end: units.$u2;
-  margin-block-start: units.$u2;
+  padding-inline: units.$u4;
+  padding-block-end: units.$u4;
+  margin-block-start: units.$u4;
 
   @media (min-width: media-query-breakpoints.$screen-sm-min) {
-    margin-block-start: units.$u5;
+    margin-block-start: units.$u10;
   }
 
   @media (min-width: media-query-breakpoints.$screen-md-min) {
     max-inline-size: media-query-breakpoints.$screen-md-min;
-    margin-block-start: units.$u5;
+    margin-block-start: units.$u10;
   }
 
   ::slotted(*) {

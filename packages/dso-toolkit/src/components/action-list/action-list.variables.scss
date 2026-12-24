@@ -1,7 +1,7 @@
 @use "../../variables/units";
 @use "../step-counter";
 
-$padding-block: units.$u2;
+$padding-block: units.$u4;
 $step-counter-size: calc(step-counter.$size + (step-counter.$border-size * 2));
-$flow-line-inline-size: units.$u1 * 0.5;
-$content-indent: calc($step-counter-size + $padding-block + units.$u1);
+$flow-line-inline-size: units.$u1;
+$content-indent: calc($step-counter-size + $padding-block + units.$u2);

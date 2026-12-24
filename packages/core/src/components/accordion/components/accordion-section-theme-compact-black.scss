@@ -12,7 +12,7 @@
   dso-slide-toggle {
     $handle-padding: accordion-variables.$block-padding - accordion-variables.$compact-border-width;
 
-    margin-inline: units.$u1;
+    margin-inline: units.$u2;
     line-height: calc(#{accordion-variables.$chevron-icon-size} + 2 * #{$handle-padding});
   }
 }
@@ -39,7 +39,7 @@
 
   .dso-section-body {
     .dso-section-body-content {
-      padding-inline-start: units.$u4;
+      padding-inline-start: units.$u8;
       padding-block-start: 0;
       padding-inline-end: 0;
     }
@@ -50,13 +50,13 @@
   .dso-section-handle {
     a,
     button {
-      padding-inline: units.$u2 0;
+      padding-inline: units.$u4 0;
     }
   }
 
   .dso-section-body {
     .dso-section-body-content {
-      padding-inline-start: units.$u2;
+      padding-inline-start: units.$u4;
       padding-inline-end: 0;
     }
   }

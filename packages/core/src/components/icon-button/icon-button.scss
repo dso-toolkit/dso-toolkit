@@ -7,7 +7,7 @@
 
 @use "icon-button.variables" as icon-button-variables;
 
-@include tooltip.include(colors.$grijs-60, 4px, units.$u1, 0, units.$u1);
+@include tooltip.include(colors.$grijs-60, 4px, units.$u2, 0, units.$u2);
 
 :host {
   display: inline-block;
@@ -22,8 +22,8 @@
 .dso-secondary {
   @include button.secondary();
 
-  padding-inline: calc(#{units.$u1} - 1px);
-  padding-block: calc(#{units.$u1} - 1px);
+  padding-inline: calc(#{units.$u2} - 1px);
+  padding-block: calc(#{units.$u2} - 1px);
 
   border-start-start-radius: var(--_dso-icon-button-border-start-start-radius, button.$border-radius);
   border-start-end-radius: var(--_dso-icon-button-border-start-end-radius, button.$border-radius);
@@ -144,8 +144,8 @@
 .dso-map {
   @include button.map();
 
-  padding-inline: units.$u1;
-  padding-block: units.$u1;
+  padding-inline: units.$u2;
+  padding-block: units.$u2;
   border: 0;
   margin-inline-end: 0;
   box-shadow: var(--_dso-icon-button-map-box-shadow, 0 0 8px 0 rgba(0, 0, 0, 0.3));

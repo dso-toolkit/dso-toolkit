@@ -13,10 +13,10 @@ form {
 
   > .row {
     &.dso-featured {
-      margin-block-end: units.$u4;
-      margin-block-start: units.$u4;
-      padding-block-end: units.$u5;
-      padding-block-start: units.$u3;
+      margin-block-end: units.$u8;
+      margin-block-start: units.$u8;
+      padding-block-end: units.$u10;
+      padding-block-start: units.$u6;
 
       & + .row div:not(.dso-rich-content) {
         h1,
@@ -66,7 +66,7 @@ form {
       --_dso-highlight-box-block-size: 100%;
       --_dso-highlight-box-min-block-size: auto;
       --_dso-highlight-box-counter-block-size: calc(100% - #{units.$shared-equal-heights-highlight-box-block-size});
-      --_dso-highlight-box-nocounter-block-size: calc(100% - #{units.$u2});
+      --_dso-highlight-box-nocounter-block-size: calc(100% - #{units.$u4});
     }
 
     > [class*="col-"] {
@@ -96,7 +96,7 @@ form {
 }
 
 dso-hero-image + .row {
-  margin-block-start: units.$u3;
+  margin-block-start: units.$u6;
 
   &.dso-featured {
     margin-block-start: 0;

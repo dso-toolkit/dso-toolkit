@@ -5,13 +5,13 @@
 @use "~dso-toolkit/src/components/link";
 
 :host {
-  block-size: var(--_dso-logo-block-size, #{units.$ru6});
+  block-size: var(--_dso-logo-block-size, #{units.$ru12});
   display: grid;
   grid-template-areas: "target wordmark label";
   grid-template-columns: repeat(3, max-content);
   grid-template-rows: 100%;
-  gap: units.$u2;
-  font-size: units.$ru3;
+  gap: units.$u4;
+  font-size: units.$ru6;
   font-weight: 500;
   align-items: center;
   container-type: size;
@@ -21,7 +21,7 @@
   .logo-label-url {
     display: flex;
     align-items: center;
-    gap: units.$u2;
+    gap: units.$u4;
 
     @include link.reverse();
 
@@ -49,8 +49,8 @@
 
 .logo-target {
   grid-area: target;
-  max-block-size: units.$u6;
-  max-inline-size: units.$u6;
+  max-block-size: units.$u12;
+  max-inline-size: units.$u12;
   inline-size: 100%;
   display: block;
   aspect-ratio: 1 / 1;
@@ -79,7 +79,7 @@
 .logo-label {
   grid-area: label;
   color: colors.$bosgroen;
-  margin-inline-start: units.$ru2;
+  margin-inline-start: units.$ru4;
 }
 
 .logo-ribbon {

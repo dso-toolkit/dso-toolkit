@@ -76,7 +76,7 @@
 
     > .dso-section-handle-addons:first-child,
     > dso-icon:first-child {
-      margin-inline-end: units.$u1;
+      margin-inline-end: units.$u2;
     }
 
     > dso-icon:last-child {
@@ -88,18 +88,18 @@
 
       dso-attachments-counter,
       dso-icon {
-        margin-inline-start: units.$u1;
+        margin-inline-start: units.$u2;
       }
     }
 
     > dso-label {
       margin-inline-start: auto;
-      padding-inline-start: units.$u1;
+      padding-inline-start: units.$u2;
       word-break: normal;
 
       & + dso-icon:last-child,
       & + .dso-section-handle-addons:last-child {
-        margin-inline-start: units.$u1;
+        margin-inline-start: units.$u2;
       }
     }
   }
@@ -131,19 +131,19 @@
     --_dso-accordion-compact-margin-block-end: initial;
     --_dso-card-container-list-margin-block-end: initial;
 
-    padding-block: units.$u2 + accordion-variables.$border-radius units.$u2;
-    padding-inline: units.$u2;
+    padding-block: units.$u4 + accordion-variables.$border-radius units.$u4;
+    padding-inline: units.$u4;
   }
 }
 
 ::slotted([slot="badge"]) {
-  margin-inline: units.$u1 !important;
+  margin-inline: units.$u2 !important;
 }
 
 :host(:is(.dso-accordion-compact, .dso-accordion-compact-black)) ::slotted(:not([slot]):last-child) {
   --_dso-accordion-compact-border-block-end: 0 !important;
-  --_dso-accordion-compact-margin-block-end: #{-1 * units.$u2} !important;
-  --_dso-card-container-list-margin-block-end: #{-1 * units.$u2} !important;
+  --_dso-accordion-compact-margin-block-end: #{-1 * units.$u4} !important;
+  --_dso-card-container-list-margin-block-end: #{-1 * units.$u4} !important;
 }
 
 // Default

@@ -15,7 +15,7 @@
 }
 
 :host([truncate][removable]) .dso-label-content {
-  max-inline-size: calc(100% - (units.$u3 + 4px));
+  max-inline-size: calc(100% - (units.$u6 + 4px));
 }
 
 ::slotted([slot="symbol"]) {
@@ -33,8 +33,8 @@
   display: inline-flex;
   align-items: center;
 
-  padding-block: #{units.$u1 * 0.5};
-  padding-inline: units.$u1;
+  padding-block: #{units.$u1};
+  padding-inline: units.$u2;
   max-inline-size: 100%;
   min-inline-size: 0;
   font-weight: normal;
@@ -93,7 +93,7 @@
 
   &.dso-compact {
     padding-block: 0;
-    padding-inline: units.$u1;
+    padding-inline: units.$u2;
   }
 }
 
@@ -103,6 +103,6 @@
 
 dso-icon-button {
   float: inline-end;
-  margin-inline-start: units.$u1;
-  margin-inline-end: units.$u1 * -0.5;
+  margin-inline-start: units.$u2;
+  margin-inline-end: units.$u1 * -1;
 }

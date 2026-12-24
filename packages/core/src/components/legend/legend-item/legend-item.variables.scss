@@ -4,4 +4,4 @@
 $symbol-block-size: 26px;
 $symbol-aspect-ratio: math.div(30, 26);
 $symbol-inline-size: $symbol-block-size * $symbol-aspect-ratio;
-$selectable-inline-size: units.$u4;
+$selectable-inline-size: units.$u8;

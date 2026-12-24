@@ -6,13 +6,13 @@
 @use "../../../../functional-components/tooltip";
 
 @include utilities.box-sizing();
-@include tooltip.include($padding-block-inner: 0, $padding-inline-inner: 0, $max-inline-size: 60 * units.$u1);
+@include tooltip.include($padding-block-inner: 0, $padding-inline-inner: 0, $max-inline-size: 480px);
 
-$icon-margin-inline-start: units.$u1 * 0.5;
+$icon-margin-inline-start: units.$u1;
 
 :host {
-  --_dso-rich-content-margin-block: #{units.$u1};
-  --_dso-scrollable-border-radius: #{units.$u1 * 0.5};
+  --_dso-rich-content-margin-block: #{units.$u2};
+  --_dso-scrollable-border-radius: #{units.$u1};
   --_dso-scrollable-container-padding-inline: #{tooltip.$padding-inline};
   --_dso-scrollable-container-padding-block: #{tooltip.$padding-block};
 

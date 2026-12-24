@@ -35,8 +35,8 @@
 }
 
 .autosuggest-progress-box {
-  padding-block: units.$u1 * 1.5;
-  padding-inline: units.$u1;
+  padding-block: units.$u3;
+  padding-inline: units.$u2;
 }
 
 .listbox {
@@ -54,12 +54,12 @@
     color: colors.$bosgroen;
     font-weight: 700;
     padding-block: core-autosuggest-variables.$list-item-padding-block;
-    margin-inline: units.$u2;
+    margin-inline: units.$u4;
   }
 
   .option {
     padding-block: core-autosuggest-variables.$list-item-padding-block;
-    padding-inline: units.$u2;
+    padding-inline: units.$u4;
 
     .suggestion-row {
       display: flex;

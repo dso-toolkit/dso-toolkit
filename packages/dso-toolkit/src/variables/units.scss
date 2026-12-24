@@ -1,4 +1,4 @@
-$_unit: 8px;
+$_unit: 4px;
 
 $u1: $_unit;
 $u2: $_unit * 2;
@@ -11,6 +11,11 @@ $u8: $_unit * 8;
 $u9: $_unit * 9;
 $u10: $_unit * 10;
 $u12: $_unit * 12;
+$u14: $_unit * 14;
+$u16: $_unit * 16;
+$u18: $_unit * 18;
+$u20: $_unit * 20;
+$u24: $_unit * 24;
 
 $font-size-h1: 2rem;
 $font-size-h2: 1.5rem;
@@ -19,7 +24,7 @@ $font-size-h3s: 1.125rem;
 $font-size-h4: 1rem;
 $font-size-h5: 1rem;
 
-$_runit: 0.5rem;
+$_runit: 0.25rem;
 
 $ru1: $_runit;
 $ru2: $_runit * 2;
@@ -31,6 +36,12 @@ $ru7: $_runit * 7;
 $ru8: $_runit * 8;
 $ru9: $_runit * 9;
 $ru10: $_runit * 10;
+$ru12: $_runit * 12;
+$ru14: $_runit * 14;
+$ru16: $_runit * 16;
+$ru18: $_runit * 18;
+$ru20: $_runit * 20;
+$ru24: $_runit * 24;
 
 $font-heading-line-height-base: 1.25;
 
@@ -47,12 +58,12 @@ $padding-large-block: 10px;
 $padding-base-inline: 12px;
 
 // Super weird shared unit..
-$shared-equal-heights-highlight-box-block-size: $u6;
+$shared-equal-heights-highlight-box-block-size: $u12;
 
-$block-spacing-small: $u1;
-$block-spacing-medium: $u2;
-$block-spacing-large: $u3;
-$block-spacing-xlarge: $u4;
+$block-spacing-small: $u2;
+$block-spacing-medium: $u4;
+$block-spacing-large: $u6;
+$block-spacing-xlarge: $u8;
 
 $focus-border-radius: 2px;
 $focus-outline-width: 3px;

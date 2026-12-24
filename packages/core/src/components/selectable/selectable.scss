@@ -171,24 +171,24 @@
 
   > dso-info {
     float: none;
-    margin-block: units.$u1 0;
-    margin-inline: 0 units.$u2;
+    margin-block: units.$u2 0;
+    margin-inline: 0 units.$u4;
     inline-size: 100%;
   }
 
   .dso-selectable-options {
     list-style: none;
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
     padding-inline-start: 0;
 
     li + li {
-      margin-block-start: units.$u1;
+      margin-block-start: units.$u2;
     }
   }
 }
 
 :host(:not(:last-child)) {
-  margin-block-end: units.$u1;
+  margin-block-end: units.$u2;
 }
 
 @include utilities.box-sizing();
@@ -198,7 +198,7 @@
 
   .dso-selectable-input-wrapper {
     display: inline-block;
-    min-block-size: units.$u3;
+    min-block-size: units.$u6;
     position: relative;
     margin-inline-start: var(
       --_dso-selectable-input-wrapper-margin-inline-start,
@@ -225,17 +225,17 @@
 
 ::slotted([slot="info"]) {
   float: none;
-  margin-block: units.$u1 0;
-  margin-inline: 0 units.$u2;
+  margin-block: units.$u2 0;
+  margin-inline: 0 units.$u4;
   inline-size: 100%;
 }
 
 ::slotted([slot="options"]) {
   list-style: none;
-  margin-block-start: units.$u1;
+  margin-block-start: units.$u2;
   padding-inline-start: 0;
 
   li + li {
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
   }
 }

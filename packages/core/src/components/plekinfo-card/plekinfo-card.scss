@@ -15,13 +15,13 @@
 .dso-plekinfo-card-container {
   display: block;
   inline-size: 100%;
-  padding-block: units.$u2;
-  padding-inline: units.$u2;
+  padding-block: units.$u4;
+  padding-inline: units.$u4;
 
   .dso-plekinfo-card-heading {
     display: flex;
     align-items: start;
-    column-gap: units.$u1;
+    column-gap: units.$u2;
   }
 
   .dso-plekinfo-card-title {
@@ -29,17 +29,17 @@
     flex: 1 1 auto;
     flex-wrap: wrap;
     align-items: start;
-    column-gap: units.$u1;
+    column-gap: units.$u2;
     min-inline-size: 0;
   }
 
   .dso-plekinfo-card-heading + .dso-plekinfo-card-content {
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
   }
 
   .dso-plekinfo-card-symbol {
     grid-row: span 2;
-    margin-inline-end: units.$u2;
+    margin-inline-end: units.$u4;
 
     &:not([hidden]) {
       display: flex;
@@ -111,7 +111,7 @@ del.dso-plekinfo-card-container:has(.dso-plekinfo-card-heading a:is(:hover, :foc
 }
 
 ::slotted([slot="content"]) {
-  --_dso-rich-content-margin-block: #{units.$u1};
+  --_dso-rich-content-margin-block: #{units.$u2};
   --_dso-rich-content-margin-block-end: 0;
   --_dso-rich-content-margin-block-start: 0;
 }
@@ -133,7 +133,7 @@ del.dso-plekinfo-card-container:has(.dso-plekinfo-card-heading a:is(:hover, :foc
   }
 
   dso-icon {
-    margin-inline-start: units.$u1 * 0.5;
+    margin-inline-start: units.$u1;
   }
 
   &:hover {

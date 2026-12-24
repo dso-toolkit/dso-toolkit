@@ -18,17 +18,17 @@
   }
 
   dso-selectable {
-    margin-block: #{units.$u1 * 0.5};
+    margin-block: #{units.$u1};
     margin-inline: 0;
   }
 
   .dso-upload-loading {
-    margin-block: #{units.$u1 * 0.5};
+    margin-block: #{units.$u1};
     margin-inline: 0;
-    padding-inline-end: units.$u3;
+    padding-inline-end: units.$u6;
 
     span {
-      padding-inline-start: units.$u1;
+      padding-inline-start: units.$u2;
     }
   }
 
@@ -78,11 +78,11 @@
       border: 1px solid colors.$grijs-10;
       border-radius: button.$border-radius;
 
-      padding-block: #{units.$u1 * 0.5 - 1} #{units.$u1 * 0.5 - 2};
-      padding-inline: #{units.$u1 - 1};
+      padding-block: #{units.$u1 - 1} #{units.$u1 - 2};
+      padding-inline: #{units.$u2 - 1};
 
       + li {
-        margin-block-start: units.$u1;
+        margin-block-start: units.$u2;
       }
 
       @media screen and (max-width: media-query-breakpoints.$screen-sm-max) {
@@ -92,7 +92,7 @@
       .dso-filename {
         flex-grow: 1;
 
-        padding-inline-end: units.$u1;
+        padding-inline-end: units.$u2;
 
         font-weight: 600;
         word-break: break-all;
@@ -107,7 +107,7 @@
       .dso-selectable,
       dso-selectable {
         + .dso-remove {
-          margin-inline-start: units.$u4 + units.$u1;
+          margin-inline-start: units.$u8 + units.$u2;
         }
       }
 
@@ -115,8 +115,8 @@
       .dso-download {
         font-size: 0;
         min-inline-size: auto;
-        padding: #{units.$u1 * 0.5};
-        margin-inline-start: units.$u1 * 0.5;
+        padding: #{units.$u1};
+        margin-inline-start: units.$u1;
 
         &::before {
           content: "";
@@ -139,20 +139,20 @@
 
       .dso-filename,
       .dso-confidential {
-        margin-block: #{units.$u1 * 0.5};
+        margin-block: #{units.$u1};
         margin-inline: 0;
       }
 
       > dso-icon {
         flex: 0 0 24px;
         block-size: 24px;
-        margin-block: #{units.$u1 * 0.5};
-        margin-inline: #{units.$u1} #{units.$u1 * 0.5};
+        margin-block: #{units.$u1};
+        margin-inline: #{units.$u2} #{units.$u1};
       }
     }
 
     + .dso-file-upload {
-      margin-block-start: units.$u2;
+      margin-block-start: units.$u4;
     }
 
     &:has(.dso-download) {
@@ -160,16 +160,16 @@
       dso-selectable,
       .dso-upload-loading {
         + .dso-remove {
-          margin-inline-start: (units.$u4 * 2) + (units.$u1 * 1.5);
+          margin-inline-start: (units.$u8 * 2) + (units.$u3);
         }
         + .dso-download {
-          margin-inline-start: units.$u4 + units.$u1;
+          margin-inline-start: units.$u8 + units.$u2;
         }
       }
 
       dso-icon {
         + .dso-remove {
-          margin-inline-start: units.$u4 + units.$u1;
+          margin-inline-start: units.$u8 + units.$u2;
         }
       }
 

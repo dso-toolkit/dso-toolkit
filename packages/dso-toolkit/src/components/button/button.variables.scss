@@ -3,9 +3,9 @@
 
 $border-radius: 4px;
 $border-width: 1px;
-$min-inline-size: units.$u7;
-$inline-padding: units.$u2 - 1px;
-$block-padding: units.$u1 * 1.5 - 1px;
+$min-inline-size: units.$u14;
+$inline-padding: units.$u4 - 1px;
+$block-padding: units.$u3 - 1px;
 
 $primary-background-color: colors.$grasgroen;
 $primary-color: colors.$wit;
@@ -38,7 +38,7 @@ $secondary-icon-colors: (
   "disabled": "grasgroen-40",
 );
 
-$map-size: units.$u5;
+$map-size: units.$u10;
 
 $buttons: ".dso-primary, .dso-secondary, .dso-tertiary";
 $not-dso-buttons: ":not(.dso-primary):not(.dso-secondary):not(.dso-tertiary)";

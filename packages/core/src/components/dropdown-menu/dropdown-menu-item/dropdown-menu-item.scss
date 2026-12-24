@@ -67,14 +67,14 @@ button {
   }
 
   dso-icon {
-    margin-inline: units.$u1 * -1.5 units.$u1 * 0.5;
+    margin-inline: units.$u3 * -1 units.$u1;
   }
 }
 
 .checkable:not(.checked) {
   a,
   button {
-    padding-inline-start: units.$u5;
+    padding-inline-start: units.$u10;
   }
 }
 

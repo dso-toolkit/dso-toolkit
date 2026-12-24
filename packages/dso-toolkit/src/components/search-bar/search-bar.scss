@@ -18,12 +18,12 @@
     inline-size: 100%;
 
     .dso-search-icon {
-      inset-block-end: units.$u1;
+      inset-block-end: units.$u2;
       font-size: 0;
       block-size: css-search-bar-variables.$block-size;
       inset-inline-start: 0;
       line-height: css-search-bar-variables.$block-size;
-      padding: units.$u1;
+      padding: units.$u2;
       position: absolute;
       text-align: center;
       inset-block-start: 0;
@@ -57,7 +57,7 @@
       block-size: css-search-bar-variables.$block-size;
       line-height: css-search-bar-variables.$block-size;
       padding-block: 6px;
-      padding-inline: units.$u1 css-search-bar-variables.$block-size;
+      padding-inline: units.$u2 css-search-bar-variables.$block-size;
       transition:
         border-color ease-in-out 0.15s,
         box-shadow ease-in-out 0.15s;
@@ -81,7 +81,7 @@
       color: colors.$grasgroen;
       font-size: 0;
       block-size: css-search-bar-variables.$block-size;
-      padding: units.$u1;
+      padding: units.$u2;
       position: absolute;
       inset-inline-end: 0;
       text-align: center;
@@ -99,7 +99,7 @@
 
     label {
       flex-grow: 1;
-      margin-block-end: units.$u1;
+      margin-block-end: units.$u2;
       inline-size: 100%;
 
       + .dso-search-icon {
@@ -148,17 +148,17 @@
     block-size: css-search-bar-variables.$block-size;
     line-height: calc(css-search-bar-variables.$block-size - 2px);
     margin-block: 0;
-    margin-inline: units.$u1 0;
+    margin-inline: units.$u2 0;
     min-inline-size: initial;
     padding-block: 0;
-    padding-inline: units.$u2;
+    padding-inline: units.$u4;
     text-align: center;
   }
 
   + .dso-results {
     color: colors.$grijs-60;
     font-weight: 700;
-    margin-block-start: units.$u1;
+    margin-block-start: units.$u2;
   }
 
   &.dso-invalid .dso-search-bar-input input {
