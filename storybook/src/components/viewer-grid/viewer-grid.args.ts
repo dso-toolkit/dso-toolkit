@@ -106,7 +106,7 @@ export function viewerGridArgsMapper(a: ViewerGridArgs, example: ViewerGridExamp
     dsoCloseFilterPanel: () => a.dsoCloseFilterPanel(),
     dsoCloseOverlay: () => a.dsoCloseOverlay(),
     dsoActiveTabSwitch: (e) => a.dsoActiveTabSwitch(e.detail),
-    dsoDocumentPanelSizeChangeAnimationEnd: (e) => a.dsoDocumentPanelSizeChange(e.detail),
+    dsoDocumentPanelSizeChangeAnimationEnd: (e) => a.dsoDocumentPanelSizeChangeAnimationEnd(e.detail),
     dsoMainSizeChangeAnimationEnd: (e) => a.dsoMainSizeChangeAnimationEnd(e.detail),
   };
 }

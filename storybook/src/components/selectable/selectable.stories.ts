@@ -19,7 +19,6 @@ const meta: Meta<SelectableArgs> = {
     dsoChange: fn(),
     id: uuidv4(),
     indeterminate: false,
-    infoActive: false,
     infoFixed: false,
     invalid: false,
     label: "Label",
@@ -61,7 +60,6 @@ export const Nested: SelectableStory = {
         name: "checkbox-sub-1",
         checked: true,
         info: {
-          active: true,
           content:
             '<div class="dso-rich-content" slot="info"><h4>Toelichting bij antwoord: "Optie op niveau 1 - keuze 1"</h4><p>Het Informatiehuis Bouw kent, op basis van de huidige gebruikerswensen, vier Informatieproducten, namelijk het Opleverdossier, de Bouwregelgeving, de Vergunningvrije bouwwerken en een Digitaliseringshulp.</p></div>',
         },
