@@ -118,9 +118,9 @@ export function shoppingCartArgsMapper(a: ShoppingCartArgs): ShoppingCart {
           a.dsoSubmit(event);
         },
       },
-      dsoClose: (event) => a.dsoClose(event),
-      dsoEdit: (event) => a.dsoEdit(event),
-      dsoDelete: (event) => a.dsoDelete(event),
+      dsoClose: (event) => a.dsoClose(event.detail),
+      dsoEdit: (event) => a.dsoEdit(event.detail),
+      dsoDelete: (event) => a.dsoDelete(event.detail),
     })),
     titleTag: a.shoppingcartTitleTag,
     title: a.shoppingcartTitle,

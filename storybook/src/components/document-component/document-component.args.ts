@@ -300,6 +300,7 @@ export function documentComponentMapper(
       a.dsoOzonContentClick(e.detail);
     },
     dsoOpenToggle: (e) => a.dsoOpenToggle(e.detail),
+    dsoRecursiveToggle: (e) => a.dsoRecursiveToggle(e.detail),
     children: a.open || a.openAnnotation ? children : undefined,
     mark: searchTerm
       ? (text) =>

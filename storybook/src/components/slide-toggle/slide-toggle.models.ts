@@ -1,9 +1,9 @@
-import { SlideToggleActiveEvent } from "dso-toolkit";
+import { DsoSlideToggleCustomEvent, SlideToggleActiveEvent } from "dso-toolkit";
 
 import { isObject } from "../../shared/is-object.js";
 
 export interface SlideToggle {
-  dsoActiveChange?: (e: CustomEvent<SlideToggleActiveEvent>) => void;
+  dsoActiveChange?: (e: DsoSlideToggleCustomEvent<SlideToggleActiveEvent>) => void;
   checked: boolean;
   disabled?: boolean;
   accessibleLabel?: string;

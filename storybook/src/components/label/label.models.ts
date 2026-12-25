@@ -1,4 +1,4 @@
-import { LabelStatus } from "dso-toolkit";
+import { DsoLabelCustomEvent, LabelStatus } from "dso-toolkit";
 
 import { isObject } from "../../shared/is-object.js";
 
@@ -8,7 +8,7 @@ export interface Label {
   truncate?: boolean;
   label: string;
   removable?: boolean;
-  dsoRemoveClick?: (e: CustomEvent<MouseEvent>) => void;
+  dsoRemoveClick?: (e: DsoLabelCustomEvent<MouseEvent>) => void;
   symbol?: string;
 }
 

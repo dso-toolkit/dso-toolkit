@@ -85,13 +85,13 @@ export function projectItemArgsMapper(a: ProjectItemArgs): ProjectItem {
         label: "Bewerk",
         variant: "tertiary",
         icon: "pencil",
-        dsoClick: a.dsoEdit,
+        dsoClick: (e) => a.dsoEdit(e.detail),
       },
       {
         label: "Verwijder",
         variant: "tertiary",
         icon: "trash",
-        dsoClick: a.dsoRemove,
+        dsoClick: (e) => a.dsoRemove(e.detail),
       },
     ],
   };

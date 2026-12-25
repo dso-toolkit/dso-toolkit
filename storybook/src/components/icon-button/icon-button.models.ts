@@ -1,5 +1,10 @@
-import { IconAlias, IconButtonVariant, TooltipPlacement } from "dso-toolkit";
-import { HandlerFunction } from "storybook/actions";
+import {
+  DsoIconButtonCustomEvent,
+  IconAlias,
+  IconButtonClickEvent,
+  IconButtonVariant,
+  TooltipPlacement,
+} from "dso-toolkit";
 
 import { isObject } from "../../shared/is-object.js";
 
@@ -11,7 +16,7 @@ export interface IconButton {
   tooltip?: string;
   tooltipPlacement?: TooltipPlacement;
   disabled?: boolean;
-  dsoClick?: HandlerFunction;
+  dsoClick?: (e: DsoIconButtonCustomEvent<IconButtonClickEvent>) => void;
   toggled?: boolean;
   slot?: string;
 }

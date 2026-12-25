@@ -1,4 +1,4 @@
-import { ListButtonChangeEvent, ListButtonSelectedEvent } from "dso-toolkit";
+import { DsoListButtonCustomEvent, ListButtonChangeEvent, ListButtonSelectedEvent } from "dso-toolkit";
 
 export interface ListButton {
   label: string;
@@ -10,6 +10,6 @@ export interface ListButton {
   min?: string | number;
   max?: string | number;
   checked?: boolean;
-  dsoCountChange?: (e: CustomEvent<ListButtonChangeEvent>) => void;
-  dsoSelectedChange?: (e: CustomEvent<ListButtonSelectedEvent>) => void;
+  dsoCountChange?: (e: DsoListButtonCustomEvent<ListButtonChangeEvent>) => void;
+  dsoSelectedChange?: (e: DsoListButtonCustomEvent<ListButtonSelectedEvent>) => void;
 }

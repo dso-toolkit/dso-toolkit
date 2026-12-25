@@ -35,5 +35,5 @@ export const infoButtonArgTypes: ArgTypes<InfoButtonArgs> = {
 };
 
 export function infoButtonArgsMapper(a: InfoButtonArgs, children?: TemplateResult): InfoButton {
-  return { ...a, children };
+  return { ...a, dsoToggle: (e) => a.dsoToggle(e.detail), children };
 }

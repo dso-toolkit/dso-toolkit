@@ -1,12 +1,18 @@
-import { DatePickerBlurEvent, DatePickerChangeEvent, DatePickerFocusEvent, DatePickerKeyboardEvent } from "dso-toolkit";
+import {
+  DatePickerBlurEvent,
+  DatePickerChangeEvent,
+  DatePickerFocusEvent,
+  DatePickerKeyboardEvent,
+  DsoDatePickerCustomEvent,
+} from "dso-toolkit";
 
 export interface DatePicker {
   id?: string;
-  dsoDateChange?: (e: CustomEvent<DatePickerChangeEvent>) => void;
-  dsoBlur?: (e: CustomEvent<DatePickerBlurEvent>) => void;
-  dsoKeyUp?: (e: CustomEvent<DatePickerKeyboardEvent>) => void;
-  dsoKeyDown?: (e: CustomEvent<DatePickerKeyboardEvent>) => void;
-  dsoFocus?: (e: CustomEvent<DatePickerFocusEvent>) => void;
+  dsoDateChange?: (e: DsoDatePickerCustomEvent<DatePickerChangeEvent>) => void;
+  dsoBlur?: (e: DsoDatePickerCustomEvent<DatePickerBlurEvent>) => void;
+  dsoKeyUp?: (e: DsoDatePickerCustomEvent<DatePickerKeyboardEvent>) => void;
+  dsoKeyDown?: (e: DsoDatePickerCustomEvent<DatePickerKeyboardEvent>) => void;
+  dsoFocus?: (e: DsoDatePickerCustomEvent<DatePickerFocusEvent>) => void;
   value?: string;
   min?: string | number;
   max?: string | number;

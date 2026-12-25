@@ -1,4 +1,3 @@
-import { DsoInputRangeCustomEvent, InputRangeChangeEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -13,6 +12,6 @@ export function inputRangeTemplate({ min, max, value, step, label, unit, descrip
     label=${ifDefined(label)}
     unit=${ifDefined(unit)}
     description=${ifDefined(description)}
-    @dsoChange=${(e: DsoInputRangeCustomEvent<InputRangeChangeEvent>) => dsoChange?.(e.detail)}
+    @dsoChange=${dsoChange}
   ></dso-input-range>`;
 }

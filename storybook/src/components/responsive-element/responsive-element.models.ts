@@ -1,6 +1,7 @@
+import { DsoResponsiveElementCustomEvent, ResponsiveElementSize } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface ResponsiveElement {
-  dsoSizeChange: (value: CustomEvent<string>) => void;
+  dsoSizeChange: (e: DsoResponsiveElementCustomEvent<ResponsiveElementSize>) => void;
   children: TemplateResult | string;
 }

@@ -1,4 +1,5 @@
 import {
+  DsoShoppingCartItemCustomEvent,
   ShoppingCartItemCloseEvent,
   ShoppingCartItemDeleteEvent,
   ShoppingCartItemEditEvent,
@@ -44,7 +45,7 @@ export interface ShoppingCartItem {
   label: string;
   warning?: string;
   subitems?: ShoppingCartItem[];
-  dsoEdit?: (event: CustomEvent<ShoppingCartItemEditEvent>) => void;
-  dsoDelete?: (event: CustomEvent<ShoppingCartItemDeleteEvent>) => void;
-  dsoClose?: (event: CustomEvent<ShoppingCartItemCloseEvent>) => void;
+  dsoEdit?: (e: DsoShoppingCartItemCustomEvent<ShoppingCartItemEditEvent>) => void;
+  dsoDelete?: (e: DsoShoppingCartItemCustomEvent<ShoppingCartItemDeleteEvent>) => void;
+  dsoClose?: (e: DsoShoppingCartItemCustomEvent<ShoppingCartItemCloseEvent>) => void;
 }

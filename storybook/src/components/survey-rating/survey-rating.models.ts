@@ -1,6 +1,6 @@
-import { SurveyRatingCloseEvent, SurveyRatingSubmitEvent } from "dso-toolkit";
+import { DsoSurveyRatingCustomEvent, SurveyRatingCloseEvent, SurveyRatingSubmitEvent } from "dso-toolkit";
 
 export interface SurveyRating {
-  dsoSubmit?: (e: CustomEvent<SurveyRatingSubmitEvent>) => void;
-  dsoClose?: (e: CustomEvent<SurveyRatingCloseEvent>) => void;
+  dsoSubmit?: (e: DsoSurveyRatingCustomEvent<SurveyRatingSubmitEvent>) => void;
+  dsoClose?: (e: DsoSurveyRatingCustomEvent<SurveyRatingCloseEvent>) => void;
 }

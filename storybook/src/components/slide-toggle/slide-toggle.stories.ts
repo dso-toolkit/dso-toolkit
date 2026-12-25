@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
-import { SlideToggleActiveEvent } from "dso-toolkit";
+import { DsoSlideToggleCustomEvent, SlideToggleActiveEvent } from "dso-toolkit";
 import { fn } from "storybook/test";
 import { v4 as uuidv4 } from "uuid";
 
@@ -26,7 +26,7 @@ export default meta;
 
 const slideToggleConnector = ([props]: [ReturnType<typeof slideToggleArgsMapper>]) => ({
   ...props,
-  dsoActiveChange(e: CustomEvent<SlideToggleActiveEvent>) {
+  dsoActiveChange(e: DsoSlideToggleCustomEvent<SlideToggleActiveEvent>) {
     this.checked = e.detail.checked;
     props.dsoActiveChange?.(e);
   },

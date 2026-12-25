@@ -131,7 +131,7 @@ export function formGroupCheckboxesArgsMapper(a: FormGroupCheckboxesArgs): FormG
     infoButton:
       a.infoButtonLabel && a.infoText
         ? {
-            dsoToggle: a.infoButtonHandler,
+            dsoToggle: (e) => a.infoButtonHandler(e.detail),
             active: a.infoActive,
             label: a.infoButtonLabel,
           }
@@ -141,7 +141,7 @@ export function formGroupCheckboxesArgsMapper(a: FormGroupCheckboxesArgs): FormG
         ? {
             active: a.infoActive,
             fixed: a.infoFixed,
-            dsoClose: a.infoCloseHandler,
+            dsoClose: (e) => a.infoCloseHandler(e.detail),
             closeLabel: `Sluit toelichting ${a.label}`,
             content: a.infoText,
           }

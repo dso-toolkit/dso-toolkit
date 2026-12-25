@@ -1,9 +1,4 @@
-import {
-  AnnotationActiveChangeEvent,
-  AnnotationKaartClickEvent,
-  DsoAnnotationActiviteitCustomEvent,
-  DsoAnnotationKaartCustomEvent,
-} from "dso-toolkit";
+import { AnnotationKaartClickEvent, DsoAnnotationKaartCustomEvent } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 
 import { assertNever } from "../../shared/assert-never.js";
@@ -30,7 +25,7 @@ export function annotationTemplate(annotation: Annotation) {
       .naam=${naam}
       .regelKwalificatie=${regelKwalificatie}
       .active=${active}
-      @dsoActiveChange=${(e: DsoAnnotationActiviteitCustomEvent<AnnotationActiveChangeEvent>) => dsoActiveChange?.(e.detail)}
+      @dsoActiveChange=${dsoActiveChange}
       .regelKwalificatieVoorzetsel=${regelKwalificatieVoorzetsel}
       .wijzigactie=${wijzigactie}
     >
@@ -91,9 +86,9 @@ export function annotationTemplate(annotation: Annotation) {
       .naam=${naam}
       .wijzigactie=${wijzigactie}
       .href=${href}
-      @dsoClick=${({ detail }: DsoAnnotationKaartCustomEvent<AnnotationKaartClickEvent>) => {
-        detail.originalEvent.preventDefault();
-        dsoClick(detail);
+      @dsoClick=${(e: DsoAnnotationKaartCustomEvent<AnnotationKaartClickEvent>) => {
+        e.detail.originalEvent.preventDefault();
+        dsoClick(e);
       }}
     ></dso-annotation-kaart>`;
   }

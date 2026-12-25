@@ -114,6 +114,7 @@ export function annotationActiviteitArgsMapper(a: AnnotationActiviteitArgs): Ann
   return {
     type: "activiteit",
     ...a,
+    dsoActiveChange: (e) => a.dsoActiveChange(e.detail),
   };
 }
 
@@ -143,6 +144,7 @@ export function annotationGebiedsaanwijzingArgsMapper(a: AnnotationGebiedsaanwij
   return {
     type: "gebiedsaanwijzing",
     ...a,
+    dsoActiveChange: (e) => a.dsoActiveChange(e.detail),
   };
 }
 
@@ -193,6 +195,7 @@ export function annotationOmgevingsnormwaardeArgsMapper(a: AnnotationOmgevingsno
   return {
     type: "omgevingsnormwaarde",
     ...a,
+    dsoActiveChange: (e) => a.dsoActiveChange(e.detail),
   };
 }
 
@@ -222,6 +225,7 @@ export function annotationLocatieArgsMapper(a: AnnotationLocatieArgs): Annotatio
   return {
     type: "locatie",
     ...a,
+    dsoActiveChange: (e) => a.dsoActiveChange(e.detail),
   };
 }
 
@@ -261,5 +265,6 @@ export function annotationKaartArgsMapper(a: AnnotationKaartArgs): Annotation {
   return {
     type: "kaart",
     ...a,
+    dsoClick: (e) => a.dsoClick(e.detail),
   };
 }
