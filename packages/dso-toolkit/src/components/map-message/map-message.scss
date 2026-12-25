@@ -1,6 +1,6 @@
 @use "../../variables/units";
-@use "../../utilities";
-@use "../../global/mixins/set-colors.mixin" as set-colors;
+@use "../../styles/shared/mixins/utilities.mixins";
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
 @use "map-message.variables" as *;
 
 @include utilities.box-sizing();

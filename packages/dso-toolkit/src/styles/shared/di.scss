@@ -2,10 +2,10 @@
 @use "sass:map";
 @use "sass:string";
 
-@use "variables/colors";
-@use "variables/icon" as icon-variables;
+@use "../../variables/colors";
+@use "../../variables/icon" as icon-variables;
 
-@forward "variables/icon";
+@forward "../../variables/icon";
 
 $colors: (
   "bosgroen": colors.$bosgroen,

@@ -3,7 +3,7 @@
 @use "../../variables/typography";
 @use "../../variables/units";
 
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 
 @use "banner.mixins" as banner-mixins;
 @use "banner.variables" as banner-variables;

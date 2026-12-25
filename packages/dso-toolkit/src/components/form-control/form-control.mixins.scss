@@ -2,7 +2,7 @@
 @use "../../variables/colors";
 @use "../../variables/scaffolding";
 @use "../../variables/typography";
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 
 @use "form-control.variables" as form-control-variables;
 

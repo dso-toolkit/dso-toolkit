@@ -1,4 +1,4 @@
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 
 :host([enable-animation]) {
   display: grid;

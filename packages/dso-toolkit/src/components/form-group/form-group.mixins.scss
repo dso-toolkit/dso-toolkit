@@ -1,4 +1,4 @@
-@use "../../di";
+@use "../../styles/shared/di";
 
 @mixin form-group-required {
   content: "";

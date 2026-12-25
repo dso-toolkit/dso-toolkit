@@ -56,6 +56,17 @@ De prop `dialogRole` van Modal heeft nu het type `ModalRole` (`"dialog" | "alert
 
 De SCSS-bronbestanden blijven gepubliceerd onder `dso-toolkit/src`. De variables zijn ook bereikbaar via de sass `pkg:`-importer: `@use "pkg:dso-toolkit/variables/colors"`.
 
+Alleen `src/variables` hoort bij het koppelvlak, de overige SCSS is intern. Een aantal interne bestanden staat nu in `src/styles/`. Importeer je een van deze bestanden toch rechtstreeks, pas dan het pad aan:
+
+- `src/di.scss` wordt `src/styles/shared/di.scss`.
+- `src/utilities.scss` wordt `src/styles/shared/mixins/utilities.mixins.scss`.
+- `src/config.scss` wordt `src/styles/shared/config.scss`.
+- `src/toolkit-version.scss` wordt `src/styles/global/toolkit-version.scss`.
+- `src/global/mixins/set-colors.mixin.scss` wordt `src/styles/shared/mixins/set-colors.mixins.scss`.
+- `src/global/mixins/symbol.mixins.scss` wordt `src/styles/shared/mixins/symbol.mixins.scss`.
+- `src/global/functions/contrast-color.functions.scss` wordt `src/styles/shared/functions/contrast-color.functions.scss`.
+- De overige bestanden uit `src/global/` staan nu in `src/styles/global/`.
+
 ### 6. `exports`
 
 `package.json` van `dso-toolkit` heeft een `exports` veld. Deep imports buiten de volgende paden werken niet meer:

@@ -1,8 +1,8 @@
 @use "sass:list";
 @use "sass:meta";
 
-@use "variables/colors";
-@use "variables/units";
+@use "../../../variables/colors";
+@use "../../../variables/units";
 
 @mixin box-sizing($box-sizing: border-box) {
   *,

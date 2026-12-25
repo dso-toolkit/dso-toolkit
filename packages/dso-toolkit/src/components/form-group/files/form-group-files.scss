@@ -1,9 +1,9 @@
-@use "../../../utilities";
+@use "../../../styles/shared/mixins/utilities.mixins";
 @use "../../../variables/units";
 @use "../../../variables/colors";
 @use "../../../variables/media-query-breakpoints";
 @use "../../../variables/typography";
-@use "../../../di";
+@use "../../../styles/shared/di";
 
 @use "../../button";
 

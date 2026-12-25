@@ -1,6 +1,6 @@
 @use "sass:math";
 
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/media-query-breakpoints";
 
 @use "grid.variables" as css-grid-variables;

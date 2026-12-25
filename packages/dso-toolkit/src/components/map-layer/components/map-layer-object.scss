@@ -1,5 +1,5 @@
-@use "../../../global/mixins/symbol.mixins" as symbol-mixins;
-@use "../../../utilities";
+@use "../../../styles/shared/mixins/symbol.mixins" as symbol-mixins;
+@use "../../../styles/shared/mixins/utilities.mixins";
 @use "../../../variables/units";
 
 @use "../../insert";

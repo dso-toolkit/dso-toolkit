@@ -1,5 +1,5 @@
-@use "../utilities";
-@use "../variables/colors";
+@use "../shared/mixins/utilities.mixins";
+@use "../../variables/colors";
 
 .text-right {
   text-align: end;
