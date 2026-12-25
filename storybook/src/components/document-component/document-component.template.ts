@@ -11,7 +11,7 @@ export function documentComponentTemplate({
   badgeTooltip,
   children,
   dsoAnnotationToggle,
-  dsoToggle,
+  dsoOpenToggle,
   recursiveToggle,
   dsoRecursiveToggle,
   filtered,
@@ -67,7 +67,7 @@ export function documentComponentTemplate({
       @dsoOzonContentClick=${ifDefined(dsoOzonContentClick)}
       @dsoMarkItemHighlight=${ifDefined(dsoMarkItemHighlight)}
       @dsoAnnotationToggle=${ifDefined(dsoAnnotationToggle)}
-      @dsoToggle=${ifDefined(dsoToggle)}
+      @dsoOpenToggle=${ifDefined(dsoOpenToggle)}
       @dsoTableOfContentsClick=${dsoTableOfContentsClick}
       @dsoRecursiveToggle=${ifDefined(dsoRecursiveToggle)}
     >

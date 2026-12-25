@@ -5,15 +5,13 @@
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/typography";
 @use "../../variables/zindex";
-@use "../form-control";
-@use "../heading";
-
 @use "../../di";
 
+@use "../form-control";
+@use "../heading";
 @use "../grid";
 
 @use "form-group.variables" as form-group-variables;
-
 @use "checkboxes/form-group-checkboxes";
 @use "confirm/form-group-confirm";
 @use "files/form-group-files";

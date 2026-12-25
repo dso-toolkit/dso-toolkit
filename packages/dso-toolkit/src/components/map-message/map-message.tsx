@@ -2,6 +2,8 @@ import { Component, ComponentInterface, Prop, State, h } from "@stencil/core";
 
 import { IconAlias } from "../..";
 
+import { MapMessageVariant } from "./map-message.interfaces";
+
 const iconMap: Record<string, IconAlias> = {
   success: "status-success",
   error: "status-error",
@@ -21,7 +23,7 @@ export class MapMessage implements ComponentInterface {
    * Variant determines the icon and actions shown.
    */
   @Prop({ reflect: true })
-  variant!: "success" | "error" | "instruction" | undefined;
+  variant!: MapMessageVariant | undefined;
 
   @State()
   hasActions = false;

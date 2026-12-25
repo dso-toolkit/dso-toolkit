@@ -1,16 +1,16 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import {
+  AnnotationActiveChangeEvent,
+  AnnotationKaartClickEvent,
+  AnnotationWijzigactie,
+  RenvooiValue,
+} from "dso-toolkit";
 import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { Label } from "../label/label.models.js";
-import { RenvooiValue } from "../renvooi/renvooi.models.js";
 
-import {
-  Annotation,
-  AnnotationActiveChangeEvent,
-  AnnotationKaartClickEvent,
-  AnnotationWijzigactie,
-} from "./annotation.models.js";
+import { Annotation } from "./annotation.models.js";
 
 /**
  * Annotation Base

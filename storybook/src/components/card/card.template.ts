@@ -1,4 +1,4 @@
-import { DsoCardCustomEvent } from "dso-toolkit";
+import { CardClickEvent, DsoCardCustomEvent } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -15,7 +15,7 @@ import { selectableTemplate } from "../selectable/selectable.template.js";
 import { isSlideToggleInterface } from "../slide-toggle/slide-toggle.models.js";
 import { slideToggleTemplate } from "../slide-toggle/slide-toggle.template.js";
 
-import { Card, CardClickEvent } from "./card.models.js";
+import { Card } from "./card.models.js";
 
 export function cardTemplate({ label, selectable, content, interactions, href, active, mode, dsoCardClick }: Card) {
   return html`

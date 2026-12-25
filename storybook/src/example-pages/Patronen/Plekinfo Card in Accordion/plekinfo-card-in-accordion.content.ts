@@ -1,10 +1,7 @@
+import { AccordionSectionActiveChangeEvent, AccordionSectionToggleClickEvent } from "dso-toolkit";
 import { html } from "lit-html";
 
-import {
-  AccordionSection,
-  AccordionSectionActiveChangeEvent,
-  AccordionSectionToggleClickEvent,
-} from "../../../components/accordion/accordion.models.js";
+import { AccordionSection } from "../../../components/accordion/accordion.models.js";
 import { Label } from "../../../components/label/label.models.js";
 import { symbol } from "../../../components/plekinfo-card/plekinfo-card.content.js";
 import { PlekinfoCard } from "../../../components/plekinfo-card/plekinfo-card.models.js";

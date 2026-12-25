@@ -3,7 +3,7 @@
 @use "../../variables/typography";
 @use "../../variables/media-query-breakpoints";
 @use "../link";
-@use "./navbar.variables.scss" as navbar;
+@use "navbar.variables.scss" as navbar;
 
 @mixin declarations-below-screen($max-width) {
   @if not $max-width {

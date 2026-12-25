@@ -1,8 +1,8 @@
-import { DsoMarkBarCustomEvent } from "dso-toolkit";
+import { DsoMarkBarCustomEvent, MarkBarClearEvent, MarkBarInputEvent, MarkBarPaginationEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { MarkBar, MarkBarClearEvent, MarkBarInputEvent, MarkBarPaginationEvent } from "./mark-bar.models.js";
+import { MarkBar } from "./mark-bar.models.js";
 
 export function markBarTemplate({
   current,

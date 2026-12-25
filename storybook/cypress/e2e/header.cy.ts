@@ -1,5 +1,4 @@
-import { HeaderMenuItem } from "dso-toolkit";
-import { HeaderClickEvent, HeaderClickMenuItemEvent } from "dso-toolkit/src/components/header/header.interfaces";
+import { HeaderClickEvent, HeaderClickMenuItemEvent, HeaderMenuItem } from "dso-toolkit";
 
 import { blurActiveElement, emulateCypressFocusSimulation, emulateSafariMouseFocus } from "../support/focus-emulation";
 

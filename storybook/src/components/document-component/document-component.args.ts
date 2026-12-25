@@ -1,4 +1,15 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import {
+  BadgeStatus,
+  DocumentComponentAnnotationsWijzigactie,
+  DocumentComponentInputType,
+  DocumentComponentMode,
+  DocumentComponentType,
+  DocumentComponentWijzigactie,
+  LabelStatus,
+  OzonContentBegripResolver,
+  OzonContentUrlResolver,
+} from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
@@ -6,18 +17,8 @@ import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { isOdd } from "../../shared/is-odd.js";
-import { BadgeStatus } from "../badge/badge.models.js";
-import { LabelStatus } from "../label/label.models.js";
-import { OzonContentBegripResolver, OzonContentUrlResolver } from "../ozon-content/ozon-content.models.js";
 
-import {
-  DocumentComponent,
-  DocumentComponentAnnotationsWijzigactie,
-  DocumentComponentInputType,
-  DocumentComponentMode,
-  DocumentComponentType,
-  DocumentComponentWijzigactie,
-} from "./document-component.models.js";
+import { DocumentComponent } from "./document-component.models.js";
 
 const BADGE_STATUS_OPTIONS: (BadgeStatus | undefined)[] = [
   undefined,
@@ -76,7 +77,7 @@ export interface DocumentComponentArgs {
   badgeStatus?: BadgeStatus;
   badgeTooltip?: string;
   dsoAnnotationToggle: HandlerFunction;
-  dsoToggle: HandlerFunction;
+  dsoOpenToggle: HandlerFunction;
   dsoMarkItemHighlight: HandlerFunction;
   filtered: boolean;
   gereserveerd: DocumentComponentInputType;
@@ -104,7 +105,7 @@ export interface DocumentComponentArgs {
 
 export const documentComponentArgs: Omit<
   DocumentComponentArgs,
-  "dsoToggle" | "dsoMarkItemHighlight" | "dsoTableOfContentsClick" | "dsoOzonContentClick"
+  "dsoOpenToggle" | "dsoMarkItemHighlight" | "dsoTableOfContentsClick" | "dsoOzonContentClick"
 > = {
   annotated: true,
   badge: undefined,
@@ -159,7 +160,7 @@ export const documentComponentArgTypes: ArgTypes<DocumentComponentArgs> = {
     },
   },
   dsoAnnotationToggle: argTypeAction(),
-  dsoToggle: argTypeAction(),
+  dsoOpenToggle: argTypeAction(),
   dsoMarkItemHighlight: argTypeAction(),
   dsoOzonContentClick: argTypeAction(),
   dsoTableOfContentsClick: argTypeAction(),
@@ -292,13 +293,13 @@ export function documentComponentMapper(
       a.dsoTableOfContentsClick(e.detail);
     },
     dsoOzonContentClick: (e) => {
-      if (e.detail.ozonContentClick.type === "IntRef" && !e.detail.isModifiedEvent) {
+      if (e.detail.ozonContentClick.type === "IntRef" && !e.detail.ozonContentClick.isModifiedEvent) {
         e.detail.originalEvent.preventDefault();
       }
 
       a.dsoOzonContentClick(e.detail);
     },
-    dsoToggle: (e) => a.dsoToggle(e.detail),
+    dsoOpenToggle: (e) => a.dsoOpenToggle(e.detail),
     children: a.open || a.openAnnotation ? children : undefined,
     mark: searchTerm
       ? (text) =>

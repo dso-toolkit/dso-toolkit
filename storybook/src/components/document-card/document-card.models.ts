@@ -1,3 +1,4 @@
+import { DocumentCardClickEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { isObject } from "../../shared/is-object.js";
@@ -17,12 +18,6 @@ export interface DocumentCard {
   statusToelichtingWarning?: Badge;
   labels?: Label[];
   dsoDocumentCardClick?: (e: CustomEvent<DocumentCardClickEvent>) => void;
-}
-
-export interface DocumentCardClickEvent {
-  originalEvent: MouseEvent;
-  /** True when user selected the page holding Ctrl, Alt or other modifiers. Can be used to determine navigation. */
-  isModifiedEvent: boolean;
 }
 
 export function isDocumentCardInterface(object: unknown): object is DocumentCard {

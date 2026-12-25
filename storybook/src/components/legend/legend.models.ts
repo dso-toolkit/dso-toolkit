@@ -1,3 +1,10 @@
+import {
+  LegendCloseEvent,
+  LegendContentSwitchEvent,
+  LegendItemActiveChangeEvent,
+  LegendMode,
+  LegendTabItem,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Legend {
@@ -5,24 +12,6 @@ export interface Legend {
   tabItems: LegendTabItem[];
   dsoContentSwitch?: (e: CustomEvent<LegendContentSwitchEvent>) => void;
   dsoClose?: (e: CustomEvent<LegendCloseEvent>) => void;
-}
-
-export type LegendMode = "edit" | "view";
-
-export interface LegendTabItem {
-  label: string;
-  id: string;
-  active: boolean;
-}
-
-export interface LegendContentSwitchEvent {
-  originalEvent: MouseEvent | KeyboardEvent;
-  isModifiedEvent: boolean;
-  tabItem: LegendTabItem;
-}
-
-export interface LegendCloseEvent {
-  originalEvent?: MouseEvent | Event;
 }
 
 export interface LegendItem {
@@ -37,20 +26,6 @@ export interface LegendItem {
   active?: boolean;
   activatable?: boolean;
   symbol?: TemplateResult | string;
-}
-
-export interface LegendItemActiveChangeEvent {
-  /**
-   * De huidige status van de legend.
-   */
-  current: boolean;
-
-  /**
-   * De gewenste status van de legend.
-   */
-  next: boolean;
-
-  originalEvent: Event;
 }
 
 export interface LegendGroup {

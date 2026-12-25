@@ -1,6 +1,8 @@
+import { DropdownMenuItemClickEvent, DropdownMenuVariant } from "dso-toolkit";
+
 export interface DropdownMenu {
   label: string;
-  variant: "primary" | "secondary" | "tertiary";
+  variant: DropdownMenuVariant;
   checkable?: boolean;
   groups: DropdownMenuGroup[];
 }
@@ -8,12 +10,6 @@ export interface DropdownMenu {
 export interface DropdownMenuGroup {
   label?: string;
   items: DropdownMenuItemLink[] | DropdownMenuItemButton[];
-}
-
-export interface DropdownMenuItemClickEvent {
-  originalEvent: MouseEvent;
-  /** True when the user clicked the Dropdown Menu Item while holding Ctrl, Alt or other modifiers, or when the card is right-clicked. Can be used to determine navigation. */
-  isModifiedEvent: boolean;
 }
 
 interface DropdownMenuItem {

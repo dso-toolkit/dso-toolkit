@@ -1,9 +1,10 @@
-@use "../button/button.variables" as button-variables;
 @use "../../global/mixins/set-colors.mixin" as set-colors;
 @use "../../utilities";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
+
+@use "../button/button.variables" as button-variables;
 
 :host {
   display: block;

@@ -3,7 +3,7 @@
 @use "../../variables/typography";
 @use "../../global/mixins/set-colors.mixin" as set-colors;
 
-@use "./tooltip.variables" as tooltip-variables;
+@use "tooltip.variables" as tooltip-variables;
 
 @mixin include(
   $background-color: colors.$wit,

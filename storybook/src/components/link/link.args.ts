@@ -1,6 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
-
-import { IconAlias } from "../icon/icon.models.js";
+import { IconAlias } from "dso-toolkit";
 
 import { Link } from "./link.models.js";
 
@@ -8,7 +7,7 @@ export interface LinkArgs {
   icon?: IconAlias;
   iconMode?: "after";
   label: string;
-  mode?: "download" | "extern" | undefined;
+  mode?: Link["mode"];
   modifier?: string;
   url: string;
   ariaCurrent?: string;

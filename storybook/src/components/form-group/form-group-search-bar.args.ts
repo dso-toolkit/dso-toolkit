@@ -17,7 +17,7 @@ export interface FormGroupSearchBarArgs {
   infoText: string;
   infoCloseHandler: HandlerFunction;
   infoFixed: boolean;
-  state?: "invalid" | "valid";
+  state?: FormGroupSearchBar["state"];
   searchBarValue: string;
   searchBarButtonLabel: string;
 }

@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { HeaderAuthStatus, HeaderCompactMode } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
@@ -17,8 +18,8 @@ export interface HeaderArgs {
     active?: boolean;
   }[];
   noMainMenu: boolean;
-  compact: "always" | "auto";
-  authStatus: "none" | "loggedOut" | "loggedIn";
+  compact: HeaderCompactMode;
+  authStatus: HeaderAuthStatus;
   loginUrl: string;
   logoutUrl: string;
   showHelp: boolean;

@@ -1,10 +1,10 @@
-@use "../grid" as css-grid;
-
 @use "../../utilities";
 @use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/zindex";
+
+@use "../grid" as css-grid;
 @use "../button";
 @use "../heading";
 @use "../navbar";

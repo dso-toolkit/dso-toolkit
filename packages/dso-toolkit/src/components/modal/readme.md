@@ -5,13 +5,13 @@
 
 ## Properties
 
-| Property      | Attribute      | Description                                                                                                                                                                                                                                                        | Type                                  | Default     |
-| ------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- | ----------- |
-| `closable`    | `closable`     | when `false` the close button in the header will not be rendered.  Needs `modalTitle` to be set.                                                                                                                                                                   | `boolean`                             | `false`     |
-| `dialogRole`  | `dialog-role`  | the role for the modal `dialog` \| `alert` \| `alertdialog`.                                                                                                                                                                                                       | `null \| string`                      | `"dialog"`  |
-| `fullscreen`  | `fullscreen`   | when set the modal will be shown in fullscreen.                                                                                                                                                                                                                    | `boolean \| undefined`                | `undefined` |
-| `modalTitle`  | `modal-title`  | The title of the Modal.                                                                                                                                                                                                                                            | `string \| undefined`                 | `undefined` |
-| `returnFocus` | `return-focus` | The element to return focus to after the modal is closed.  * `undefined` will return focus to the previously focused element (default). * `false` will not return focus to any element. * or, provide your own `HTMLElement` that will receive focus upon closing. | `HTMLElement \| boolean \| undefined` | `undefined` |
+| Property      | Attribute      | Description                                                                                                                                                                                                                                                        | Type                                           | Default     |
+| ------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ----------- |
+| `closable`    | `closable`     | when `false` the close button in the header will not be rendered.  Needs `modalTitle` to be set.                                                                                                                                                                   | `boolean`                                      | `false`     |
+| `dialogRole`  | `dialog-role`  | the role for the modal `dialog` \| `alert` \| `alertdialog`.                                                                                                                                                                                                       | `"alert" \| "alertdialog" \| "dialog" \| null` | `"dialog"`  |
+| `fullscreen`  | `fullscreen`   | when set the modal will be shown in fullscreen.                                                                                                                                                                                                                    | `boolean \| undefined`                         | `undefined` |
+| `modalTitle`  | `modal-title`  | The title of the Modal.                                                                                                                                                                                                                                            | `string \| undefined`                          | `undefined` |
+| `returnFocus` | `return-focus` | The element to return focus to after the modal is closed.  * `undefined` will return focus to the previously focused element (default). * `false` will not return focus to any element. * or, provide your own `HTMLElement` that will receive focus upon closing. | `HTMLElement \| boolean \| undefined`          | `undefined` |
 
 
 ## Events
@@ -25,7 +25,7 @@
 
 ### Used by
 
- - [dso-table](../table)
+ - [dso-table](../responsive-table)
 
 ### Depends on
 

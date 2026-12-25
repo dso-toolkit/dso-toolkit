@@ -3,9 +3,9 @@
 @use "../../variables/colors";
 @use "../../variables/typography";
 @use "../../variables/zindex";
-@use "../form-control";
-
 @use "../../di";
+
+@use "../form-control";
 
 @use "search-bar.variables" as css-search-bar-variables;
 

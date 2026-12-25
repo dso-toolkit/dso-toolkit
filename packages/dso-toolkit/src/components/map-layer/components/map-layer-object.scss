@@ -5,8 +5,9 @@
 @use "../../insert";
 @use "../../delete";
 
-@use "map-layer-object.variables" as map-layer-object-variables;
 @use "../map-layer.variables" as map-layer-variables;
+
+@use "map-layer-object.variables" as map-layer-object-variables;
 
 @include utilities.box-sizing();
 

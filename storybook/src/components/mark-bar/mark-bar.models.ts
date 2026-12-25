@@ -1,3 +1,5 @@
+import { MarkBarClearEvent, MarkBarInputEvent, MarkBarPaginationEvent } from "dso-toolkit";
+
 export interface MarkBar {
   value?: string;
   label: string;
@@ -7,17 +9,4 @@ export interface MarkBar {
   dsoNext?: (e: MarkBarPaginationEvent) => void;
   dsoPrevious?: (e: MarkBarPaginationEvent) => void;
   dsoClear?: (e: MarkBarClearEvent) => void;
-}
-
-export interface MarkBarInputEvent {
-  originalEvent: Event;
-  value: string;
-}
-
-export interface MarkBarPaginationEvent {
-  originalEvent: MouseEvent | KeyboardEvent;
-}
-
-export interface MarkBarClearEvent {
-  originalEvent: MouseEvent;
 }

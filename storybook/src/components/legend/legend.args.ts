@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { LegendMode, LegendTabItem } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -6,7 +7,7 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { noControl } from "../../shared/no-control.js";
 
-import { Legend, LegendMode, LegendTabItem } from "./legend.models.js";
+import { Legend } from "./legend.models.js";
 
 export interface LegendArgs {
   mode: LegendMode;

@@ -1,12 +1,13 @@
 @use "sass:list";
 @use "sass:map";
 
-@use "../button";
 @use "../../global/mixins/set-colors.mixin" as set-colors;
 @use "../../utilities";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
 @use "../../variables/zindex";
+
+@use "../button";
 
 @use "survey-rating.variables" as survey-rating-variables;
 

@@ -9,7 +9,7 @@ import { Body } from "./functional-components/body";
 import { Footer } from "./functional-components/footer";
 import { Header } from "./functional-components/header";
 import { translations } from "./modal.i18n";
-import { ModalCloseEvent } from "./modal.interfaces";
+import { ModalCloseEvent, ModalRole } from "./modal.interfaces";
 
 @Component({
   tag: "dso-modal",
@@ -48,7 +48,7 @@ export class Modal implements ComponentInterface {
    * the role for the modal `dialog` | `alert` | `alertdialog`.
    */
   @Prop()
-  dialogRole: string | null = "dialog";
+  dialogRole: ModalRole | null = "dialog";
 
   /**
    * The element to return focus to after the modal is closed.

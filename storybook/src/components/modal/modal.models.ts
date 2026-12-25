@@ -1,3 +1,4 @@
+import { ModalCloseEvent, ModalRole } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Modal {
@@ -9,9 +10,3 @@ export interface Modal {
   closable?: boolean;
   dsoClose?: (e: CustomEvent<ModalCloseEvent>) => void;
 }
-
-export interface ModalCloseEvent {
-  originalEvent?: MouseEvent | Event;
-}
-
-export type ModalRole = "alert" | "dialog" | "alertdialog";

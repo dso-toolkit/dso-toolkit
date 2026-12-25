@@ -1,8 +1,8 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { IconAlias } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
-import { IconAlias } from "../icon/icon.models.js";
 
 import { Button, ButtonAnchor } from "./button.models.js";
 
@@ -10,16 +10,16 @@ export interface ButtonArgs {
   element: "button" | "anchor";
   compact?: boolean;
   align?: boolean;
-  variant: "primary" | "secondary" | "tertiary" | "map";
+  variant: ButtonAnchor["variant"];
   truncate?: boolean;
   click: HandlerFunction;
-  type?: "button" | "submit";
+  type?: Button["type"];
   label: string;
   id?: string;
   disabled?: boolean;
   icon?: IconAlias;
   iconAfter?: boolean;
-  mode?: "download" | "extern";
+  mode?: Button["mode"];
 }
 
 export const buttonArgTypes: ArgTypes<ButtonArgs> = {

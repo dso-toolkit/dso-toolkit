@@ -1,9 +1,10 @@
 @use "../../variables/colors";
 @use "../../variables/units";
 @use "../../variables/media-query-breakpoints";
+@use "../../utilities";
+
 @use "../button";
 @use "../form-control";
-@use "../../utilities";
 
 @use "list-button.variables" as list-button-variables;
 

@@ -11,9 +11,9 @@
 @use "../mark/mark";
 @use "../superscript/superscript";
 @use "../subscript/subscript";
-@use "../table/table.global" as table;
+@use "../table/table" as table;
 
-@use "./ozon-content.variables" as ozon-content-variables;
+@use "ozon-content.variables" as ozon-content-variables;
 
 :host(:not([inline])) {
   display: block;

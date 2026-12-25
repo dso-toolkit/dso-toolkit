@@ -1,6 +1,7 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { IconAlias } from "dso-toolkit";
 
-import { Icon, IconAlias } from "./icon.models.js";
+import { Icon } from "./icon.models.js";
 
 export interface IconArgs {
   icon: IconAlias;

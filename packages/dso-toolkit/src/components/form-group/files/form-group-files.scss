@@ -3,9 +3,9 @@
 @use "../../../variables/colors";
 @use "../../../variables/media-query-breakpoints";
 @use "../../../variables/typography";
-@use "../../button";
-
 @use "../../../di";
+
+@use "../../button";
 
 @use "../form-group.variables" as form-group-variables;
 @use "../form-group.mixins" as form-group-mixins;

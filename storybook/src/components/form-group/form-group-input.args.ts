@@ -10,7 +10,7 @@ export interface FormGroupInputArgs {
   id: string;
   type: "text" | "email" | "date" | "password" | "url" | "tel";
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupInput["state"];
   value: string;
   required: boolean;
   disabled: boolean;

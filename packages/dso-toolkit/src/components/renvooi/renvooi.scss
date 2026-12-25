@@ -1,9 +1,9 @@
 @use "../../utilities";
+@use "../../variables/units";
 
 @use "../insert/insert";
 @use "../delete/delete";
 @use "../mark/mark";
-@use "../../variables/units";
 
 :host {
   display: inline;

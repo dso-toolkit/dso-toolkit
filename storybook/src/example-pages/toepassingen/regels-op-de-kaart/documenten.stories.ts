@@ -1,4 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { ViewerGridTab } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 import { classMap } from "lit-html/directives/class-map.js";
 
@@ -18,7 +19,6 @@ import { navbarTemplate } from "../../../components/navbar/navbar.template.js";
 import { plekinfoCardDemoCss } from "../../../components/plekinfo-card/plekinfo-card.demo.js";
 import { searchBarTemplate } from "../../../components/search-bar/search-bar.template.js";
 import { selectableTemplate } from "../../../components/selectable/selectable.template.js";
-import { ViewerGridTab } from "../../../components/viewer-grid/viewer-grid.models.js";
 import { viewerGridTemplate } from "../../../components/viewer-grid/viewer-grid.template.js";
 import { examplePageMeta } from "../../../example-page-meta.js";
 import { headerPartial } from "../../partials/header.js";

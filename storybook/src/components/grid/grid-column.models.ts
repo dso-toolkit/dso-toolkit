@@ -1,8 +1,5 @@
+import { GridColumnCloseEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
-
-export interface GridColumnCloseEvent {
-  originalEvent: MouseEvent | Event;
-}
 
 export interface GridColumn {
   columns: string;

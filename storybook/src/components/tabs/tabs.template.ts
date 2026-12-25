@@ -1,8 +1,8 @@
-import { DsoTabCustomEvent } from "dso-toolkit";
+import { DsoTabCustomEvent, TabsSwitchEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { Tabs, TabsItem, TabsSwitchEvent } from "./tabs.models.js";
+import { Tabs, TabsItem } from "./tabs.models.js";
 
 export function tabsTemplate({ items, content }: Tabs) {
   return html`

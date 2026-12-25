@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { SelectableType } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 
@@ -7,7 +8,7 @@ import { argTypeAction } from "../../shared/arg-type-action.js";
 import { Selectable } from "./selectable.models.js";
 
 export interface SelectableArgs {
-  type: "radio" | "checkbox";
+  type: SelectableType;
   id: string;
   name?: string;
   label: string;

@@ -1,10 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { ViewerGridPanelSize, ViewerGridTab } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { ViewerGrid, ViewerGridPanelSize, ViewerGridTab } from "./viewer-grid.models.js";
+import { ViewerGrid } from "./viewer-grid.models.js";
 
 const panelSizes = ["small", "medium", "large"];
 

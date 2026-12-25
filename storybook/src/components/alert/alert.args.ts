@@ -1,10 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { AlertStatus } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { Alert, AlertStatus } from "./alert.models.js";
+import { Alert } from "./alert.models.js";
 
 export interface AlertArgs {
   status: AlertStatus;

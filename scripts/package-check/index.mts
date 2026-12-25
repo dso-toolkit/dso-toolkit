@@ -68,7 +68,7 @@ async function main(): Promise<void> {
   const workDir = mkdtempInsideRepo();
 
   try {
-    console.info(`\n== consumer-check: working directory ${workDir} ==\n`);
+    console.info(`\n== package-check: working directory ${workDir} ==\n`);
 
     const packageDir = packAndExtract(workDir);
     const consumerDir = setUpFixture(workDir, packageDir);
@@ -87,7 +87,7 @@ async function main(): Promise<void> {
     rmSync(workDir, { recursive: true, force: true });
   }
 
-  console.info("\n== consumer-check summary ==");
+  console.info("\n== package-check summary ==");
   const failed = results.filter((r) => !r.ok);
   console.info(`${results.length - failed.length}/${results.length} checks passed.`);
 
@@ -101,7 +101,7 @@ async function main(): Promise<void> {
 }
 
 function mkdtempInsideRepo(): string {
-  const base = join(repoRoot, ".consumer-check");
+  const base = join(repoRoot, ".package-check");
   mkdirSync(base, { recursive: true });
   return mkdtempSync(join(base, "run-"));
 }
@@ -115,12 +115,12 @@ function packAndExtract(workDir: string): string {
 
   const tgz = readdirSync(packDir).find((f) => f.endsWith(".tgz"));
   if (!tgz) {
-    throw new Error(`consumer-check: pnpm pack did not produce a .tgz file in ${packDir}`);
+    throw new Error(`package-check: pnpm pack did not produce a .tgz file in ${packDir}`);
   }
 
   const extractDir = join(workDir, "extracted");
   mkdirSync(extractDir, { recursive: true });
-  run("tar", ["-xzf", join(packDir, tgz), "-C", extractDir]);
+  run("tar", ["-xzf", `../pack/${tgz}`], { cwd: extractDir });
 
   return join(extractDir, "package");
 }
@@ -140,7 +140,7 @@ function setUpFixture(workDir: string, packageDir: string): string {
 
   writeFileSync(
     join(consumerDir, "package.json"),
-    JSON.stringify({ name: "consumer-check-fixture", private: true, type: "module" }, undefined, 2),
+    JSON.stringify({ name: "package-check-fixture", private: true, type: "module" }, undefined, 2),
   );
 
   // Resolve dso-toolkit's own runtime dependencies (@stencil/core, clsx, sass-embedded, ...)
@@ -160,7 +160,7 @@ function setUpFixture(workDir: string, packageDir: string): string {
       for (const scopedEntry of readdirSync(scopeDir, { withFileTypes: true })) {
         const linkPath = join(targetScopeDir, scopedEntry.name);
         if (!existsSync(linkPath)) {
-          symlinkSync(join(scopeDir, scopedEntry.name), linkPath, "dir");
+          symlinkSync(join(scopeDir, scopedEntry.name), linkPath, "junction");
         }
       }
       continue;
@@ -168,7 +168,7 @@ function setUpFixture(workDir: string, packageDir: string): string {
 
     const linkPath = join(nodeModulesDir, entry.name);
     if (!existsSync(linkPath)) {
-      symlinkSync(join(sourceNodeModules, entry.name), linkPath, "dir");
+      symlinkSync(join(sourceNodeModules, entry.name), linkPath, "junction");
     }
   }
 
@@ -216,6 +216,24 @@ function checkSassPkgImporter(consumerDir: string): void {
     );
   } catch (error) {
     record('sass @use "pkg:dso-toolkit/variables/colors" (NodePackageImporter)', false, String(error));
+  }
+
+  const componentVariables = "pkg:dso-toolkit/src/components/document-header/document-header.variables";
+  try {
+    const result = compileString(
+      `@use "${componentVariables}" as document-header;\n.probe { min-inline-size: document-header.$sticky-min-width; }`,
+      {
+        importers: [new NodePackageImporter(consumerDir)],
+        url: new URL(`file://${join(consumerDir, "probe.scss")}`),
+      },
+    );
+    record(
+      `sass @use "${componentVariables}" (NodePackageImporter)`,
+      result.css.includes(".probe"),
+      result.css.includes(".probe") ? "" : "compileerde, maar output bevat de verwachte regel niet",
+    );
+  } catch (error) {
+    record(`sass @use "${componentVariables}" (NodePackageImporter)`, false, String(error));
   }
 }
 
@@ -279,6 +297,7 @@ interface CjsProbeResult {
   requireLoader: { ok: boolean; detail: string };
   requireResolveRoot: { ok: boolean; detail: string };
   requireResolveLoader: { ok: boolean; detail: string };
+  requireResolveComponent: { ok: boolean; detail: string };
 }
 
 function runCjsProbe(consumerDir: string): CjsProbeResult {
@@ -293,6 +312,11 @@ function applyCjsProbeResults(probe: CjsProbeResult): void {
   record('require("dso-toolkit/loader")', probe.requireLoader.ok, probe.requireLoader.detail);
   record('require.resolve("dso-toolkit")', probe.requireResolveRoot.ok, probe.requireResolveRoot.detail);
   record('require.resolve("dso-toolkit/loader")', probe.requireResolveLoader.ok, probe.requireResolveLoader.detail);
+  record(
+    'require.resolve("dso-toolkit/dist/components/dso-badge.js")',
+    probe.requireResolveComponent.ok,
+    probe.requireResolveComponent.detail,
+  );
 }
 
 const ESM_PROBE_SOURCE = `
@@ -301,10 +325,13 @@ const resolvableSpecifiers = [
   "dso-toolkit/loader",
   "dso-toolkit/dist/components",
   "dso-toolkit/dist/components/dso-badge.js",
+  "dso-toolkit/dist/components/dso-badge",
   "dso-toolkit/dist/bundle",
   "dso-toolkit/dist/bundle/dso-badge.js",
+  "dso-toolkit/dist/bundle/dso-badge",
   "dso-toolkit/dist/dso.css",
   "dso-toolkit/src/variables/colors.scss",
+  "dso-toolkit/src/components/document-header/document-header.variables.scss",
   "dso-toolkit/variables/colors",
   "dso-toolkit/assets/favicon.ico",
   "dso-toolkit/package.json",
@@ -312,7 +339,7 @@ const resolvableSpecifiers = [
 
 const mustFailSpecifiers = [
   "dso-toolkit/dist/collection/index.js",
-  "dso-toolkit/src/components/badge/badge.tsx",
+  "dso-toolkit/scripts/sass-functions.ts",
 ];
 
 function isDomReferenceError(error) {
@@ -409,8 +436,11 @@ const requireRoot = toResult(() => require("dso-toolkit"));
 const requireLoader = toResult(() => require("dso-toolkit/loader"));
 const requireResolveRoot = toResult(() => require.resolve("dso-toolkit"));
 const requireResolveLoader = toResult(() => require.resolve("dso-toolkit/loader"));
+const requireResolveComponent = toResult(() => require.resolve("dso-toolkit/dist/components/dso-badge.js"));
 
-process.stdout.write(JSON.stringify({ requireRoot, requireLoader, requireResolveRoot, requireResolveLoader }));
+process.stdout.write(
+  JSON.stringify({ requireRoot, requireLoader, requireResolveRoot, requireResolveLoader, requireResolveComponent }),
+);
 `;
 
 main().catch((error) => {

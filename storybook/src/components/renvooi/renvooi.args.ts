@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { RenvooiValue } from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -6,7 +7,7 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { isOdd } from "../../shared/is-odd.js";
 
-import { Renvooi, RenvooiValue } from "./renvooi.models.js";
+import { Renvooi } from "./renvooi.models.js";
 
 export interface RenvooiArgs {
   voorbeeld: "was-wordt" | "toegevoegd" | "verwijderd" | "ongewijzigd";

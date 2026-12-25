@@ -14,10 +14,6 @@
       "@simonsmith/cypress-image-snapshot/types",
       "dso-toolkit"
     ],
-    "baseUrl": ".",
-    "paths": {
-      "dso-toolkit/src/*": ["../../packages/dso-toolkit/src/*"]
-    },
     "forceConsistentCasingInFileNames": true
   },
   "include": ["**/*.ts"]

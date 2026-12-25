@@ -3,7 +3,7 @@
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 
-@use "./navbar.mixins" as navbar;
+@use "navbar.mixins" as navbar;
 
 @include navbar.root();
 

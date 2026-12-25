@@ -1,10 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { ModalRole } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { Modal, ModalRole } from "./modal.models.js";
+import { Modal } from "./modal.models.js";
 
 export interface ModalArgs {
   fullscreen: boolean;

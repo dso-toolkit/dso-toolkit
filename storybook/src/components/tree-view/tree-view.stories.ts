@@ -1,10 +1,10 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { TreeViewItem } from "dso-toolkit";
 import { html } from "lit-html";
 import { fn } from "storybook/test";
 
 import { TreeViewArgs, treeViewArgTypes } from "./tree-view.args.js";
 import * as TreeViewDemo from "./tree-view.demo.js";
-import { TreeViewItem } from "./tree-view.models.js";
 import { treeViewTemplate } from "./tree-view.template.js";
 
 const meta: Meta<TreeViewArgs> = {

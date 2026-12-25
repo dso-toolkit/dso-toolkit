@@ -6,7 +6,7 @@
 
 @use "../../global/mixins/set-colors.mixin" as set-colors;
 
-@use "./advanced-select.variables" as advanced-select;
+@use "advanced-select.variables" as advanced-select;
 
 :host {
   display: block;

@@ -1,3 +1,5 @@
+import { CardContainerMode } from "dso-toolkit";
+
 import { Card } from "../card/card.models.js";
 import { DocumentCard } from "../document-card/document-card.models.js";
 import { PlekinfoCard } from "../plekinfo-card/plekinfo-card.models.js";
@@ -6,5 +8,3 @@ export interface CardContainer {
   mode: CardContainerMode;
   cards: Card[] | DocumentCard[] | PlekinfoCard[];
 }
-
-export type CardContainerMode = "list" | "grid";

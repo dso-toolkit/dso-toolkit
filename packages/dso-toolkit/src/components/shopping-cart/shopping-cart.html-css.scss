@@ -2,11 +2,12 @@
 @use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/zindex";
+@use "../../global/mixins/set-colors.mixin" as set-colors;
+
 @use "../list";
 @use "../form-control";
 
 @use "shopping-cart.variables" as css-shopping-cart-variables;
-@use "../../global/mixins/set-colors.mixin" as set-colors;
 
 .dso-shopping-cart {
   .dso-status {

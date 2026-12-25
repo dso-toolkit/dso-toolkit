@@ -1,9 +1,10 @@
+import { SelectableChangeEvent, SelectableType } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { Info } from "../info/info.models.js";
 
 export interface Selectable {
-  type: "radio" | "checkbox";
+  type: SelectableType;
   id: string;
   name?: string;
   label?: TemplateResult | string;
@@ -21,11 +22,4 @@ export interface Selectable {
   infoCloseLabel?: string;
   slot?: string;
   options?: Selectable[];
-}
-
-export interface SelectableChangeEvent {
-  originalEvent: Event;
-  checked: boolean;
-  name?: string;
-  value?: string;
 }

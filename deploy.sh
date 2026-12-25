@@ -9,14 +9,8 @@ echo "::add-mask::$SAS_TOKEN"
 azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./storybook/www/ "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/storybook.dso-toolkit.nl/www/${DT_REF}/?${SAS_TOKEN}"
 azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./website/www/ "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/dso-toolkit.nl/www/${DT_REF}/?${SAS_TOKEN}"
 
-# The CDN must serve exactly the contents of the published dso-toolkit npm package (as defined by its
-# "files" field), plus the SRI hashes.json. Instead of maintaining a brittle exclude-path blocklist on
-# packages/dso-toolkit (which also contains sources, scripts and tooling that must never end up on the CDN),
-# pack the package the same way npm would, extract that tarball into a scratch directory and sync that.
 DT_PACK_DIR=$(mktemp -d)
 pnpm --filter dso-toolkit pack --pack-destination "$DT_PACK_DIR"
-# -m: npm/pnpm pack stamps every entry with a fixed mtime (1985-10-26). azcopy sync only uploads files that are
-# newer than the destination blob, so without -m changed files would never overwrite an existing branch deploy.
 tar -xzmf "$DT_PACK_DIR"/dso-toolkit-*.tgz -C "$DT_PACK_DIR"
 pnpm exec tsx scripts/create-hashes dso-toolkit "$DT_PACK_DIR/package"
 

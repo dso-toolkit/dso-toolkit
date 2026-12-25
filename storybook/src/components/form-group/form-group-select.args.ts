@@ -11,7 +11,7 @@ export interface FormGroupSelectArgs {
   metOptGroup: boolean;
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupSelect["state"];
   required: boolean;
   disabled: boolean;
   multiple: boolean;

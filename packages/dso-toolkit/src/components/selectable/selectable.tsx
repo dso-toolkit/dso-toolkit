@@ -15,7 +15,7 @@ import {
 
 import { createIdentifier } from "../../utils/create-identifier";
 
-import { SelectableChangeEvent } from "./selectable.interfaces";
+import { SelectableChangeEvent, SelectableType } from "./selectable.interfaces";
 
 /**
  * @slot - The label for this control
@@ -35,7 +35,7 @@ export class Selectable implements ComponentInterface {
    * `radio`: Single option.
    */
   @Prop()
-  type!: "checkbox" | "radio";
+  type!: SelectableType;
 
   /**
    * To set `<input id>` attribute for external references.

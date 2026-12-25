@@ -88,10 +88,5 @@ function getVersion(): string | undefined {
 export function dsoToolkitVersion(): unknown {
   const version = getVersion();
 
-  // Matches the gulp build's `replace("DSO_TOOLKIT_VERSION_REPLACEMENT_TOKEN", \`"${version}"\`)`:
-  // when no version is known this intentionally becomes the literal string "undefined".
-  // Interpolation (`#{dso-toolkit-version()}`) strips quotes from a quoted Sass string, so the
-  // quote characters are included in an *unquoted* string instead to end up with the exact
-  // same `--dso-toolkit-version: "<version>";` output as the gulp build produced.
   return new SassString(`"${version}"`, { quotes: false });
 }

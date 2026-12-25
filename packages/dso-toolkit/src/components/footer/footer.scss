@@ -1,9 +1,10 @@
 @use "../../variables/units";
 @use "../../variables/colors";
+@use "../../global/mixins/set-colors.mixin" as set-colors;
 
 @use "../grid" as css-grid;
+
 @use "footer.variables" as css-footer-variables;
-@use "../../global/mixins/set-colors.mixin" as set-colors;
 
 footer {
   @include css-grid.full-width-row();

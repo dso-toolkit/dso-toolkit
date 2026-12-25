@@ -3,7 +3,7 @@ import { clsx } from "clsx";
 
 import { IconAlias } from "../icon/icon.interfaces";
 
-type BannerStatusType = "success" | "error" | "info" | "warning";
+import { BannerStatus } from "./banner.interfaces";
 
 /**
  * @slot - Content displayed inside the banner.
@@ -18,7 +18,7 @@ export class Banner {
    * The status of the banner.
    */
   @Prop({ reflect: true })
-  status!: "success" | "error" | "info" | "warning";
+  status!: BannerStatus;
 
   /**
    * Compact mode.
@@ -34,7 +34,7 @@ export class Banner {
   @Prop({ reflect: true })
   icon = false;
 
-  private statusIcons: Record<BannerStatusType, IconAlias> = {
+  private statusIcons: Record<BannerStatus, IconAlias> = {
     error: "status-error",
     info: "status-info-solid",
     success: "status-success",

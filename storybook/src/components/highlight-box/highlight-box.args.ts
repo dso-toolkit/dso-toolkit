@@ -1,7 +1,6 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { IconAlias } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
-
-import { IconAlias } from "../icon/icon.models.js";
 
 import { HighlightBox } from "./highlight-box.models.js";
 

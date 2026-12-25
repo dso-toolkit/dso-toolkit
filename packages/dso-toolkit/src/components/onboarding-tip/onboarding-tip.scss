@@ -4,10 +4,9 @@
 @use "../../variables/typography";
 @use "../../variables/units";
 @use "../../variables/zindex";
+@use "../../global/mixins/set-colors.mixin" as set-colors;
 
 @use "../button";
-
-@use "../../global/mixins/set-colors.mixin" as set-colors;
 
 @use "onboarding-tip.variables" as onboarding-tip-variables;
 

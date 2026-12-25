@@ -7,11 +7,12 @@ import { v4 as uuidv4 } from "uuid";
  * @slot open-modal-button - An internal slot used for rendering the open-modal trigger button.
  */
 @Component({
+  // TODO #4088 Tag dso-table hernoemen naar dso-responsive-table
   tag: "dso-table",
-  styleUrl: "table.scss",
+  styleUrl: "responsive-table.scss",
   shadow: true,
 })
-export class Table implements ComponentInterface {
+export class ResponsiveTable implements ComponentInterface {
   private resizeObserver?: ResizeObserver;
   private resizeFrameId?: number;
   private pendingResizeEntry?: ResizeObserverEntry;

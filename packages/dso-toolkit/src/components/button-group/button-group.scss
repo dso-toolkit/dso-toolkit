@@ -1,6 +1,7 @@
 @use "../../utilities";
-@use "../button";
 @use "../../variables/colors";
+
+@use "../button";
 
 @include utilities.box-sizing();
 

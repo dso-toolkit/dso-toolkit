@@ -1,9 +1,10 @@
-@use "../button";
 @use "../../global/mixins/set-colors.mixin" as set-colors;
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
 @use "../../utilities";
+
+@use "../button";
 
 @include utilities.box-sizing();
 

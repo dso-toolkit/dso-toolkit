@@ -1,12 +1,13 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { ButtonGroupDirection } from "dso-toolkit";
 
 import { buttons } from "./button-group.content.js";
 import { ButtonGroup } from "./button-group.models.js";
 
 export interface ButtonGroupArgs {
-  direction: "column" | "row";
-  buttonElement: "button" | "anchor" | "icon-button";
-  buttonVariant: "secondary" | "map";
+  direction: ButtonGroupDirection;
+  buttonElement: Parameters<typeof buttons>[2];
+  buttonVariant: Parameters<typeof buttons>[1];
 }
 
 export const buttonGroupArgs: ButtonGroupArgs = {
