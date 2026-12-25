@@ -111,7 +111,6 @@ export function radios(): FormGroupRadios {
         value: "conceptverzoek",
         type: "radio",
         info: {
-          id: "conceptverzoek-radio-1-info",
           content: html`<div slot="info">Dit is een conceptverzoek</div>`,
           fixed: false,
         },
@@ -122,7 +121,6 @@ export function radios(): FormGroupRadios {
         value: "definitief",
         type: "radio",
         info: {
-          id: "conceptverzoek-radio-2-info",
           content: html`<div slot="info">Dit is een definitief verzoek</div>`,
           fixed: false,
         },

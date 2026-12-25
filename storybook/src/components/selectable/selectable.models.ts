@@ -18,7 +18,7 @@ export interface Selectable {
   indeterminate?: boolean;
   disabled?: boolean;
   dsoChange?: (e: DsoSelectableCustomEvent<SelectableChangeEvent>) => void;
-  info?: Info;
+  info?: Pick<Info, "content" | "fixed">;
   infoCloseLabel?: string;
   slot?: string;
   options?: Selectable[];
