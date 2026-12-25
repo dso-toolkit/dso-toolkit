@@ -1,6 +1,6 @@
 @use "../../variables/units";
 @use "../../variables/colors";
-@use "../../global/mixins/set-colors.mixin" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
 
 @use "../grid" as css-grid;
 

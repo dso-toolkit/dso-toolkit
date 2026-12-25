@@ -1,7 +1,7 @@
 @use "../../variables/colors";
 @use "../../variables/units";
 @use "../../variables/media-query-breakpoints";
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 
 @use "../button";
 @use "../form-control";

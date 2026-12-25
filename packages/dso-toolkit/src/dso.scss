@@ -1,11 +1,11 @@
-@use "toolkit-version";
-@use "di";
+@use "styles/global/toolkit-version";
+@use "styles/shared/di";
 
 // Global
-@use "global/font-faces";
-@use "global/custom-properties";
-@use "global/spacing";
-@use "global/utilities";
+@use "styles/global/font-faces";
+@use "styles/global/custom-properties";
+@use "styles/global/spacing";
+@use "styles/global/utilities";
 
 // Components
 @use "components/html/html";
@@ -65,7 +65,7 @@
 @use "components/viewer-grid/viewer-grid.global";
 
 // Very global and generic styling
-@use "utilities" as utilities-mixins;
+@use "styles/shared/mixins/utilities.mixins" as utilities-mixins;
 
 @include di.inline-icons();
 

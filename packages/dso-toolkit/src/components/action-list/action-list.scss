@@ -1,8 +1,8 @@
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
 @use "../../variables/units";
 @use "../../variables/media-query-breakpoints";
-@use "../../global/mixins/set-colors.mixin" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
 
 @use "../heading";
 

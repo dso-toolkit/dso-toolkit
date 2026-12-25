@@ -1,11 +1,11 @@
-@use "../../di";
-@use "../../utilities";
+@use "../../styles/shared/di";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/typography";
 @use "../../variables/zindex";
 @use "../../variables/icon";
-@use "../../global/mixins/set-colors.mixin" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
 
 @use "../button";
 @use "../grid/grid.variables.scss" as grid-variables;

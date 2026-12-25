@@ -1,9 +1,9 @@
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/typography";
 @use "../../variables/zindex";
-@use "../../di";
+@use "../../styles/shared/di";
 
 @use "../form-control";
 

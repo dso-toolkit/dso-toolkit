@@ -1,10 +1,10 @@
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
 @use "../../variables/zindex";
 
-@use "../../global/mixins/set-colors.mixin" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
 
 @use "advanced-select.variables" as advanced-select;
 

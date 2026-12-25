@@ -68,14 +68,14 @@ ul > li.dso-status-warning {
 ```
 
 Om een icoon (en optioneel een kleur) beschikbaar te maken voor de `di` mixins, registreer je de combinatie in
-`packages/dso-toolkit/src/di.scss`:
+`packages/dso-toolkit/src/styles/shared/di.scss`:
 
 - `$colors`: de beschikbare kleurnamen met hun sass-kleurwaarde.
 - `$icons`: per icoon een lijst met toegestane kleurnamen. Een lege lijst betekent dat het icoon vaste kleuren heeft
   (geen `currentColor` in de svg) en dus zonder kleur-argument gebruikt wordt.
 
 ```scss
-// /packages/dso-toolkit/src/di.scss
+// /packages/dso-toolkit/src/styles/shared/di.scss
 $icons: (
   // ...
   "cross": (
@@ -95,10 +95,10 @@ afmetingen, `vertical-align`) toe. Als op hetzelfde element voorwaardelijk een a
 (bijvoorbeeld bij `:hover`), gebruik dan `di.variant($icon, $color, $override-property)`: hiermee wordt alleen het
 icoon (dus alleen `background-image`) gewijzigd, zonder de overige CSS-properties te dupliceren.
 `di.custom-property($icon, $color)` geeft de naam van de onderliggende custom property terug, bruikbaar wanneer je
-zelf een `var()` wilt samenstellen (zoals in `global/mixins/set-colors.mixin.scss`).
+zelf een `var()` wilt samenstellen (zoals in `styles/shared/mixins/set-colors.mixins.scss`).
 
 ```scss
-@use "di";
+@use "../../styles/shared/di";
 
 .dso-component {
   &::before {
@@ -114,7 +114,7 @@ zelf een `var()` wilt samenstellen (zoals in `global/mixins/set-colors.mixin.scs
 ```
 
 De `di.base()` en `di.variant()` mixins worden nooit in een Web Component gebruikt. Gebruik dan `<dso-icon>`.
-`di.custom-property()` mag wel in Web Components gebruikt worden (bijvoorbeeld via `set-colors.mixin.scss`): de custom
+`di.custom-property()` mag wel in Web Components gebruikt worden (bijvoorbeeld via `set-colors.mixins.scss`): de custom
 properties worden op `:root` gedefinieerd en erven door in de shadow DOM. Roep `di.inline-icons()` nooit aan vanuit
 de Web Components; dit gebeurt alleen in `dso.scss` en vereist de sass-functie `inline-icon-DI-ONLY` die via het
 `@stencil/sass`-plugin in `packages/dso-toolkit/stencil.config.ts` is geregistreerd (geïmplementeerd in

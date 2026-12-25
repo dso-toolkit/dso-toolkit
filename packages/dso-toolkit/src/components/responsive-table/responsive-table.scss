@@ -1,5 +1,5 @@
 @use "../../variables/units";
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 
 @use "../grid/grid.variables" as grid-variables;
 @use "../button/button";

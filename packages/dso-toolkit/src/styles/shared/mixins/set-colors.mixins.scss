@@ -1,10 +1,10 @@
 @use "sass:map";
 @use "sass:color";
 
-@use "../../variables/colors";
-@use "../../variables/states";
-@use "../../di";
-@use "../../components/link/link.variables" as link-variables;
+@use "../../../variables/colors";
+@use "../../../variables/states";
+@use "../di";
+@use "../../../components/link/link.variables" as link-variables;
 
 @use "../functions/contrast-color.functions" as contrast-color-functions;
 

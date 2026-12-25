@@ -1,5 +1,5 @@
-@use "../../variables/colors";
-@use "../../variables/units";
+@use "../../../variables/colors";
+@use "../../../variables/units";
 
 @mixin symbolContainer($symbol-height, $symbol-width, $margin-block-start: 0, $important: false) {
   $flag: null;
