@@ -5,8 +5,8 @@
  * publish` would (`pnpm --filter dso-toolkit pack`), unpacks that tarball into a throwaway
  * fixture `node_modules/dso-toolkit`, and then probes the *published* package surface exactly
  * like an external consumer would: by resolving `exports` subpaths, requiring/importing the
- * package, compiling its sass variables, and asserting deep imports outside of `exports` are
- * blocked.
+ * package, compiling its sass variables, type-checking against its declarations, and asserting deep
+ * imports outside of `exports` are blocked.
  *
  * Network is avoided: the fixture's `node_modules` only contains `dso-toolkit` (from the pack)
  * plus symlinks to `packages/dso-toolkit`'s own already-installed runtime dependencies
@@ -33,6 +33,7 @@ import {
   symlinkSync,
   writeFileSync,
 } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -83,6 +84,8 @@ async function main(): Promise<void> {
 
     const cjsProbe = runCjsProbe(consumerDir);
     applyCjsProbeResults(cjsProbe);
+
+    checkTypes(consumerDir);
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -319,6 +322,51 @@ function applyCjsProbeResults(probe: CjsProbeResult): void {
   );
 }
 
+/**
+ * Type-checks a small consumer file against the packed declarations, with both module resolutions a
+ * consumer can use. `skipLibCheck` is off, so errors inside our own declarations are reported too.
+ */
+function checkTypes(consumerDir: string): void {
+  writeFileSync(join(consumerDir, "probe-types.ts"), TYPES_PROBE_SOURCE);
+
+  const tsc = createRequire(import.meta.url).resolve("typescript/bin/tsc");
+
+  for (const [moduleResolution, module] of [
+    ["bundler", "ESNext"],
+    ["nodenext", "NodeNext"],
+  ] as const) {
+    const name = `types (moduleResolution: ${moduleResolution})`;
+    const configFile = `tsconfig.${moduleResolution}.json`;
+
+    writeFileSync(
+      join(consumerDir, configFile),
+      JSON.stringify({
+        compilerOptions: {
+          strict: true,
+          noEmit: true,
+          skipLibCheck: false,
+          target: "ES2022",
+          lib: ["ES2022", "DOM", "DOM.Iterable"],
+          types: [],
+          module,
+          moduleResolution,
+        },
+        files: ["probe-types.ts"],
+      }),
+    );
+
+    try {
+      run("node", [tsc, "--project", configFile, "--pretty", "false"], { cwd: consumerDir });
+      record(name, true);
+    } catch (error) {
+      const output = error instanceof Error && "stdout" in error ? String(error.stdout).trim() : "";
+      const lines = output.split(/\r?\n/);
+      const summary = [...lines.slice(0, 5), ...(lines.length > 5 ? [`... en ${lines.length - 5} regels meer`] : [])];
+      record(name, false, output ? summary.join("\n    ") : String(error));
+    }
+  }
+}
+
 const ESM_PROBE_SOURCE = `
 const resolvableSpecifiers = [
   "dso-toolkit",
@@ -441,6 +489,34 @@ const requireResolveComponent = toResult(() => require.resolve("dso-toolkit/dist
 process.stdout.write(
   JSON.stringify({ requireRoot, requireLoader, requireResolveRoot, requireResolveLoader, requireResolveComponent }),
 );
+`;
+
+const TYPES_PROBE_SOURCE = `
+import type { AlertStatus, Components, DsoAlertCustomEvent, HeaderClickEvent, MarkTextText } from "dso-toolkit";
+import type { Components as ComponentsFromDist } from "dso-toolkit/dist/components";
+import { DsoBadge, defineCustomElement } from "dso-toolkit/dist/components/dso-badge.js";
+import { defineCustomElements } from "dso-toolkit/loader";
+
+// An unresolved type silently becomes any. The @ts-expect-error lines below then fail.
+export const status: Components.DsoAlert["status"] = "success";
+// @ts-expect-error not an existing status
+export const invalidStatus: Components.DsoAlert["status"] = "does-not-exist";
+// @ts-expect-error not an existing status
+export const invalidStatusFromDist: ComponentsFromDist.DsoAlert["status"] = "does-not-exist";
+// @ts-expect-error not an existing status
+export const invalidNamedStatus: AlertStatus = "does-not-exist";
+// @ts-expect-error a string is not a HeaderClickEvent
+export const invalidHeaderClickEvent: HeaderClickEvent = "does-not-exist";
+// @ts-expect-error a number is not a MarkTextText
+export const invalidMarkTextText: MarkTextText = 1;
+
+export type AlertEvent = DsoAlertCustomEvent<void>;
+
+export const alertElement: HTMLDsoAlertElement = document.createElement("dso-alert");
+
+defineCustomElement();
+void defineCustomElements();
+export const badge = new DsoBadge();
 `;
 
 main().catch((error) => {
