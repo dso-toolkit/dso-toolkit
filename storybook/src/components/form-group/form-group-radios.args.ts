@@ -10,7 +10,7 @@ import { FormGroupRadios } from "./form-group-radios.models.js";
 export interface FormGroupRadiosArgs {
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupRadios["state"];
   required: boolean;
   disabled: boolean;
   errorText?: string;

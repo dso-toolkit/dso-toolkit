@@ -3,6 +3,7 @@ import { Component, Element, Host, Prop, h } from "@stencil/core";
 import { i18n } from "../../utils/i18n";
 
 import { translations } from "./progress-indicator.i18n";
+import { ProgressIndicatorSize } from "./progress-indicator.interfaces";
 
 @Component({
   tag: "dso-progress-indicator",
@@ -25,7 +26,7 @@ export class Progressindicator {
    * If no size is set, falls back to `small`.
    */
   @Prop({ reflect: true })
-  size?: "small" | "medium" | "large";
+  size?: ProgressIndicatorSize;
 
   /**
    * Set for bloatier Progress Indicator.

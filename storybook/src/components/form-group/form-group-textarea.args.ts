@@ -9,7 +9,7 @@ import { FormGroupTextarea } from "./form-group-textarea.models.js";
 export interface FormGroupTextareaArgs {
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupTextarea["state"];
   value: string;
   required: boolean;
   disabled: boolean;

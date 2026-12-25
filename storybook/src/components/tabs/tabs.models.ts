@@ -1,3 +1,4 @@
+import { TabsSwitchEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Tabs {
@@ -10,9 +11,4 @@ export interface TabsItem {
   href?: string;
   modifier?: "active" | "disabled";
   dsoTabSwitch?: (e: CustomEvent<TabsSwitchEvent>) => void;
-}
-
-export interface TabsSwitchEvent {
-  originalEvent: MouseEvent | KeyboardEvent;
-  isModifiedEvent: boolean;
 }

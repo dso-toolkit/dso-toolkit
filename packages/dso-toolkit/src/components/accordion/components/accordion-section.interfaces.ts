@@ -1,10 +1,10 @@
-export type AccordionSectionState = "success" | "info" | "warning" | "danger" | "error";
+export type AccordionSectionStatus = "success" | "info" | "warning" | "danger" | "error";
 
 export type AccordionHeading = "h2" | "h3" | "h4" | "h5";
 
 export type AccordionSectionWijzigactie = "voegtoe" | "verwijder";
 
-export const stateMap: Record<AccordionSectionState, string> = {
+export const statusMap: Record<AccordionSectionStatus, string> = {
   success: "succes:",
   info: "info:",
   warning: "waarschuwing:",

@@ -39,7 +39,7 @@
  - [dso-progress-indicator](../progress-indicator)
  - [dso-shopping-cart-item](../shopping-cart/shopping-cart-item)
  - [dso-skiplink](../skiplink)
- - [dso-table](../table)
+ - [dso-table](../responsive-table)
  - [dso-tijdreis-banner](../tijdreis-banner)
  - [dso-tree-view](../tree-view)
 

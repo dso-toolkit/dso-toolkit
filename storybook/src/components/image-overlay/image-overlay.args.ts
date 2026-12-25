@@ -7,7 +7,7 @@ export interface ImageOverlayArgs {
   image: 0 | 1 | 2 | 3;
   title?: string;
   bijschrift?: string;
-  wijzigactie?: "voegtoe" | "verwijder";
+  wijzigactie?: ImageOverlay["wijzigactie"];
 }
 
 export const imageOverlayArgTypes: ArgTypes<ImageOverlayArgs> = {

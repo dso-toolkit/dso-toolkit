@@ -52,13 +52,13 @@
 @use "components/rich-content/rich-content";
 @use "components/search-bar/search-bar";
 @use "components/select/select";
-@use "components/shopping-cart/shopping-cart.global";
+@use "components/shopping-cart/shopping-cart.html-css";
 @use "components/small/small";
 @use "components/subscript/subscript";
 @use "components/subtitle/subtitle";
 @use "components/superscript/superscript";
 @use "components/svg/svg";
-@use "components/table/table.global";
+@use "components/table/table";
 @use "components/textarea/textarea";
 @use "components/tile/tile";
 @use "components/tile-grid/tile-grid";

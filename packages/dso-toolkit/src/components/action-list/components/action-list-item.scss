@@ -5,7 +5,7 @@
 @use "../../heading";
 @use "../../step-counter";
 @use "../action-list.variables" as action-list-variables;
-@use "./action-list-item.variables" as action-list-item-variables;
+@use "action-list-item.variables" as action-list-item-variables;
 
 @include utilities.box-sizing();
 

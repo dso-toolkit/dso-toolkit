@@ -1,10 +1,15 @@
-import { DsoAnnotationActiviteitCustomEvent, DsoAnnotationKaartCustomEvent } from "dso-toolkit";
+import {
+  AnnotationActiveChangeEvent,
+  AnnotationKaartClickEvent,
+  DsoAnnotationActiviteitCustomEvent,
+  DsoAnnotationKaartCustomEvent,
+} from "dso-toolkit";
 import { html, nothing } from "lit-html";
 
 import { assertNever } from "../../shared/assert-never.js";
 import { labelTemplate } from "../label/label.template.js";
 
-import { Annotation, AnnotationActiveChangeEvent, AnnotationKaartClickEvent } from "./annotation.models.js";
+import { Annotation } from "./annotation.models.js";
 
 export function annotationTemplate(annotation: Annotation) {
   if (annotation.type === "activiteit") {

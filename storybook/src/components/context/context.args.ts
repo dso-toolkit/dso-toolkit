@@ -4,7 +4,7 @@ import { TemplateResult } from "lit-html";
 import { Context } from "./context.models.js";
 
 export interface ContextArgs {
-  type: "legend" | "label";
+  type: Context["type"];
   alignLeft: boolean;
 }
 

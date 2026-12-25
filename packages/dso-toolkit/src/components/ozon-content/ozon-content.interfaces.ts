@@ -1,4 +1,4 @@
-interface OzonContentClickBaseEvent<T extends string> {
+export interface OzonContentClickBaseEvent<T extends string> {
   type: T;
   node: Element;
   originalEvent: MouseEvent;

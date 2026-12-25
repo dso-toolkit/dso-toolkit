@@ -1,5 +1,6 @@
+import { TreeViewItem } from "dso-toolkit";
+
 import { items, subItems } from "./tree-view.content.js";
-import { TreeViewItem } from "./tree-view.models.js";
 
 export let collection = items();
 

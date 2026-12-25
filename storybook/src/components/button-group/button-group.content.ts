@@ -1,7 +1,7 @@
+import { ButtonGroupDirection } from "dso-toolkit";
+
 import { Button, ButtonAnchor } from "../button/button.models.js";
 import { IconButton } from "../icon-button/icon-button.models.js";
-
-import { ButtonGroupDirection } from "./button-group.models.js";
 
 export function buttons(
   direction: ButtonGroupDirection,

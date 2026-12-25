@@ -1,9 +1,10 @@
-@use "../../button";
 @use "../../../utilities";
 @use "../../../variables/colors";
 @use "../../../variables/media-query-breakpoints";
 @use "../../../variables/typography";
 @use "../../../variables/units";
+
+@use "../../button";
 
 :host {
   display: block;

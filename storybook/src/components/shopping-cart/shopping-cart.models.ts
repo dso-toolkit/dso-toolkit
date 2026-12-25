@@ -1,24 +1,15 @@
+import {
+  ShoppingCartItemCloseEvent,
+  ShoppingCartItemDeleteEvent,
+  ShoppingCartItemEditEvent,
+  ShoppingCartItemMode,
+  ShoppingCartMode,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { Button } from "../button/button.models.js";
 import { Form } from "../form/form.models.js";
 import { IconButton } from "../icon-button/icon-button.models.js";
-
-type ShoppingCartMode = "side" | "main";
-
-type ShoppingCartItemMode = "view" | "edit";
-
-export interface ShoppingCartItemEditEvent {
-  originalEvent: MouseEvent;
-}
-
-export interface ShoppingCartItemDeleteEvent {
-  originalEvent: MouseEvent;
-}
-
-export interface ShoppingCartItemCloseEvent {
-  originalEvent: MouseEvent;
-}
 
 export interface ShoppingCart {
   // HTML/CSS Shopping cart

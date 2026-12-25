@@ -1,5 +1,12 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
-import { DsotDocumentComponentDemoCustomEvent } from "dso-toolkit";
+import {
+  DocumentComponentMode,
+  DocumentComponentOzonContentClickEvent,
+  DocumentComponentTableOfContentsClickEvent,
+  DsotDocumentComponentDemoCustomEvent,
+  OzonContentBegripResolver,
+  OzonContentUrlResolver,
+} from "dso-toolkit";
 import { html } from "lit-html";
 import { unsafeHTML } from "lit-html/directives/unsafe-html.js";
 import { HandlerFunction } from "storybook/actions";
@@ -8,7 +15,6 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { annotationTemplate } from "../annotation/annotation.template.js";
 import { definitionListTemplate } from "../definition-list/definition-list.template.js";
-import { OzonContentBegripResolver, OzonContentUrlResolver } from "../ozon-content/ozon-content.models.js";
 
 import {
   DocumentComponentArgs,
@@ -18,11 +24,6 @@ import {
 } from "./document-component.args.js";
 import { imroContent } from "./document-component.content.js";
 import { decorator } from "./document-component.decorator.js";
-import {
-  DocumentComponentMode,
-  DocumentComponentOzonContentClickEvent,
-  DocumentComponentTableOfContentsClickEvent,
-} from "./document-component.models.js";
 import { documentComponentTemplate } from "./document-component.template.js";
 
 interface DocumentComponentDemoArgs {

@@ -1,8 +1,7 @@
+import { AutosuggestMarkFunction, AutosuggestMarkItem, Suggestion, SuggestionGroup } from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
 
-import { AutosuggestMarkItem, AutosuggestSuggestion, AutosuggestSuggestionGroup } from "./autosuggest.models.js";
-
-const suggestionGroups: AutosuggestSuggestionGroup[] = [
+const suggestionGroups: SuggestionGroup[] = [
   {
     groupLabel: "Eerste groep",
     suggestions: [
@@ -4481,7 +4480,7 @@ const suggestionGroups: AutosuggestSuggestionGroup[] = [
   },
 ];
 
-const suggestions: AutosuggestSuggestion[] = [
+const suggestions: Suggestion[] = [
   {
     type: "adres in Amsterdam",
     value: "Amsteldijk 130A-H, 1078RT Amsterdam",
@@ -4682,7 +4681,7 @@ const suggestions: AutosuggestSuggestion[] = [
   },
 ];
 
-export function fetchSuggestions(value: string): AutosuggestSuggestion[] {
+export function fetchSuggestions(value: string): Suggestion[] {
   const terms = value.match(/(\S+)/g);
 
   return terms
@@ -4692,8 +4691,8 @@ export function fetchSuggestions(value: string): AutosuggestSuggestion[] {
     : [];
 }
 
-export function fetchSuggestionGroups(value: string): AutosuggestSuggestionGroup[] {
-  const suggestionGroupsDeepCopy: AutosuggestSuggestionGroup[] = JSON.parse(JSON.stringify(suggestionGroups));
+export function fetchSuggestionGroups(value: string): SuggestionGroup[] {
+  const suggestionGroupsDeepCopy: SuggestionGroup[] = JSON.parse(JSON.stringify(suggestionGroups));
 
   const terms = value.match(/(\S+)/g);
 
@@ -4710,12 +4709,7 @@ export function fetchSuggestionGroups(value: string): AutosuggestSuggestionGroup
     : [];
 }
 
-export function mark(
-  _suggestion: AutosuggestSuggestion,
-  _text: string,
-  type: "value" | "type" | "extra",
-  extraIndex?: number,
-): AutosuggestMarkItem[] {
+export const mark: AutosuggestMarkFunction = (_suggestion, _text, type, extraIndex) => {
   const extras: AutosuggestMarkItem[][] = [
     ["Ontwerp ", { mark: "18-" }, "01-2024"],
     ["gemeente Gron", { mark: "ing" }, "en"],
@@ -4738,4 +4732,4 @@ export function mark(
   }
 
   return result;
-}
+};

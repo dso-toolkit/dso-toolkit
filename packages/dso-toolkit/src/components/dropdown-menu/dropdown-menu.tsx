@@ -20,6 +20,7 @@ import {
   DropdownMenuInternalState,
   DropdownMenuItemClickEvent,
   DropdownMenuTabbable,
+  DropdownMenuVariant,
 } from "./dropdown-menu.interfaces";
 
 /**
@@ -69,7 +70,7 @@ export class DropdownMenu implements ComponentInterface {
    * The variant of the Button to toggle the menu
    */
   @Prop({ reflect: true })
-  variant: "primary" | "secondary" | "tertiary" = "secondary";
+  variant: DropdownMenuVariant = "secondary";
 
   @State()
   open = false;

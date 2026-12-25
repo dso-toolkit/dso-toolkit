@@ -8,7 +8,7 @@ import { ButtonRow } from "./button-row.models.js";
 export interface ButtonRowArgs {
   buttons: Button[];
   emphasized?: boolean;
-  align: "center" | "right" | undefined;
+  align: ButtonRow["align"];
   noWrap?: boolean;
 }
 

@@ -11,4 +11,4 @@ node_modules
 
 **/hashes.json
 
-/.consumer-check
+/.package-check

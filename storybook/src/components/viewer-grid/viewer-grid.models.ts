@@ -1,3 +1,11 @@
+import {
+  ViewerGridActiveTabSwitchEvent,
+  ViewerGridChangeSizeAnimationEndEvent,
+  ViewerGridChangeSizeEvent,
+  ViewerGridMainToggleEvent,
+  ViewerGridPanelSize,
+  ViewerGridTab,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface ViewerGrid {
@@ -28,26 +36,6 @@ export interface ViewerGrid {
   overlay?: TemplateResult | string;
 }
 
-export type ViewerGridPanelSize = "small" | "medium" | "large";
-export type ViewerGridTab = "search" | "map" | "document";
-
-export interface ViewerGridChangeSizeEvent {
-  currentSize: ViewerGridPanelSize;
-  nextSize: ViewerGridPanelSize;
-}
-
-export interface ViewerGridChangeSizeAnimationEndEvent {
-  currentSize: ViewerGridPanelSize;
-}
-
-export interface ViewerGridActiveTabSwitchEvent {
-  tab: ViewerGridTab;
-}
-
 export interface ViewerGridMainExpandEvent {
   expand: boolean;
-}
-
-export interface ViewerGridMainToggleEvent {
-  hide: boolean;
 }

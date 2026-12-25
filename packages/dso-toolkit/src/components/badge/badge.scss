@@ -5,8 +5,8 @@
 
 @use "../../functional-components/tooltip";
 
-@use "./badge.variables" as badge-variables;
-@use "./badge.mixins" as badge-mixins;
+@use "badge.variables" as badge-variables;
+@use "badge.mixins" as badge-mixins;
 
 @include tooltip.include($padding-block-inner: 0, $padding-inline-inner: 0, $max-inline-size: 640px);
 

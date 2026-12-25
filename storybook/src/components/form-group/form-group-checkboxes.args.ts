@@ -10,7 +10,7 @@ import { FormGroupCheckboxes } from "./form-group-checkboxes.models.js";
 export interface FormGroupCheckboxesArgs {
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupCheckboxes["state"];
   required: boolean;
   disabled: boolean;
   errorText?: string;

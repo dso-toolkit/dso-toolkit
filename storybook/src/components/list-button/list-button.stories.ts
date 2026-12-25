@@ -1,8 +1,8 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { ListButtonChangeEvent, ListButtonSelectedEvent } from "dso-toolkit";
 import { fn } from "storybook/test";
 
 import { ListButtonArgs, listButtonArgTypes, listButtonArgsMapper, listButtonDefaultArgs } from "./list-button.args.js";
-import { ListButtonChangeEvent, ListButtonSelectedEvent } from "./list-button.models.js";
 import { listButtonTemplate } from "./list-button.template.js";
 
 type ListButtonStory = StoryObj<ListButtonArgs>;

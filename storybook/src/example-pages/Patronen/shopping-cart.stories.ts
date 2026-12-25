@@ -1,4 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { ShoppingCartMode } from "dso-toolkit";
 import { html } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -25,7 +26,7 @@ type ShoppingCartBlockArgs = {
 };
 
 type ShoppingCartOverlayArgs = {
-  mode: "side" | "main";
+  mode: ShoppingCartMode;
   gridColumnDsoClose: HandlerFunction;
   buttonClick: HandlerFunction;
   iconButtonDsoClick: HandlerFunction;

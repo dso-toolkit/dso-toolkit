@@ -1,7 +1,4 @@
-export interface SegmentedButtonChangeEvent {
-  originalEvent: Event;
-  option: SegmentedButtonOption;
-}
+import { SegmentedButtonChangeEvent, SegmentedButtonOption } from "dso-toolkit";
 
 export interface SegmentedButton {
   options: SegmentedButtonOption[];
@@ -9,9 +6,4 @@ export interface SegmentedButton {
   dsoChange?: (event: CustomEvent<SegmentedButtonChangeEvent>) => void;
   segmentedAriaRequired?: boolean;
   segmentedAriaLabel?: string;
-}
-
-export interface SegmentedButtonOption {
-  label: string;
-  disabled?: boolean;
 }

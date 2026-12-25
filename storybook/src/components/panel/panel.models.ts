@@ -1,3 +1,4 @@
+import { PanelCloseEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Panel {
@@ -5,8 +6,4 @@ export interface Panel {
   emphasized?: boolean;
   heading: TemplateResult | string;
   dsoCloseClick?: (e: CustomEvent<PanelCloseEvent>) => void;
-}
-
-export interface PanelCloseEvent {
-  originalEvent: Event;
 }

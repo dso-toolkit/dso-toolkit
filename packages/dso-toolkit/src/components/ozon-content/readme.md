@@ -53,7 +53,7 @@ Type: `Promise<HTMLElement | undefined>`
 - [dso-icon](../icon)
 - [dso-image-overlay](../image-overlay)
 - [dso-ozon-content-toggletip](./components/ozon-content-toggletip)
-- [dso-table](../table)
+- [dso-table](../responsive-table)
 
 ### Graph
 ```mermaid

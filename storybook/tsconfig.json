@@ -8,10 +8,6 @@
     "esModuleInterop": true,
     "experimentalDecorators": true,
     "types": ["dso-toolkit", "vite/client"],
-    "baseUrl": ".",
-    "paths": {
-      "dso-toolkit/src/*": ["../packages/dso-toolkit/src/*"]
-    },
     "lib": ["DOM", "ES2019"],
     "moduleResolution": "bundler",
     "module": "ESNext",

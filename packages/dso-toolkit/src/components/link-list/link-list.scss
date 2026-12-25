@@ -1,6 +1,6 @@
-@use "../link-list";
-
 @use "../../di";
+
+@use "../link-list";
 
 .dso-link-list {
   @include link-list.root();

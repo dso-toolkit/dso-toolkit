@@ -8,8 +8,8 @@ export interface DatePicker {
   dsoKeyDown?: (e: CustomEvent<DatePickerKeyboardEvent>) => void;
   dsoFocus?: (e: CustomEvent<DatePickerFocusEvent>) => void;
   value?: string;
-  min?: string;
-  max?: string;
+  min?: string | number;
+  max?: string | number;
   disabled?: boolean;
   autofocus?: boolean;
   invalid?: boolean;

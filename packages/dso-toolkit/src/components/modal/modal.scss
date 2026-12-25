@@ -1,11 +1,12 @@
 @use "sass:color";
 
 @use "../../utilities";
-@use "../button";
-@use "../rich-content";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
+
+@use "../button";
+@use "../rich-content";
 
 @use "modal.variables" as modal-variables;
 @use "modal.mixins" as modal-mixins;

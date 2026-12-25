@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { Wijzigactie } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -9,7 +10,7 @@ import { Label } from "../label/label.models.js";
 import { Renvooi } from "../renvooi/renvooi.models.js";
 import { SlideToggle } from "../slide-toggle/slide-toggle.models.js";
 
-import { PlekinfoCard, PlekinfoCardBase, PlekinfoWijzigactie } from "./plekinfo-card.models.js";
+import { PlekinfoCard, PlekinfoCardBase } from "./plekinfo-card.models.js";
 
 export interface PlekinfoCardArgs {
   heading: Renvooi | string;
@@ -18,7 +19,7 @@ export interface PlekinfoCardArgs {
   interaction?: SlideToggle;
   active: boolean;
   meta: Label;
-  wijzigactie: PlekinfoWijzigactie;
+  wijzigactie: Wijzigactie;
   dsoPlekinfoCardClick: HandlerFunction;
 }
 

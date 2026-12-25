@@ -3,12 +3,6 @@ import { fileURLToPath } from "node:url";
 
 import { StorybookConfig } from "@storybook/web-components-vite";
 
-// `dso-toolkit`'s package.json "exports" only exposes the build output (dist/, loader/,
-// src/variables/*) as its public API; `src/**/readme.md?raw` imports used by stories fall
-// outside that map. Resolve them directly against the workspace source so Vite/TS can
-// still load the readme's without widening the public package exports.
-const dsoToolkitSrc = fileURLToPath(new URL("../../packages/dso-toolkit/src", import.meta.url));
-
 const config: StorybookConfig = {
   typescript: { check: true },
   staticDirs: ["../assets"],
@@ -54,13 +48,7 @@ const config: StorybookConfig = {
     const { mergeConfig } = await import("vite");
 
     return mergeConfig(config, {
-      resolve: {
-        alias: [
-          // Keep this before any "dso-toolkit" catch-all alias so "dso-toolkit/dist/..."
-          // and "dso-toolkit/loader/..." keep resolving via the package's own exports map.
-          { find: /^dso-toolkit\/src\//, replacement: `${dsoToolkitSrc}/` },
-        ],
-      },
+      // Add dependencies to pre-optimization
     });
   },
   core: {

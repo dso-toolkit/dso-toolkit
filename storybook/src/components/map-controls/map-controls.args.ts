@@ -1,10 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { BaseLayer, MapControlsDisableZoom, Overlay } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { noControl } from "../../shared/no-control.js";
 
-import { BaseLayer, MapControls, Overlay } from "./map-controls.models.js";
+import { MapControls } from "./map-controls.models.js";
 
 export interface MapControlsArgs {
   dsoZoomIn: HandlerFunction;
@@ -15,7 +16,7 @@ export interface MapControlsArgs {
   dsoBaseLayerChange: HandlerFunction;
   overlays: Overlay[];
   dsoToggleOverlay: HandlerFunction;
-  disableZoom: "both" | "in" | "out";
+  disableZoom: MapControlsDisableZoom;
 }
 
 export const mapControlsArgTypes: ArgTypes<MapControlsArgs> = {

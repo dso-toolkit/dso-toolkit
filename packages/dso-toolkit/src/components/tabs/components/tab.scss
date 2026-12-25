@@ -1,10 +1,10 @@
 @use "../../../utilities";
-
-@use "../../link";
 @use "../../../variables/colors";
 @use "../../../variables/media-query-breakpoints";
 @use "../../../variables/scaffolding";
 @use "../../../variables/typography";
+
+@use "../../link";
 
 @use "tab.variables" as tab-variables;
 

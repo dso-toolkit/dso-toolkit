@@ -29,22 +29,30 @@
     },
     "./dist/components": {
       "types": "./dist/components/custom-elements.d.ts",
-      "import": "./dist/components/index.js"
+      "default": "./dist/components/index.js"
     },
     "./dist/components/*.js": {
       "types": "./dist/components/*.d.ts",
-      "import": "./dist/components/*.js"
+      "default": "./dist/components/*.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
     },
     "./dist/bundle": {
       "types": "./dist/bundle/index.d.ts",
-      "import": "./dist/bundle/index.js"
+      "default": "./dist/bundle/index.js"
     },
     "./dist/bundle/*.js": {
       "types": "./dist/bundle/*.d.ts",
-      "import": "./dist/bundle/*.js"
+      "default": "./dist/bundle/*.js"
+    },
+    "./dist/bundle/*": {
+      "types": "./dist/bundle/*.d.ts",
+      "default": "./dist/bundle/*.js"
     },
     "./dist/dso.css": "./dist/dso.css",
-    "./src/variables/*": "./src/variables/*",
+    "./src/*": "./src/*",
     "./variables/*": {
       "sass": "./src/variables/*.scss",
       "default": "./src/variables/*.scss"
@@ -56,14 +64,14 @@
     "dist/",
     "loader/",
     "assets/",
-    "src/variables/*.scss",
+    "src/**/*.scss",
     "README.md",
     "CHANGELOG.md",
     "DISCLAIMER.txt"
   ],
   "scripts": {
     "clear": "rimraf dist && rimraf loader",
-    "watch": "pnpm clear && node scripts/watch.mjs"
+    "watch": "pnpm clear && stencil build --prod --watch --serve --no-open"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
@@ -87,7 +95,6 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "concurrently": "catalog:",
     "debounce": "^4.0.0",
     "lodash.kebabcase": "^4.1.1",
     "lodash.random": "^3.2.0",

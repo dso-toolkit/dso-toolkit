@@ -26,10 +26,10 @@ import {
   AccordionSectionActiveChangeEvent,
   AccordionSectionAnimationEndEvent,
   AccordionSectionAnimationStartEvent,
-  AccordionSectionState,
+  AccordionSectionStatus,
   AccordionSectionToggleClickEvent,
   AccordionSectionWijzigactie,
-  stateMap,
+  statusMap,
 } from "./accordion-section.interfaces";
 
 /* eslint-disable no-console */
@@ -105,12 +105,12 @@ const Handle: FunctionalComponent<{
 };
 
 const HandleIcon: FunctionalComponent<{
-  state?: AccordionSectionState;
+  status?: AccordionSectionStatus;
   icon?: IconAlias;
   attachmentCount?: number;
-}> = ({ state, icon, attachmentCount }) => {
-  if (state) {
-    return <HandleStateIcon state={state} />;
+}> = ({ status, icon, attachmentCount }) => {
+  if (status) {
+    return <HandleStatusIcon status={status} />;
   }
 
   if (attachmentCount) {
@@ -122,24 +122,24 @@ const HandleIcon: FunctionalComponent<{
   }
 };
 
-const HandleStateIcon: FunctionalComponent<{ state: AccordionSectionState }> = ({ state }) => {
-  if (state === "error") {
+const HandleStatusIcon: FunctionalComponent<{ status: AccordionSectionStatus }> = ({ status }) => {
+  if (status === "error") {
     return <dso-icon icon="status-error"></dso-icon>;
   }
 
-  if (state === "danger") {
+  if (status === "danger") {
     return <dso-icon icon="status-warning-red-solid"></dso-icon>;
   }
 
-  if (state === "success") {
+  if (status === "success") {
     return <dso-icon icon="status-success"></dso-icon>;
   }
 
-  if (state === "info") {
+  if (status === "info") {
     return <dso-icon icon="status-info-solid"></dso-icon>;
   }
 
-  if (state === "warning") {
+  if (status === "warning") {
     return <dso-icon icon="status-warning"></dso-icon>;
   }
 };
@@ -192,10 +192,10 @@ export class AccordionSection implements ComponentInterface {
   handleUrl?: string;
 
   /**
-   * `state` takes precedence over `attachmentCount` and `icon`
+   * `status` takes precedence over `attachmentCount` and `icon`
    */
   @Prop()
-  status?: AccordionSectionState;
+  status?: AccordionSectionStatus;
 
   /**
    * `attachmentCount` takes precedence over `icon`
@@ -466,7 +466,7 @@ export class AccordionSection implements ComponentInterface {
             ) : (
               <Fragment>
                 <dso-icon class="dso-section-handle-chevron" icon="chevron-right"></dso-icon>
-                {this.status && <span class="sr-only">{stateMap[this.status]}</span>}
+                {this.status && <span class="sr-only">{statusMap[this.status]}</span>}
                 <span>
                   <dso-renvooi value={this.handleTitle} />
                   {this.isNeutral && (
@@ -482,7 +482,7 @@ export class AccordionSection implements ComponentInterface {
                 {hasAddons && (
                   <div class="dso-section-handle-addons">
                     {this.statusDescription && <span class="dso-status">{this.statusDescription}</span>}
-                    <HandleIcon state={this.status} icon={this.icon} attachmentCount={this.attachmentCount} />
+                    <HandleIcon status={this.status} icon={this.icon} attachmentCount={this.attachmentCount} />
                   </div>
                 )}
               </Fragment>

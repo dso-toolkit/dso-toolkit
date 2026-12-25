@@ -1,4 +1,4 @@
-import { DsoDocumentCardCustomEvent } from "dso-toolkit";
+import { DocumentCardClickEvent, DsoDocumentCardCustomEvent } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 
 import { badgeTemplate } from "../badge/badge.template.js";
@@ -6,7 +6,7 @@ import { infoButtonTemplate } from "../info-button/info-button.template.js";
 import { labelTemplate } from "../label/label.template.js";
 import { labelGroupTemplate } from "../label-group/label-group.template.js";
 
-import { DocumentCard, DocumentCardClickEvent } from "./document-card.models.js";
+import { DocumentCard } from "./document-card.models.js";
 
 export function documentCardTemplate({
   label,

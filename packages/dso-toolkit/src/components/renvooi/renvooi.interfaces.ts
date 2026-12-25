@@ -4,9 +4,9 @@ export type RenvooiMarkFunction = (text: string, value: RenvooiValue, source: Re
 
 export type RenvooiRenderMarkFunction = (text: string) => RenvooiText[] | undefined;
 
-type RenvooiText = RenvooiMarkItem | string;
+export type RenvooiText = RenvooiMarkItem | string;
 
-interface RenvooiMarkItem {
+export interface RenvooiMarkItem {
   text: string;
   highlight?: boolean;
 }

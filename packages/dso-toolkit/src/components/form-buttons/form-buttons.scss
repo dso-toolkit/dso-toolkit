@@ -1,8 +1,9 @@
 @use "../../variables/units";
 @use "../../variables/typography";
-@use "../button";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/colors";
+
+@use "../button";
 
 .dso-form-buttons {
   display: flex;

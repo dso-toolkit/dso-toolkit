@@ -16,7 +16,7 @@ import {
 import { i18n } from "../../utils/i18n";
 
 import { translations } from "./map-controls.i18n";
-import { MapControlsToggleEvent } from "./map-controls.interfaces";
+import { MapControlsDisableZoom, MapControlsToggleEvent } from "./map-controls.interfaces";
 
 // Sync with $transition-duration in ./map-controls.scss and map-controls.cy.ts
 const transitionDuration = 300;
@@ -48,7 +48,7 @@ export class MapControls implements ComponentInterface {
    * * `both`: Disable zoom in and zoom out.
    */
   @Prop()
-  disableZoom?: "in" | "out" | "both";
+  disableZoom?: MapControlsDisableZoom;
 
   /**
    * Emitted when the user activates the zoom in button.

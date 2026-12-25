@@ -1,6 +1,8 @@
-import { AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder } from "./advanced-select.models.js";
+import { AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder } from "dso-toolkit";
 
-export function options(): (AdvancedSelectOption | AdvancedSelectGroup | AdvancedSelectPlaceholder)[] {
+export function options(): (
+  AdvancedSelectOption<unknown> | AdvancedSelectGroup<unknown> | AdvancedSelectPlaceholder
+)[] {
   return [
     {
       label: "Geldende versie",

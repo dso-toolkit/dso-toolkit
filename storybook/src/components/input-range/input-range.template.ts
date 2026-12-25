@@ -1,8 +1,8 @@
-import { DsoInputRangeCustomEvent } from "dso-toolkit";
+import { DsoInputRangeCustomEvent, InputRangeChangeEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { InputRange, InputRangeChangeEvent } from "./input-range.models.js";
+import { InputRange } from "./input-range.models.js";
 
 export function inputRangeTemplate({ min, max, value, step, label, unit, description, dsoChange }: InputRange) {
   return html`<dso-input-range

@@ -1,3 +1,5 @@
+import { InputRangeChangeEvent } from "dso-toolkit";
+
 export interface InputRange {
   min?: number;
   max?: number;
@@ -7,12 +9,4 @@ export interface InputRange {
   unit: string;
   description?: string;
   dsoChange?: (e: InputRangeChangeEvent) => void;
-}
-
-export interface InputRangeChangeEvent {
-  originalEvent: Event;
-  value: number | undefined;
-  min: number;
-  max: number;
-  step: number;
 }

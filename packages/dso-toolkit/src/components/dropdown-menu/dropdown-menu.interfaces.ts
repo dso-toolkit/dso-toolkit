@@ -1,3 +1,5 @@
+export type DropdownMenuVariant = "primary" | "secondary" | "tertiary";
+
 export interface DropdownMenuInternalState {
   checkable: boolean;
 }

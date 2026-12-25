@@ -1,6 +1,7 @@
-@use "../form-group/form-group.mixins" as form-group-mixins;
 @use "../../variables/units";
 @use "../../variables/colors";
+
+@use "../form-group/form-group.mixins" as form-group-mixins;
 
 .form-explanation {
   &:first-child {

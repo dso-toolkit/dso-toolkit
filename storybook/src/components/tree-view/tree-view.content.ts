@@ -1,4 +1,4 @@
-import { TreeViewItem } from "./tree-view.models.js";
+import { TreeViewItem } from "dso-toolkit";
 
 export function items(): TreeViewItem[] {
   return [

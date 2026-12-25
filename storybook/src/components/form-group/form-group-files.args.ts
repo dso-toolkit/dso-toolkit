@@ -5,8 +5,8 @@ import { FormGroupFiles, FormGroupFilesFile } from "./form-group-files.models.js
 export interface FormGroupFilesArgs {
   id: string;
   label: string;
-  addFileButtonVariant: "primary" | "secondary";
-  state?: "invalid" | "valid";
+  addFileButtonVariant: FormGroupFiles["addFileButtonVariant"];
+  state?: FormGroupFiles["state"];
   required: boolean;
   disabled: false;
   errorText: string;

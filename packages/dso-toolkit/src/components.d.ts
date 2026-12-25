@@ -7,16 +7,17 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AccordionInternalState, AccordionVariant } from "./components/accordion/accordion.interfaces";
 import { RenvooiMarkFunction, RenvooiMarkItemHighlightEvent, RenvooiValue } from "./components/renvooi/renvooi.interfaces";
-import { AccordionHeading, AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionState, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
+import { AccordionHeading, AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionStatus, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
 import { IconAlias } from "./components/icon/icon.interfaces";
 import { LabelStatus } from "./components/label/label.interfaces";
 import { AdvancedSelectChangeEvent, AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder, AdvancedSelectRedirectEvent } from "./components/advanced-select/advanced-select.interfaces";
-import { AlertCloseEvent } from "./components/alert/alert.interfaces";
+import { AlertCloseEvent, AlertStatus } from "./components/alert/alert.interfaces";
 import { AnnotationActiveChangeEvent, AnnotationWijzigactie } from "./components/annotation/annotation.interfaces";
 import { AnnotationKaartClickEvent } from "./components/annotation/annotation-kaart/annotation-kaart.interfaces";
 import { AutosuggestMarkFunction, Suggestion, SuggestionGroup } from "./components/autosuggest/autosuggest.interfaces";
 import { BadgeStatus } from "./components/badge/badge.interfaces";
 import { TooltipPlacement } from "./functional-components/tooltip/tooltip.interfaces";
+import { BannerStatus } from "./components/banner/banner.interfaces";
 import { ButtonGroupDirection } from "./components/button-group/button-group.interfaces";
 import { CardClickEvent } from "./components/card/card.interfaces";
 import { CardContainerMode } from "./components/card-container/card-container.interfaces";
@@ -24,7 +25,7 @@ import { DatePickerBlurEvent, DatePickerChangeEvent, DatePickerFocusEvent, DateP
 import { DocumentCardClickEvent } from "./components/document-card/document-card.interfaces";
 import { DocumentComponentAnnotationsWijzigactie, DocumentComponentInputType, DocumentComponentMarkFunction, DocumentComponentMarkItemHighlightEvent, DocumentComponentMode, DocumentComponentOpenToggleEvent, DocumentComponentOzonContentClickEvent, DocumentComponentRecursiveToggleEvent, DocumentComponentRecursiveToggleState, DocumentComponentTableOfContentsClickEvent, DocumentComponentToggleAnnotationEvent, DocumentComponentType, DocumentComponentWijzigactie } from "./components/document-component/document-component.interfaces";
 import { OzonContentBegripResolver, OzonContentClickEvent, OzonContentInputType, OzonContentMarkItemHighlightEvent, OzonContentUrlResolver } from "./components/ozon-content/ozon-content.interfaces";
-import { DropdownMenuInternalState, DropdownMenuItemClickEvent, DropdownMenuItemType } from "./components/dropdown-menu/dropdown-menu.interfaces";
+import { DropdownMenuInternalState, DropdownMenuItemClickEvent, DropdownMenuItemType, DropdownMenuVariant } from "./components/dropdown-menu/dropdown-menu.interfaces";
 import { ExpandableAnimationEndEvent, ExpandableAnimationStartEvent } from "./components/expandable/expandable.interfaces";
 import { GridColumnCloseEvent } from "./components/grid-column/grid-column.interfaces";
 import { HeaderAuthStatus, HeaderCompactMode, HeaderEvent, HeaderMenuItem } from "./components/header/header.interfaces";
@@ -37,22 +38,24 @@ import { LegendCloseEvent, LegendContentSwitchEvent, LegendGroupModeChangeEvent,
 import { ListButtonChangeEvent, ListButtonSelectedEvent } from "./components/list-button/list-button.interfaces";
 import { LogoClickEvent, LogoLabelClickEvent } from "./components/logo/logo.interfaces";
 import { BaseLayer, BaseLayerChangeEvent } from "./components/map-base-layers/map-base-layers.interfaces";
-import { MapControlsToggleEvent } from "./components/map-controls/map-controls.interfaces";
+import { MapControlsDisableZoom, MapControlsToggleEvent } from "./components/map-controls/map-controls.interfaces";
 import { Wijzigactie } from "./functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
 import { MapLayerActiveChangeEvent } from "./components/map-layer/map-layer.interfaces";
 import { MapLayerObjectActiveChangeEvent } from "./components/map-layer/components/map-layer-object.interfaces";
+import { MapMessageVariant } from "./components/map-message/map-message.interfaces";
 import { Overlay, OverlayChangeEvent } from "./components/map-overlays/map-overlays.interfaces";
 import { MarkBarClearEvent, MarkBarFocusOptions, MarkBarInputEvent, MarkBarPaginationEvent } from "./components/mark-bar/mark-bar.interfaces";
-import { ModalCloseEvent } from "./components/modal/modal.interfaces";
+import { ModalCloseEvent, ModalRole } from "./components/modal/modal.interfaces";
 import { OnboardingTipCloseEvent } from "./components/onboarding-tip/onboarding-tip.interfaces";
 import { MarkTextMarkFunction } from "./functional-components/mark-text/mark-text.interfaces";
 import { PaginationSelectPageEvent } from "./components/pagination/pagination.interfaces";
 import { PanelCloseEvent } from "./components/panel/panel.interfaces";
 import { PlekinfoCardClickEvent } from "./components/plekinfo-card/plekinfo-card.interfaces";
+import { ProgressIndicatorSize } from "./components/progress-indicator/progress-indicator.interfaces";
 import { ResponsiveElementSize } from "./components/responsive-element/responsive-element.interfaces";
 import { DsoScrollEndEvent } from "./components/scrollable/scrollable.interfaces";
 import { SegmentedButtonChangeEvent, SegmentedButtonOption } from "./components/segmented-button/segmented-button.interfaces";
-import { SelectableChangeEvent } from "./components/selectable/selectable.interfaces";
+import { SelectableChangeEvent, SelectableType } from "./components/selectable/selectable.interfaces";
 import { ShoppingCartMode } from "./components/shopping-cart/shopping-cart.interfaces";
 import { ShoppingCartItemCloseEvent, ShoppingCartItemDeleteEvent, ShoppingCartItemEditEvent, ShoppingCartItemMode } from "./components/shopping-cart/shopping-cart-item/shopping-cart-item.interfaces";
 import { SkiplinkClickEvent } from "./components/skiplink/skiplink.interfaces";
@@ -64,16 +67,17 @@ import { ViewerGridActiveTabSwitchEvent, ViewerGridChangeSizeAnimationEndEvent, 
 import { OzonContentBegripResolver as OzonContentBegripResolver1, OzonContentUrlResolver as OzonContentUrlResolver1 } from "./components";
 export { AccordionInternalState, AccordionVariant } from "./components/accordion/accordion.interfaces";
 export { RenvooiMarkFunction, RenvooiMarkItemHighlightEvent, RenvooiValue } from "./components/renvooi/renvooi.interfaces";
-export { AccordionHeading, AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionState, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
+export { AccordionHeading, AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionStatus, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
 export { IconAlias } from "./components/icon/icon.interfaces";
 export { LabelStatus } from "./components/label/label.interfaces";
 export { AdvancedSelectChangeEvent, AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder, AdvancedSelectRedirectEvent } from "./components/advanced-select/advanced-select.interfaces";
-export { AlertCloseEvent } from "./components/alert/alert.interfaces";
+export { AlertCloseEvent, AlertStatus } from "./components/alert/alert.interfaces";
 export { AnnotationActiveChangeEvent, AnnotationWijzigactie } from "./components/annotation/annotation.interfaces";
 export { AnnotationKaartClickEvent } from "./components/annotation/annotation-kaart/annotation-kaart.interfaces";
 export { AutosuggestMarkFunction, Suggestion, SuggestionGroup } from "./components/autosuggest/autosuggest.interfaces";
 export { BadgeStatus } from "./components/badge/badge.interfaces";
 export { TooltipPlacement } from "./functional-components/tooltip/tooltip.interfaces";
+export { BannerStatus } from "./components/banner/banner.interfaces";
 export { ButtonGroupDirection } from "./components/button-group/button-group.interfaces";
 export { CardClickEvent } from "./components/card/card.interfaces";
 export { CardContainerMode } from "./components/card-container/card-container.interfaces";
@@ -81,7 +85,7 @@ export { DatePickerBlurEvent, DatePickerChangeEvent, DatePickerFocusEvent, DateP
 export { DocumentCardClickEvent } from "./components/document-card/document-card.interfaces";
 export { DocumentComponentAnnotationsWijzigactie, DocumentComponentInputType, DocumentComponentMarkFunction, DocumentComponentMarkItemHighlightEvent, DocumentComponentMode, DocumentComponentOpenToggleEvent, DocumentComponentOzonContentClickEvent, DocumentComponentRecursiveToggleEvent, DocumentComponentRecursiveToggleState, DocumentComponentTableOfContentsClickEvent, DocumentComponentToggleAnnotationEvent, DocumentComponentType, DocumentComponentWijzigactie } from "./components/document-component/document-component.interfaces";
 export { OzonContentBegripResolver, OzonContentClickEvent, OzonContentInputType, OzonContentMarkItemHighlightEvent, OzonContentUrlResolver } from "./components/ozon-content/ozon-content.interfaces";
-export { DropdownMenuInternalState, DropdownMenuItemClickEvent, DropdownMenuItemType } from "./components/dropdown-menu/dropdown-menu.interfaces";
+export { DropdownMenuInternalState, DropdownMenuItemClickEvent, DropdownMenuItemType, DropdownMenuVariant } from "./components/dropdown-menu/dropdown-menu.interfaces";
 export { ExpandableAnimationEndEvent, ExpandableAnimationStartEvent } from "./components/expandable/expandable.interfaces";
 export { GridColumnCloseEvent } from "./components/grid-column/grid-column.interfaces";
 export { HeaderAuthStatus, HeaderCompactMode, HeaderEvent, HeaderMenuItem } from "./components/header/header.interfaces";
@@ -94,22 +98,24 @@ export { LegendCloseEvent, LegendContentSwitchEvent, LegendGroupModeChangeEvent,
 export { ListButtonChangeEvent, ListButtonSelectedEvent } from "./components/list-button/list-button.interfaces";
 export { LogoClickEvent, LogoLabelClickEvent } from "./components/logo/logo.interfaces";
 export { BaseLayer, BaseLayerChangeEvent } from "./components/map-base-layers/map-base-layers.interfaces";
-export { MapControlsToggleEvent } from "./components/map-controls/map-controls.interfaces";
+export { MapControlsDisableZoom, MapControlsToggleEvent } from "./components/map-controls/map-controls.interfaces";
 export { Wijzigactie } from "./functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
 export { MapLayerActiveChangeEvent } from "./components/map-layer/map-layer.interfaces";
 export { MapLayerObjectActiveChangeEvent } from "./components/map-layer/components/map-layer-object.interfaces";
+export { MapMessageVariant } from "./components/map-message/map-message.interfaces";
 export { Overlay, OverlayChangeEvent } from "./components/map-overlays/map-overlays.interfaces";
 export { MarkBarClearEvent, MarkBarFocusOptions, MarkBarInputEvent, MarkBarPaginationEvent } from "./components/mark-bar/mark-bar.interfaces";
-export { ModalCloseEvent } from "./components/modal/modal.interfaces";
+export { ModalCloseEvent, ModalRole } from "./components/modal/modal.interfaces";
 export { OnboardingTipCloseEvent } from "./components/onboarding-tip/onboarding-tip.interfaces";
 export { MarkTextMarkFunction } from "./functional-components/mark-text/mark-text.interfaces";
 export { PaginationSelectPageEvent } from "./components/pagination/pagination.interfaces";
 export { PanelCloseEvent } from "./components/panel/panel.interfaces";
 export { PlekinfoCardClickEvent } from "./components/plekinfo-card/plekinfo-card.interfaces";
+export { ProgressIndicatorSize } from "./components/progress-indicator/progress-indicator.interfaces";
 export { ResponsiveElementSize } from "./components/responsive-element/responsive-element.interfaces";
 export { DsoScrollEndEvent } from "./components/scrollable/scrollable.interfaces";
 export { SegmentedButtonChangeEvent, SegmentedButtonOption } from "./components/segmented-button/segmented-button.interfaces";
-export { SelectableChangeEvent } from "./components/selectable/selectable.interfaces";
+export { SelectableChangeEvent, SelectableType } from "./components/selectable/selectable.interfaces";
 export { ShoppingCartMode } from "./components/shopping-cart/shopping-cart.interfaces";
 export { ShoppingCartItemCloseEvent, ShoppingCartItemDeleteEvent, ShoppingCartItemEditEvent, ShoppingCartItemMode } from "./components/shopping-cart/shopping-cart-item/shopping-cart-item.interfaces";
 export { SkiplinkClickEvent } from "./components/skiplink/skiplink.interfaces";
@@ -186,9 +192,9 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * `state` takes precedence over `attachmentCount` and `icon`
+          * `status` takes precedence over `attachmentCount` and `icon`
          */
-        "status"?: AccordionSectionState;
+        "status"?: AccordionSectionStatus;
         /**
           * The status of the section.
          */
@@ -261,7 +267,7 @@ export namespace Components {
         /**
           * Set status of alert
          */
-        "status": "success" | "info" | "warning" | "error";
+        "status": AlertStatus;
     }
     interface DsoAnnotationActiviteit {
         /**
@@ -421,7 +427,7 @@ export namespace Components {
         /**
           * The status of the banner.
          */
-        "status": "success" | "error" | "info" | "warning";
+        "status": BannerStatus;
     }
     interface DsoButtonGroup {
         /**
@@ -640,7 +646,7 @@ export namespace Components {
           * The variant of the Button to toggle the menu
           * @default "secondary"
          */
-        "variant": "primary" | "secondary" | "tertiary";
+        "variant": DropdownMenuVariant;
     }
     interface DsoDropdownMenuGroup {
         /**
@@ -1044,7 +1050,7 @@ export namespace Components {
         /**
           * To disable the zoom controls:  * `in`: Disable zoom in button. * `out`: Disable zoom out button. * `both`: Disable zoom in and zoom out.
          */
-        "disableZoom"?: "in" | "out" | "both";
+        "disableZoom"?: MapControlsDisableZoom;
         /**
           * To show and hide the Map Controls.
           * @default false
@@ -1085,7 +1091,7 @@ export namespace Components {
         /**
           * Variant determines the icon and actions shown.
          */
-        "variant": "success" | "error" | "instruction" | undefined;
+        "variant": MapMessageVariant | undefined;
     }
     interface DsoMapOverlays {
         /**
@@ -1131,7 +1137,7 @@ export namespace Components {
           * the role for the modal `dialog` | `alert` | `alertdialog`.
           * @default "dialog"
          */
-        "dialogRole": string | null;
+        "dialogRole": ModalRole | null;
         /**
           * when set the modal will be shown in fullscreen.
          */
@@ -1258,7 +1264,7 @@ export namespace Components {
         /**
           * The size (width) of the Progress Indicator.  If no size is set, falls back to `small`.
          */
-        "size"?: "small" | "medium" | "large";
+        "size"?: ProgressIndicatorSize;
     }
     interface DsoProjectItem {
         /**
@@ -1371,7 +1377,7 @@ export namespace Components {
         /**
           * Type of Selectable.  `checkbox`: Multiple options `radio`: Single option.
          */
-        "type": "checkbox" | "radio";
+        "type": SelectableType;
         /**
           * The value of the Selectable.
          */
@@ -3052,9 +3058,9 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
-          * `state` takes precedence over `attachmentCount` and `icon`
+          * `status` takes precedence over `attachmentCount` and `icon`
          */
-        "status"?: AccordionSectionState;
+        "status"?: AccordionSectionStatus;
         /**
           * The status of the section.
          */
@@ -3139,7 +3145,7 @@ declare namespace LocalJSX {
         /**
           * Set status of alert
          */
-        "status": "success" | "info" | "warning" | "error";
+        "status": AlertStatus;
     }
     interface DsoAnnotationActiviteit {
         /**
@@ -3331,7 +3337,7 @@ declare namespace LocalJSX {
         /**
           * The status of the banner.
          */
-        "status": "success" | "error" | "info" | "warning";
+        "status": BannerStatus;
     }
     interface DsoButtonGroup {
         /**
@@ -3596,7 +3602,7 @@ declare namespace LocalJSX {
           * The variant of the Button to toggle the menu
           * @default "secondary"
          */
-        "variant"?: "primary" | "secondary" | "tertiary";
+        "variant"?: DropdownMenuVariant;
     }
     interface DsoDropdownMenuGroup {
         /**
@@ -4083,7 +4089,7 @@ declare namespace LocalJSX {
         /**
           * To disable the zoom controls:  * `in`: Disable zoom in button. * `out`: Disable zoom out button. * `both`: Disable zoom in and zoom out.
          */
-        "disableZoom"?: "in" | "out" | "both";
+        "disableZoom"?: MapControlsDisableZoom;
         /**
           * emits when the panel opens or closes.  - `event.detail.originalEvent` contains the original `MouseEvent / KeyboardEvent` when the panel is toggled by clicking the visibility button or the close button. - `event.detail.open` is true when the panel opens and false when the panel closes.
          */
@@ -4147,7 +4153,7 @@ declare namespace LocalJSX {
         /**
           * Variant determines the icon and actions shown.
          */
-        "variant": "success" | "error" | "instruction" | undefined;
+        "variant": MapMessageVariant | undefined;
     }
     interface DsoMapOverlays {
         /**
@@ -4209,7 +4215,7 @@ declare namespace LocalJSX {
           * the role for the modal `dialog` | `alert` | `alertdialog`.
           * @default "dialog"
          */
-        "dialogRole"?: string | null;
+        "dialogRole"?: ModalRole | null;
         /**
           * when set the modal will be shown in fullscreen.
          */
@@ -4359,7 +4365,7 @@ declare namespace LocalJSX {
         /**
           * The size (width) of the Progress Indicator.  If no size is set, falls back to `small`.
          */
-        "size"?: "small" | "medium" | "large";
+        "size"?: ProgressIndicatorSize;
     }
     interface DsoProjectItem {
         /**
@@ -4482,7 +4488,7 @@ declare namespace LocalJSX {
         /**
           * Type of Selectable.  `checkbox`: Multiple options `radio`: Single option.
          */
-        "type": "checkbox" | "radio";
+        "type": SelectableType;
         /**
           * The value of the Selectable.
          */
@@ -4761,7 +4767,7 @@ declare namespace LocalJSX {
         "wijzigactie": AccordionSectionWijzigactie;
         "heading": AccordionHeading;
         "handleUrl": string;
-        "status": AccordionSectionState;
+        "status": AccordionSectionStatus;
         "attachmentCount": number;
         "icon": IconAlias;
         "statusDescription": string;
@@ -4786,7 +4792,7 @@ declare namespace LocalJSX {
         "activeHint": string;
     }
     interface DsoAlertAttributes {
-        "status": "success" | "info" | "warning" | "error";
+        "status": AlertStatus;
         "roleAlert": boolean;
         "compact": boolean;
         "closable": boolean;
@@ -4835,7 +4841,7 @@ declare namespace LocalJSX {
         "toggletipPlacement": TooltipPlacement;
     }
     interface DsoBannerAttributes {
-        "status": "success" | "error" | "info" | "warning";
+        "status": BannerStatus;
         "compact": boolean;
         "icon": boolean;
     }
@@ -4893,7 +4899,7 @@ declare namespace LocalJSX {
     interface DsoDropdownMenuAttributes {
         "checkable": boolean;
         "label": string | undefined;
-        "variant": "primary" | "secondary" | "tertiary";
+        "variant": DropdownMenuVariant;
     }
     interface DsoDropdownMenuGroupAttributes {
         "label": string;
@@ -5011,7 +5017,7 @@ declare namespace LocalJSX {
     }
     interface DsoMapControlsAttributes {
         "open": boolean;
-        "disableZoom": "in" | "out" | "both";
+        "disableZoom": MapControlsDisableZoom;
     }
     interface DsoMapLayerAttributes {
         "activatable": boolean;
@@ -5023,7 +5029,7 @@ declare namespace LocalJSX {
         "wijzigactie": Wijzigactie | undefined;
     }
     interface DsoMapMessageAttributes {
-        "variant": "success" | "error" | "instruction" | undefined;
+        "variant": MapMessageVariant | undefined;
     }
     interface DsoMapOverlaysAttributes {
         "group": string;
@@ -5037,7 +5043,7 @@ declare namespace LocalJSX {
     interface DsoModalAttributes {
         "fullscreen": boolean;
         "modalTitle": string;
-        "dialogRole": string | null;
+        "dialogRole": ModalRole | null;
         "returnFocus": false | HTMLElement | undefined;
         "closable": boolean;
     }
@@ -5071,7 +5077,7 @@ declare namespace LocalJSX {
     }
     interface DsoProgressIndicatorAttributes {
         "label": string;
-        "size": "small" | "medium" | "large";
+        "size": ProgressIndicatorSize;
         "block": boolean;
     }
     interface DsoProjectItemAttributes {
@@ -5089,7 +5095,7 @@ declare namespace LocalJSX {
         "required": boolean;
     }
     interface DsoSelectableAttributes {
-        "type": "checkbox" | "radio";
+        "type": SelectableType;
         "identifier": string;
         "name": string;
         "value": string;

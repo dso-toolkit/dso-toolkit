@@ -13,7 +13,6 @@ export const config: Config = {
     port: 45333,
   },
   globalStyle: "src/dso.scss",
-  // Only affects globalStyle output (dist/dso.css); component-level CSS stays minified.
   minifyCss: false,
   extras: {
     addGlobalStyleToComponents: false,
@@ -50,10 +49,6 @@ export const config: Config = {
       type: "dist-custom-elements",
       customElementsExportBehavior: "single-export-module",
       externalRuntime: false,
-      // Copies the root README.md and CHANGELOG.md into the package. A top-level `{ type: "copy", ... }` output
-      // target is silently dropped by Stencil's `validateOutputTargets`. The `dist` output target runs its `copy`
-      // twice in parallel (for dist/dso-toolkit and dist/collection), which fails on Windows with EBUSY. This
-      // `copy` runs once, relative to the package root. `src` is relative to `srcDir` ("src").
       copy: [
         {
           src: "../scripts/custom-elements",
@@ -71,10 +66,6 @@ export const config: Config = {
       minify: false,
       externalRuntime: false,
     },
-    // The OutputTargetDistGlobalStyles type already ships with @stencil/core 4.44.2, but the
-    // *runtime* validation (VALID_CONFIG_OUTPUT_TARGETS) rejected it until patched - see
-    // patches/@stencil__core@4.44.2.patch. Produces dist/dso.css from globalStyle, unminified
-    // and without a sourcemap or an accompanying .min.css (replacing the former gulp build).
     {
       type: "dist-global-styles",
       file: "dist/dso.css",

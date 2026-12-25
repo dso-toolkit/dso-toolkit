@@ -1,9 +1,9 @@
-@use "../../../button";
 @use "../../../../utilities";
 @use "../../../../variables/colors";
 @use "../../../../variables/units";
-
 @use "../../../../functional-components/tooltip";
+
+@use "../../../button";
 
 @include utilities.box-sizing();
 @include tooltip.include($padding-block-inner: 0, $padding-inline-inner: 0, $max-inline-size: 60 * units.$u1);

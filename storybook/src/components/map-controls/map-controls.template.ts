@@ -1,8 +1,9 @@
+import { BaseLayerChangeEvent, OverlayChangeEvent } from "dso-toolkit";
 import { html } from "lit-html";
 
 import { richContentTemplate } from "../rich-content/rich-content.template.js";
 
-import { BaseLayerChangeEvent, MapControls, OverlayChangeEvent } from "./map-controls.models.js";
+import { MapControls } from "./map-controls.models.js";
 
 export function mapControlsTemplate({
   dsoZoomIn,

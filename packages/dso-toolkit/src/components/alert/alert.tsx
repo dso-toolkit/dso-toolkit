@@ -4,7 +4,7 @@ import { clsx } from "clsx";
 import { i18n } from "../../utils/i18n";
 
 import { translations } from "./alert.i18n";
-import { AlertCloseEvent } from "./alert.interfaces";
+import { AlertCloseEvent, AlertStatus } from "./alert.interfaces";
 
 /**
  * @slot - A slot for the main content body of the alert message.
@@ -22,7 +22,7 @@ export class Alert {
    * Set status of alert
    */
   @Prop({ reflect: true })
-  status!: "success" | "info" | "warning" | "error";
+  status!: AlertStatus;
 
   /**
    * Whether or not to show the role attribute with value "alert". To control the tooltip add the `role-alert` attribute.
