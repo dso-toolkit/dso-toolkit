@@ -1,4 +1,4 @@
-import { TabsSwitchEvent } from "dso-toolkit";
+import { DsoTabCustomEvent, TabsSwitchEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Tabs {
@@ -10,5 +10,5 @@ export interface TabsItem {
   label: string;
   href?: string;
   modifier?: "active" | "disabled";
-  dsoTabSwitch?: (e: CustomEvent<TabsSwitchEvent>) => void;
+  dsoTabSwitch?: (e: DsoTabCustomEvent<TabsSwitchEvent>) => void;
 }

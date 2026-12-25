@@ -5,6 +5,8 @@ import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
+import { IconButton } from "./icon-button.models.js";
+
 export interface IconButtonArgs {
   expanded?: boolean;
   variant: IconButtonVariant;
@@ -74,4 +76,8 @@ export function iconButtonArgTypes(icons: string[]): ArgTypes<IconButtonArgs> {
     },
     dsoClick: argTypeAction(),
   };
+}
+
+export function iconButtonArgsMapper(a: IconButtonArgs): IconButton {
+  return { ...a, dsoClick: (e) => a.dsoClick?.(e.detail) };
 }

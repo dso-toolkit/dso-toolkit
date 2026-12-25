@@ -1,4 +1,4 @@
-import { SelectableChangeEvent, SelectableType } from "dso-toolkit";
+import { DsoSelectableCustomEvent, SelectableChangeEvent, SelectableType } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { Info } from "../info/info.models.js";
@@ -17,7 +17,7 @@ export interface Selectable {
   checked?: boolean;
   indeterminate?: boolean;
   disabled?: boolean;
-  dsoChange?: (e: SelectableChangeEvent) => void;
+  dsoChange?: (e: DsoSelectableCustomEvent<SelectableChangeEvent>) => void;
   info?: Info;
   infoCloseLabel?: string;
   slot?: string;

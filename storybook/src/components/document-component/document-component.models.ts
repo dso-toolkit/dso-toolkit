@@ -13,6 +13,7 @@ import {
   DocumentComponentToggleAnnotationEvent,
   DocumentComponentType,
   DocumentComponentWijzigactie,
+  DsoDocumentComponentCustomEvent,
   LabelStatus,
   OzonContentBegripResolver,
   OzonContentUrlResolver,
@@ -26,8 +27,8 @@ export interface DocumentComponent {
   badgeStatus?: BadgeStatus;
   badgeTooltip?: string;
   children?: TemplateResult | string;
-  dsoAnnotationToggle?: (e: CustomEvent<DocumentComponentToggleAnnotationEvent>) => void;
-  dsoOpenToggle?: (e: CustomEvent<DocumentComponentOpenToggleEvent>) => void;
+  dsoAnnotationToggle?: (e: DsoDocumentComponentCustomEvent<DocumentComponentToggleAnnotationEvent>) => void;
+  dsoOpenToggle?: (e: DsoDocumentComponentCustomEvent<DocumentComponentOpenToggleEvent>) => void;
   filtered?: boolean;
   gereserveerd?: DocumentComponentInputType;
   label?: string;
@@ -43,13 +44,13 @@ export interface DocumentComponent {
   wijzigactie?: DocumentComponentWijzigactie;
   annotationsWijzigactie?: DocumentComponentAnnotationsWijzigactie;
   recursiveToggle?: DocumentComponentRecursiveToggleState;
-  dsoRecursiveToggle?: (e: CustomEvent<DocumentComponentRecursiveToggleEvent>) => void;
+  dsoRecursiveToggle?: (e: DsoDocumentComponentCustomEvent<DocumentComponentRecursiveToggleEvent>) => void;
   mark?: DocumentComponentMarkFunction;
   mode: DocumentComponentMode;
   href?: string;
-  dsoMarkItemHighlight?: (e: CustomEvent<DocumentComponentMarkItemHighlightEvent>) => void;
-  dsoTableOfContentsClick?: (e: CustomEvent<DocumentComponentTableOfContentsClickEvent>) => void;
-  dsoOzonContentClick?: (e: CustomEvent<DocumentComponentOzonContentClickEvent>) => void;
+  dsoMarkItemHighlight?: (e: DsoDocumentComponentCustomEvent<DocumentComponentMarkItemHighlightEvent>) => void;
+  dsoTableOfContentsClick?: (e: DsoDocumentComponentCustomEvent<DocumentComponentTableOfContentsClickEvent>) => void;
+  dsoOzonContentClick?: (e: DsoDocumentComponentCustomEvent<DocumentComponentOzonContentClickEvent>) => void;
   ozonContentUrlResolver?: OzonContentUrlResolver;
   ozonContentBegripResolver?: OzonContentBegripResolver;
 }

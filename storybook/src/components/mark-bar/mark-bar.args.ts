@@ -63,6 +63,9 @@ export function markBarArgsMapper(a: MarkBarArgs): MarkBar {
 
   return {
     ...a,
-    dsoInput: (e) => a.dsoInput(e),
+    dsoInput: (e) => a.dsoInput(e.detail),
+    dsoNext: (e) => a.dsoNext(e.detail),
+    dsoPrevious: (e) => a.dsoPrevious(e.detail),
+    dsoClear: (e) => a.dsoClear(e.detail),
   };
 }

@@ -1,6 +1,9 @@
 import {
   BaseLayer,
   BaseLayerChangeEvent,
+  DsoMapBaseLayersCustomEvent,
+  DsoMapControlsCustomEvent,
+  DsoMapOverlaysCustomEvent,
   MapControlsDisableZoom,
   MapControlsToggleEvent,
   Overlay,
@@ -8,13 +11,13 @@ import {
 } from "dso-toolkit";
 
 export interface MapControls {
-  dsoZoomIn?: (e: CustomEvent<MouseEvent>) => void;
-  dsoZoomOut?: (e: CustomEvent<MouseEvent>) => void;
-  dsoToggle?: (e: CustomEvent<MapControlsToggleEvent>) => void;
+  dsoZoomIn?: (e: DsoMapControlsCustomEvent<MouseEvent>) => void;
+  dsoZoomOut?: (e: DsoMapControlsCustomEvent<MouseEvent>) => void;
+  dsoToggle?: (e: DsoMapControlsCustomEvent<MapControlsToggleEvent>) => void;
   open: boolean;
   baseLayers: BaseLayer[];
-  dsoBaseLayerChange?: (e: CustomEvent<BaseLayerChangeEvent>) => void;
+  dsoBaseLayerChange?: (e: DsoMapBaseLayersCustomEvent<BaseLayerChangeEvent>) => void;
   overlays: Overlay[];
-  dsoToggleOverlay?: (e: CustomEvent<OverlayChangeEvent>) => void;
+  dsoToggleOverlay?: (e: DsoMapOverlaysCustomEvent<OverlayChangeEvent>) => void;
   disableZoom?: MapControlsDisableZoom;
 }

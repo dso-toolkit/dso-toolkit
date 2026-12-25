@@ -1,4 +1,3 @@
-import { BaseLayerChangeEvent, OverlayChangeEvent } from "dso-toolkit";
 import { html } from "lit-html";
 
 import { richContentTemplate } from "../rich-content/rich-content.template.js";
@@ -24,14 +23,8 @@ export function mapControlsTemplate({
       .disableZoom=${disableZoom}
       ?open=${open}
     >
-      <dso-map-base-layers
-        .baseLayers=${baseLayers}
-        @dsoBaseLayerChange=${(e: CustomEvent<BaseLayerChangeEvent>) => dsoBaseLayerChange?.(e)}
-      ></dso-map-base-layers>
-      <dso-map-overlays
-        .overlays=${overlays}
-        @dsoToggleOverlay=${(e: CustomEvent<OverlayChangeEvent>) => dsoToggleOverlay?.(e)}
-      ></dso-map-overlays>
+      <dso-map-base-layers .baseLayers=${baseLayers} @dsoBaseLayerChange=${dsoBaseLayerChange}></dso-map-base-layers>
+      <dso-map-overlays .overlays=${overlays} @dsoToggleOverlay=${dsoToggleOverlay}></dso-map-overlays>
       ${richContentTemplate({
         children: html` <p>Dit is een Web Component wat aangesloten kan worden op Leaflet.js of OpenLayers.</p> `,
       })}

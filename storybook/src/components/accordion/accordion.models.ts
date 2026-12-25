@@ -7,6 +7,7 @@ import {
   AccordionSectionToggleClickEvent,
   AccordionSectionWijzigactie,
   AccordionVariant,
+  DsoAccordionSectionCustomEvent,
   IconAlias,
   LabelStatus,
   RenvooiValue,
@@ -37,8 +38,8 @@ export interface AccordionSection {
   activatable?: boolean;
   active?: boolean;
   badge?: Badge;
-  dsoActiveChange?: (e: CustomEvent<AccordionSectionActiveChangeEvent>) => void;
-  dsoToggleClick?: (e: CustomEvent<AccordionSectionToggleClickEvent>) => void;
-  dsoAnimationStart?: (e: CustomEvent<AccordionSectionAnimationStartEvent>) => void;
-  dsoAnimationEnd?: (e: CustomEvent<AccordionSectionAnimationEndEvent>) => void;
+  dsoActiveChange?: (e: DsoAccordionSectionCustomEvent<AccordionSectionActiveChangeEvent>) => void;
+  dsoToggleClick?: (e: DsoAccordionSectionCustomEvent<AccordionSectionToggleClickEvent>) => void;
+  dsoAnimationStart?: (e: DsoAccordionSectionCustomEvent<AccordionSectionAnimationStartEvent>) => void;
+  dsoAnimationEnd?: (e: DsoAccordionSectionCustomEvent<AccordionSectionAnimationEndEvent>) => void;
 }

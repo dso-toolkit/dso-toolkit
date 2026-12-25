@@ -1,4 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { fn } from "storybook/test";
 import { v4 as uuidv4 } from "uuid";
 
 import { SelectableArgs, selectableArgTypes, selectableArgsMapper } from "./selectable.args.js";
@@ -15,6 +16,7 @@ const meta: Meta<SelectableArgs> = {
     type: "radio",
     checked: false,
     disabled: false,
+    dsoChange: fn(),
     id: uuidv4(),
     indeterminate: false,
     infoActive: false,

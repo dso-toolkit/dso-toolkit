@@ -1,7 +1,7 @@
-import { RenvooiMarkFunction, RenvooiValue } from "dso-toolkit";
+import { DsoRenvooiCustomEvent, RenvooiMarkFunction, RenvooiMarkItemHighlightEvent, RenvooiValue } from "dso-toolkit";
 
 export interface Renvooi {
   value: RenvooiValue | RenvooiValue[];
   mark?: RenvooiMarkFunction;
-  dsoRenvooiMarkItemHighlight?: (e: CustomEvent) => void;
+  dsoRenvooiMarkItemHighlight?: (e: DsoRenvooiCustomEvent<RenvooiMarkItemHighlightEvent>) => void;
 }

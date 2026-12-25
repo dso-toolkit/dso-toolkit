@@ -1,11 +1,11 @@
-import { TreeViewItem, TreeViewPointerEvent } from "dso-toolkit";
+import { DsoTreeViewCustomEvent, TreeViewItem, TreeViewPointerEvent } from "dso-toolkit";
 
 export interface TreeView {
   collection: TreeViewItem[];
   /** Emitted when a node is opened */
-  dsoOpenItem: (e: CustomEvent<TreeViewItem[]>) => void;
+  dsoOpenItem: (e: DsoTreeViewCustomEvent<TreeViewItem[]>) => void;
   /** Emitted when a node is closed */
-  dsoCloseItem: (e: CustomEvent<TreeViewItem[]>) => void;
+  dsoCloseItem: (e: DsoTreeViewCustomEvent<TreeViewItem[]>) => void;
   /** Emitted when an item is clicked */
-  dsoClickItem: (e: CustomEvent<TreeViewPointerEvent>) => void;
+  dsoClickItem: (e: DsoTreeViewCustomEvent<TreeViewPointerEvent>) => void;
 }

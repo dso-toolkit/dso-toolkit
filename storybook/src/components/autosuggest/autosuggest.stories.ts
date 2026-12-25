@@ -52,7 +52,7 @@ const autosuggestConnector: AutosuggestConnector = ([
   children: html`<input id="autosuggestInputId" type="text" class="form-control" />`,
   suggestions: null,
   dsoChange(e) {
-    dsoChange(e);
+    dsoChange(e.detail);
 
     if (loadingDelayed) {
       setTimeout(() => {
@@ -70,8 +70,8 @@ const autosuggestConnector: AutosuggestConnector = ([
       processSuggestions(this.suggestions);
     }
   },
-  dsoSelect,
-  dsoSearch,
+  dsoSelect: (e) => dsoSelect(e.detail),
+  dsoSearch: (e) => dsoSearch(e.detail),
   loading,
   loadingLabel,
   loadingDelayed,

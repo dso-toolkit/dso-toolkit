@@ -1,4 +1,4 @@
-import { DropdownMenuItemClickEvent, DropdownMenuVariant } from "dso-toolkit";
+import { DropdownMenuItemClickEvent, DropdownMenuVariant, DsoDropdownMenuItemCustomEvent } from "dso-toolkit";
 
 export interface DropdownMenu {
   label: string;
@@ -15,7 +15,7 @@ export interface DropdownMenuGroup {
 interface DropdownMenuItem {
   label: string;
   checked?: boolean;
-  dsoClick: (e: CustomEvent<DropdownMenuItemClickEvent>) => void;
+  dsoClick: (e: DsoDropdownMenuItemCustomEvent<DropdownMenuItemClickEvent>) => void;
 }
 
 export interface DropdownMenuItemLink extends DropdownMenuItem {

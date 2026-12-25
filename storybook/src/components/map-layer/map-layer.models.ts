@@ -1,10 +1,16 @@
-import { MapLayerActiveChangeEvent, MapLayerObjectActiveChangeEvent, Wijzigactie } from "dso-toolkit";
+import {
+  DsoMapLayerCustomEvent,
+  DsoMapLayerObjectCustomEvent,
+  MapLayerActiveChangeEvent,
+  MapLayerObjectActiveChangeEvent,
+  Wijzigactie,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface MapLayer {
   active?: boolean;
   activatable?: boolean;
-  dsoActiveChange?: (e: CustomEvent<MapLayerActiveChangeEvent>) => void;
+  dsoActiveChange?: (e: DsoMapLayerCustomEvent<MapLayerActiveChangeEvent>) => void;
   nameSlot: TemplateResult | string;
   objects: MapLayerObject[];
   wijzigactie?: Wijzigactie;
@@ -13,9 +19,9 @@ export interface MapLayer {
 
 export interface MapLayerObject {
   name: TemplateResult | string;
-  dsoActiveChange?: (e: CustomEvent<MapLayerObjectActiveChangeEvent>) => void;
-  dsoMouseEnter?: (e: CustomEvent<MouseEvent>) => void;
-  dsoMouseLeave?: (e: CustomEvent<MouseEvent>) => void;
+  dsoActiveChange?: (e: DsoMapLayerObjectCustomEvent<MapLayerObjectActiveChangeEvent>) => void;
+  dsoMouseEnter?: (e: DsoMapLayerObjectCustomEvent<MouseEvent>) => void;
+  dsoMouseLeave?: (e: DsoMapLayerObjectCustomEvent<MouseEvent>) => void;
   symboolCode?: string;
   active?: boolean;
   wijzigactie?: Wijzigactie;

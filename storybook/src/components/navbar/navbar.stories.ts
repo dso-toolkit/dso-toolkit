@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/web-components-vite";
 import { fn } from "storybook/test";
 
 import { iconButtonTemplate } from "../icon-button/icon-button.template.js";
-import { MarkBarArgs, markBarArgsMapper } from "../mark-bar/mark-bar.args.js";
+import { MarkBarArgs, markBarArgs, markBarArgsMapper } from "../mark-bar/mark-bar.args.js";
 import { markBarTemplate } from "../mark-bar/mark-bar.template.js";
 
 import { NavbarArgs, navbarArgTypes, navbarArgs, navbarArgsMapper } from "./navbar.args.js";
@@ -39,7 +39,7 @@ const secondaryArgs: Pick<NavbarArgs, "modifier" | "items"> = {
 };
 const extension = markBarTemplate(
   markBarArgsMapper({
-    ...(meta.args as MarkBarArgs),
+    ...(markBarArgs as MarkBarArgs),
     label: "Zoeken",
     current: 1,
     totalCount: 10,

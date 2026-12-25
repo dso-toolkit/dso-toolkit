@@ -1,10 +1,4 @@
-import {
-  HeaderAuthStatus,
-  HeaderClickEvent,
-  HeaderClickMenuItemEvent,
-  HeaderCompactMode,
-  HeaderMenuItem,
-} from "dso-toolkit";
+import { DsoHeaderCustomEvent, HeaderAuthStatus, HeaderCompactMode, HeaderEvent, HeaderMenuItem } from "dso-toolkit";
 
 export interface Header {
   label?: string;
@@ -22,5 +16,5 @@ export interface Header {
   userProfileUrl?: string;
   userHomeUrl?: string;
   userHomeActive?: boolean;
-  dsoHeaderClick?: (e: CustomEvent<HeaderClickEvent | HeaderClickMenuItemEvent>) => void;
+  dsoHeaderClick?: (e: DsoHeaderCustomEvent<HeaderEvent>) => void;
 }

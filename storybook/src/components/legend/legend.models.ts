@@ -1,7 +1,12 @@
 import {
+  DsoLegendCustomEvent,
+  DsoLegendGroupCustomEvent,
+  DsoLegendItemCustomEvent,
   LegendCloseEvent,
   LegendContentSwitchEvent,
+  LegendGroupModeChangeEvent,
   LegendItemActiveChangeEvent,
+  LegendItemDeleteEvent,
   LegendMode,
   LegendTabItem,
 } from "dso-toolkit";
@@ -10,8 +15,8 @@ import { TemplateResult } from "lit-html";
 export interface Legend {
   content: TemplateResult | string;
   tabItems: LegendTabItem[];
-  dsoContentSwitch?: (e: CustomEvent<LegendContentSwitchEvent>) => void;
-  dsoClose?: (e: CustomEvent<LegendCloseEvent>) => void;
+  dsoContentSwitch?: (e: DsoLegendCustomEvent<LegendContentSwitchEvent>) => void;
+  dsoClose?: (e: DsoLegendCustomEvent<LegendCloseEvent>) => void;
 }
 
 export interface LegendItem {
@@ -19,10 +24,10 @@ export interface LegendItem {
   content?: TemplateResult | string;
   disabled?: boolean;
   disabledMessage?: string;
-  dsoMouseEnter?: (e: CustomEvent<MouseEvent>) => void;
-  dsoMouseLeave?: (e: CustomEvent<MouseEvent>) => void;
-  dsoActiveChange?: (e: CustomEvent<LegendItemActiveChangeEvent>) => void;
-  dsoDelete?: (e: CustomEvent) => void;
+  dsoMouseEnter?: (e: DsoLegendItemCustomEvent<MouseEvent>) => void;
+  dsoMouseLeave?: (e: DsoLegendItemCustomEvent<MouseEvent>) => void;
+  dsoActiveChange?: (e: DsoLegendItemCustomEvent<LegendItemActiveChangeEvent>) => void;
+  dsoDelete?: (e: DsoLegendItemCustomEvent<LegendItemDeleteEvent>) => void;
   active?: boolean;
   activatable?: boolean;
   symbol?: TemplateResult | string;
@@ -33,5 +38,5 @@ export interface LegendGroup {
   heading?: TemplateResult | string;
   options?: TemplateResult | string;
   children?: TemplateResult | string;
-  dsoLegendGroupModeChange?: (e: CustomEvent) => void;
+  dsoLegendGroupModeChange?: (e: DsoLegendGroupCustomEvent<LegendGroupModeChangeEvent>) => void;
 }

@@ -1,4 +1,4 @@
-import { InputRangeChangeEvent } from "dso-toolkit";
+import { DsoInputRangeCustomEvent, InputRangeChangeEvent } from "dso-toolkit";
 
 export interface InputRange {
   min?: number;
@@ -8,5 +8,5 @@ export interface InputRange {
   label?: string;
   unit: string;
   description?: string;
-  dsoChange?: (e: InputRangeChangeEvent) => void;
+  dsoChange?: (e: DsoInputRangeCustomEvent<InputRangeChangeEvent>) => void;
 }

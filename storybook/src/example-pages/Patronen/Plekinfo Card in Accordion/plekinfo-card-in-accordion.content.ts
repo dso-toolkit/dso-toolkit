@@ -1,4 +1,8 @@
-import { AccordionSectionActiveChangeEvent, AccordionSectionToggleClickEvent } from "dso-toolkit";
+import {
+  AccordionSectionActiveChangeEvent,
+  AccordionSectionToggleClickEvent,
+  DsoAccordionSectionCustomEvent,
+} from "dso-toolkit";
 import { html } from "lit-html";
 
 import { AccordionSection } from "../../../components/accordion/accordion.models.js";
@@ -11,13 +15,13 @@ function isAccordionSection(target: EventTarget | null): target is HTMLDsoAccord
   return target instanceof HTMLElement && target.localName === "dso-accordion-section";
 }
 
-function dsoToggleClick(event: CustomEvent<AccordionSectionToggleClickEvent>) {
+function dsoToggleClick(event: DsoAccordionSectionCustomEvent<AccordionSectionToggleClickEvent>) {
   if (isAccordionSection(event.target)) {
     event.target.open = event.detail.open;
   }
 }
 
-function dsoActiveChange(event: CustomEvent<AccordionSectionActiveChangeEvent>) {
+function dsoActiveChange(event: DsoAccordionSectionCustomEvent<AccordionSectionActiveChangeEvent>) {
   if (isAccordionSection(event.target)) {
     event.target.active = event.detail.next;
   }

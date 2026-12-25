@@ -69,7 +69,7 @@ export const ResponsiveElement: ResponsiveElementStory = {
               (col) =>
                 html`<div class=${col}>
                   ${responsiveElementTemplate({
-                    dsoSizeChange: args.dsoSizeChange,
+                    dsoSizeChange: (e) => args.dsoSizeChange(e.detail),
                     children: html`
                       <div class="demo-small">
                         <p><strong>small</strong></p>

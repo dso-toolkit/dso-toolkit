@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/web-components-vite";
 
 import icons from "../../../assets/icons.json";
 
-import { IconButtonArgs, iconButtonArgTypes, iconButtonArgs } from "./icon-button.args.js";
+import { IconButtonArgs, iconButtonArgTypes, iconButtonArgs, iconButtonArgsMapper } from "./icon-button.args.js";
 import { iconButtonTemplate } from "./icon-button.template.js";
 
 type IconButtonStory = StoryObj<IconButtonArgs>;
@@ -10,7 +10,7 @@ type IconButtonStory = StoryObj<IconButtonArgs>;
 const meta: Meta<IconButtonArgs> = {
   title: "Core/Icon Button",
   args: iconButtonArgs,
-  render: (args) => iconButtonTemplate(args),
+  render: (args) => iconButtonTemplate(iconButtonArgsMapper(args)),
 };
 
 export default meta;

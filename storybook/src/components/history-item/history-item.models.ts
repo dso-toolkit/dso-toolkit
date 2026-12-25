@@ -1,4 +1,4 @@
-import { HistoryItemClickEvent, HistoryItemType } from "dso-toolkit";
+import { DsoHistoryItemCustomEvent, HistoryItemClickEvent, HistoryItemType } from "dso-toolkit";
 
 export interface HistoryItem {
   date: string;
@@ -9,5 +9,5 @@ export interface HistoryItem {
   type: HistoryItemType;
   warning?: string;
   current?: boolean;
-  dsoClick?: (e: CustomEvent<HistoryItemClickEvent>) => void;
+  dsoClick?: (e: DsoHistoryItemCustomEvent<HistoryItemClickEvent>) => void;
 }

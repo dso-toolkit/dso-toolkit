@@ -2,6 +2,11 @@ import {
   AnnotationActiveChangeEvent,
   AnnotationKaartClickEvent,
   AnnotationWijzigactie,
+  DsoAnnotationActiviteitCustomEvent,
+  DsoAnnotationGebiedsaanwijzingCustomEvent,
+  DsoAnnotationKaartCustomEvent,
+  DsoAnnotationLocatieCustomEvent,
+  DsoAnnotationOmgevingsnormwaardeCustomEvent,
   RenvooiValue,
 } from "dso-toolkit";
 
@@ -37,15 +42,15 @@ interface AnnotationBase {
    * Een optioneel label in het meta slot, bijvoorbeeld om aan te geven dat de locatie van de annotatie gewijzigd is.
    */
   meta?: Label;
-
-  /**
-   * Een optionele event listener voor wijzigingen aan de status van de annotatie.
-   */
-  dsoActiveChange?(event: AnnotationActiveChangeEvent): void;
 }
 
 export interface AnnotationActiviteit extends AnnotationBase {
   type: "activiteit";
+
+  /**
+   * Een optionele event listener voor wijzigingen aan de status van de annotatie.
+   */
+  dsoActiveChange?: (e: DsoAnnotationActiviteitCustomEvent<AnnotationActiveChangeEvent>) => void;
 
   /**
    * De naam van de activiteit.
@@ -72,6 +77,11 @@ export interface AnnotationGebiedsaanwijzing extends AnnotationBase {
   type: "gebiedsaanwijzing";
 
   /**
+   * Een optionele event listener voor wijzigingen aan de status van de annotatie.
+   */
+  dsoActiveChange?: (e: DsoAnnotationGebiedsaanwijzingCustomEvent<AnnotationActiveChangeEvent>) => void;
+
+  /**
    * De naam van de gebiedsaanwijzing.
    */
   naam: RenvooiValue | string;
@@ -79,6 +89,11 @@ export interface AnnotationGebiedsaanwijzing extends AnnotationBase {
 
 export interface AnnotationOmgevingsnormwaarde extends AnnotationBase {
   type: "omgevingsnormwaarde";
+
+  /**
+   * Een optionele event listener voor wijzigingen aan de status van de annotatie.
+   */
+  dsoActiveChange?: (e: DsoAnnotationOmgevingsnormwaardeCustomEvent<AnnotationActiveChangeEvent>) => void;
 
   /**
    * De naam van de omgevingsnorm of omgevingswaarde.
@@ -105,6 +120,11 @@ export interface AnnotationLocatie extends AnnotationBase {
   type: "locatie";
 
   /**
+   * Een optionele event listener voor wijzigingen aan de status van de annotatie.
+   */
+  dsoActiveChange?: (e: DsoAnnotationLocatieCustomEvent<AnnotationActiveChangeEvent>) => void;
+
+  /**
    * De noemer van de locatie.
    */
   locatieNoemer: RenvooiValue | string;
@@ -126,5 +146,5 @@ export interface AnnotationKaart extends Pick<AnnotationBase, "wijzigactie"> {
   /**
    * Event als de gebruiker de kaartnaam selecteert.
    */
-  dsoClick(event: AnnotationKaartClickEvent): void;
+  dsoClick: (e: DsoAnnotationKaartCustomEvent<AnnotationKaartClickEvent>) => void;
 }

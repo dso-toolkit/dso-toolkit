@@ -129,9 +129,10 @@ export function selectableArgsMapper(
 ): Selectable {
   return {
     ...a,
+    dsoChange: (e) => a.dsoChange(e.detail),
     info: infoRichContent
       ? {
-          dsoClose: (e) => a.infoClosed(e),
+          dsoClose: (e) => a.infoClosed(e.detail),
           content: infoRichContent,
           active: a.infoActive,
           fixed: a.infoFixed,
