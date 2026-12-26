@@ -1,9 +1,7 @@
 @use "../../variables/units";
 @use "../../styles/shared/mixins/utilities.mixins";
 
-@use "../grid/grid.variables" as grid-variables;
 @use "../button/button";
-@use "../rich-content";
 @use "../table";
 
 :host {

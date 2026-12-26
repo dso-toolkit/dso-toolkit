@@ -1,9 +1,5 @@
-@use "../../variables/units";
 @use "../../variables/colors";
-@use "../../variables/zindex";
 @use "../form-control";
-
-@use "date-picker.variables" as date-picker-variables;
 
 :host {
   display: block;
