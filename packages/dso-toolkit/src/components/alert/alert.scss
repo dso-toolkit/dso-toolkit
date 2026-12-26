@@ -4,7 +4,7 @@
 @use "../../variables/typography";
 @use "../../variables/units";
 
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 
 @use "alert.variables" as alert-variables;
 

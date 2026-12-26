@@ -1,5 +1,4 @@
 @use "styles/global/toolkit-version";
-@use "styles/shared/di";
 
 // Global
 @use "styles/global/font-faces";
@@ -65,8 +64,5 @@
 @use "components/viewer-grid/viewer-grid.global";
 
 // Very global and generic styling
-@use "styles/shared/mixins/utilities.mixins" as utilities-mixins;
-
-@include di.inline-icons();
-
-@include utilities-mixins.box-sizing();
+@use "styles/global/icons";
+@use "styles/global/box-sizing";

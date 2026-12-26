@@ -7,7 +7,7 @@
 
 @use "../form-control";
 
-@use "search-bar.variables" as css-search-bar-variables;
+@use "search-bar.variables" as search-bar-variables;
 
 .dso-search-bar {
   display: flex;
@@ -20,14 +20,14 @@
     .dso-search-icon {
       inset-block-end: units.$u1;
       font-size: 0;
-      block-size: css-search-bar-variables.$block-size;
+      block-size: search-bar-variables.$block-size;
       inset-inline-start: 0;
-      line-height: css-search-bar-variables.$block-size;
+      line-height: search-bar-variables.$block-size;
       padding: units.$u1;
       position: absolute;
       text-align: center;
       inset-block-start: 0;
-      inline-size: css-search-bar-variables.$block-size;
+      inline-size: search-bar-variables.$block-size;
       z-index: zindex.$searchbar-icon;
 
       &::before {
@@ -40,7 +40,7 @@
 
       + input,
       + dso-autosuggest > input {
-        padding-inline-start: css-search-bar-variables.$block-size;
+        padding-inline-start: search-bar-variables.$block-size;
       }
     }
 
@@ -54,10 +54,10 @@
       box-shadow: none;
       display: block;
       font-size: typography.$font-size-base;
-      block-size: css-search-bar-variables.$block-size;
-      line-height: css-search-bar-variables.$block-size;
+      block-size: search-bar-variables.$block-size;
+      line-height: search-bar-variables.$block-size;
       padding-block: 6px;
-      padding-inline: units.$u1 css-search-bar-variables.$block-size;
+      padding-inline: units.$u1 search-bar-variables.$block-size;
       transition:
         border-color ease-in-out 0.15s,
         box-shadow ease-in-out 0.15s;
@@ -80,13 +80,13 @@
       box-shadow: none;
       color: colors.$grasgroen;
       font-size: 0;
-      block-size: css-search-bar-variables.$block-size;
+      block-size: search-bar-variables.$block-size;
       padding: units.$u1;
       position: absolute;
       inset-inline-end: 0;
       text-align: center;
       inset-block-start: 0;
-      inline-size: css-search-bar-variables.$block-size;
+      inline-size: search-bar-variables.$block-size;
 
       &::before {
         @include di.base("cross", "grasgroen");
@@ -103,12 +103,12 @@
       inline-size: 100%;
 
       + .dso-search-icon {
-        inset-block-start: css-search-bar-variables.$icon-block-start;
+        inset-block-start: search-bar-variables.$icon-block-start;
 
         + input,
         + dso-autosuggest {
           + button {
-            inset-block-start: css-search-bar-variables.$icon-block-start;
+            inset-block-start: search-bar-variables.$icon-block-start;
           }
         }
       }
@@ -116,7 +116,7 @@
       + input,
       + dso-autosuggest {
         + button {
-          inset-block-start: css-search-bar-variables.$icon-block-start;
+          inset-block-start: search-bar-variables.$icon-block-start;
         }
       }
 
@@ -145,8 +145,8 @@
 
   .dso-search-bar-input + button {
     align-self: flex-end;
-    block-size: css-search-bar-variables.$block-size;
-    line-height: calc(css-search-bar-variables.$block-size - 2px);
+    block-size: search-bar-variables.$block-size;
+    line-height: calc(search-bar-variables.$block-size - 2px);
     margin-block: 0;
     margin-inline: units.$u1 0;
     min-inline-size: initial;
@@ -162,11 +162,10 @@
   }
 
   &.dso-invalid .dso-search-bar-input input {
-    border-color: css-search-bar-variables.$invalid-input-border-color;
+    border-color: search-bar-variables.$invalid-input-border-color;
 
     &:focus {
-      box-shadow: inset 0 0 0 css-search-bar-variables.$focus-border-width
-        css-search-bar-variables.$invalid-input-border-color;
+      box-shadow: inset 0 0 0 search-bar-variables.$focus-border-width search-bar-variables.$invalid-input-border-color;
     }
   }
 }

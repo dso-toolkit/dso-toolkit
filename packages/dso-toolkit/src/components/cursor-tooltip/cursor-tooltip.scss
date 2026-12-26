@@ -2,7 +2,7 @@
 @use "../../variables/units";
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/typography";
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 
 @include utilities.box-sizing();
 

@@ -7,11 +7,11 @@
 @use "../list";
 @use "../step-counter";
 
-@use "list.variables" as css-list-variables;
+@use "list.variables" as list-variables;
 
 .list-group-item {
-  background-color: css-list-variables.$group-background-color;
-  border: 1px solid css-list-variables.$group-border-color;
+  background-color: list-variables.$group-background-color;
+  border: 1px solid list-variables.$group-border-color;
   display: block;
   margin-block-end: -1px;
   padding-block: 10px;
@@ -19,13 +19,13 @@
   position: relative;
 
   &:first-child {
-    border-start-start-radius: css-list-variables.$group-border-radius;
-    border-start-end-radius: css-list-variables.$group-border-radius;
+    border-start-start-radius: list-variables.$group-border-radius;
+    border-start-end-radius: list-variables.$group-border-radius;
   }
 
   &:last-child {
-    border-end-start-radius: css-list-variables.$group-border-radius;
-    border-end-end-radius: css-list-variables.$group-border-radius;
+    border-end-start-radius: list-variables.$group-border-radius;
+    border-end-end-radius: list-variables.$group-border-radius;
     margin-block-end: 0;
   }
 }

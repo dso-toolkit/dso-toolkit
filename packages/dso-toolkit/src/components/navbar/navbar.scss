@@ -3,14 +3,14 @@
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 
-@use "navbar.mixins" as navbar;
+@use "navbar.mixins" as navbar-mixins;
 
-@include navbar.root();
+@include navbar-mixins.root();
 
 .dso-navbar {
   &.dso-navbar-with-actions {
     @media screen and (min-width: media-query-breakpoints.$screen-md-min) {
-      @include navbar.nav-border-with-actions();
+      @include navbar-mixins.nav-border-with-actions();
 
       > .dso-navbar-header {
         display: none;
@@ -21,7 +21,7 @@
       @media (min-width: media-query-breakpoints.$screen-sm-min) {
         &.dso-open,
         &:has(> .dso-nav-sub) {
-          @include navbar.nav-border-with-actions();
+          @include navbar-mixins.nav-border-with-actions();
         }
       }
 
@@ -157,7 +157,7 @@
 
 .dso-nav {
   @media screen and (min-width: media-query-breakpoints.$screen-sm-min) {
-    @include navbar.nav-border();
+    @include navbar-mixins.nav-border();
   }
 
   &.dso-nav-main {

@@ -4,7 +4,7 @@
 @use "../../variables/typography";
 @use "../../variables/zindex";
 
-@use "autosuggest.variables" as core-autosuggest-variables;
+@use "autosuggest.variables" as autosuggest-variables;
 
 :host {
   display: block;
@@ -17,7 +17,7 @@
   inset-block-start: 100%;
   block-size: auto;
   max-block-size: var(--_dso-autosuggest-max-block-size);
-  min-block-size: core-autosuggest-variables.$listbox-min-block-size;
+  min-block-size: autosuggest-variables.$listbox-min-block-size;
   overflow-block: auto;
   position: absolute;
   z-index: zindex.$autosuggest;
@@ -26,10 +26,10 @@
 .listbox,
 .autosuggest-progress-box {
   background-clip: padding-box;
-  background-color: core-autosuggest-variables.$background-color;
-  border: core-autosuggest-variables.$listbox-border-width solid core-autosuggest-variables.$border-color;
+  background-color: autosuggest-variables.$background-color;
+  border: autosuggest-variables.$listbox-border-width solid autosuggest-variables.$border-color;
   border-radius: scaffolding.$border-radius-base;
-  box-shadow: core-autosuggest-variables.$box-shadow;
+  box-shadow: autosuggest-variables.$box-shadow;
   list-style-type: none;
   margin-block: 0;
 }
@@ -40,7 +40,7 @@
 }
 
 .listbox {
-  padding-block: core-autosuggest-variables.$listbox-padding-block;
+  padding-block: autosuggest-variables.$listbox-padding-block;
   padding-inline: 0;
 
   .group:not(:first-child) {
@@ -53,12 +53,12 @@
   .group-label {
     color: colors.$bosgroen;
     font-weight: 700;
-    padding-block: core-autosuggest-variables.$list-item-padding-block;
+    padding-block: autosuggest-variables.$list-item-padding-block;
     margin-inline: units.$u2;
   }
 
   .option {
-    padding-block: core-autosuggest-variables.$list-item-padding-block;
+    padding-block: autosuggest-variables.$list-item-padding-block;
     padding-inline: units.$u2;
 
     .suggestion-row {

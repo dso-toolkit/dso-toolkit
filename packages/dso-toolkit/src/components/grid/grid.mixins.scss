@@ -3,7 +3,7 @@
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/media-query-breakpoints";
 
-@use "grid.variables" as css-grid-variables;
+@use "grid.variables" as grid-variables;
 
 @mixin full-width-row($gutter: 0) {
   margin-inline-start: calc(50% - 50vi);
@@ -18,7 +18,7 @@
   }
 }
 
-@mixin column-base($gutter: css-grid-variables.$grid-gutter-width) {
+@mixin column-base($gutter: grid-variables.$grid-gutter-width) {
   position: relative;
   min-block-size: 1px; // Prevent columns from collapsing when empty
   padding-inline-end: math.floor($gutter * 0.5);
@@ -28,11 +28,11 @@
 }
 
 @mixin column-width($index) {
-  inline-size: math.percentage(math.div($index, css-grid-variables.$grid-columns));
+  inline-size: math.percentage(math.div($index, grid-variables.$grid-columns));
 }
 
 @mixin make-grid-columns($i: 1, $list: ".col-xs-#{$i}, .col-sm-#{$i}, .col-md-#{$i}, .col-lg-#{$i}") {
-  @for $i from (1 + 1) through css-grid-variables.$grid-columns {
+  @for $i from (1 + 1) through grid-variables.$grid-columns {
     $list: "#{$list}, .col-xs-#{$i}, .col-sm-#{$i}, .col-md-#{$i}, .col-lg-#{$i}";
   }
 
@@ -62,7 +62,7 @@
 
   @if ($type == push) and ($index > 0) {
     @include _grid-column(".col-#{$class}-push-#{$index}", $breakpoint) {
-      inset-inline-start: math.percentage(math.div($index, css-grid-variables.$grid-columns));
+      inset-inline-start: math.percentage(math.div($index, grid-variables.$grid-columns));
     }
   }
 
@@ -74,7 +74,7 @@
 
   @if ($type == pull) and ($index > 0) {
     @include _grid-column(".col-#{$class}-pull-#{$index}", $breakpoint) {
-      inset-inline-end: math.percentage(math.div($index, css-grid-variables.$grid-columns));
+      inset-inline-end: math.percentage(math.div($index, grid-variables.$grid-columns));
     }
   }
 
@@ -86,7 +86,7 @@
 
   @if ($type == offset) {
     @include _grid-column(".col-#{$class}-offset-#{$index}", $breakpoint) {
-      margin-inline-start: math.percentage(math.div($index, css-grid-variables.$grid-columns));
+      margin-inline-start: math.percentage(math.div($index, grid-variables.$grid-columns));
     }
   }
 }
@@ -99,11 +99,11 @@
 
 @mixin make-grid($class, $breakpoint: null) {
   @each $type in width, pull, push, offset {
-    @include loop-grid-columns(css-grid-variables.$grid-columns, $class, $type, $breakpoint);
+    @include loop-grid-columns(grid-variables.$grid-columns, $class, $type, $breakpoint);
   }
 }
 
-@mixin container-fixed($gutter: css-grid-variables.$grid-gutter-width) {
+@mixin container-fixed($gutter: grid-variables.$grid-gutter-width) {
   padding-inline-end: math.ceil($gutter * 0.5);
   padding-inline-start: math.floor($gutter * 0.5);
   margin-inline-end: auto;
@@ -112,7 +112,7 @@
   @include utilities.clearfix();
 }
 
-@mixin make-row($gutter: css-grid-variables.$grid-gutter-width) {
+@mixin make-row($gutter: grid-variables.$grid-gutter-width) {
   margin-inline-end: math.floor(math.div($gutter, -2));
   margin-inline-start: math.ceil(math.div($gutter, -2));
 
@@ -120,7 +120,7 @@
 }
 
 // Generate the small columns
-@mixin make-sm-column($columns, $gutter: css-grid-variables.$grid-gutter-width) {
+@mixin make-sm-column($columns, $gutter: grid-variables.$grid-gutter-width) {
   position: relative;
   min-block-size: 1px;
   padding-inline-end: ($gutter * 0.5);
@@ -128,6 +128,6 @@
 
   @media (min-width: media-query-breakpoints.$screen-sm-min) {
     float: inline-start;
-    inline-size: math.percentage(math.div($columns, css-grid-variables.$grid-columns));
+    inline-size: math.percentage(math.div($columns, grid-variables.$grid-columns));
   }
 }

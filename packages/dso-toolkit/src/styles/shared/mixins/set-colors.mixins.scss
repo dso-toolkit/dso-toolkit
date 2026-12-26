@@ -6,7 +6,7 @@
 @use "../di";
 @use "../../../components/link/link.variables" as link-variables;
 
-@use "../functions/contrast-color.functions" as contrast-color-functions;
+@use "../functions/contrast-color.functions";
 
 @function _link-palette($background-color, $is-dark-contrast) {
   $preferred: link-variables.$link-on-light;
@@ -17,7 +17,7 @@
     $fallback: link-variables.$link-on-light;
   }
 
-  @if contrast-color-functions.contrast-ratio(map.get($preferred, "color"), $background-color) >= 4.5 {
+  @if contrast-color.contrast-ratio(map.get($preferred, "color"), $background-color) >= 4.5 {
     @return $preferred;
   }
 
@@ -44,7 +44,7 @@
     $link-icon-color: map.get($palette, "icon-color");
     $visited: map.get($palette, "visited-color");
 
-    @if contrast-color-functions.contrast-ratio($visited, $background-color) < 4.5 {
+    @if contrast-color.contrast-ratio($visited, $background-color) < 4.5 {
       $visited: $default;
     }
   }
@@ -87,8 +87,8 @@
 
 @mixin apply($background-color, $self) {
   // run contrast-color function to determine WCAG-compliant text color
-  $contrast-color: contrast-color-functions.apply($background-color);
-  $is-white-bg: contrast-color-functions.is-white($background-color);
+  $contrast-color: contrast-color.apply($background-color);
+  $is-white-bg: contrast-color.is-white($background-color);
   $is-dark-contrast: $contrast-color == colors.$contrast-dark;
 
   $icon-color: "wit";

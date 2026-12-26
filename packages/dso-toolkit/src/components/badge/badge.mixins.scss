@@ -1,4 +1,4 @@
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 
 @mixin variant($background-color, $border-color: $background-color) {
   @include set-colors.apply($background-color, "badge");

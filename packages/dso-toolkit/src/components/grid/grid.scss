@@ -2,8 +2,8 @@
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 
-@use "grid.mixins" as css-grid-mixins;
-@use "grid.variables" as css-grid-variables;
+@use "grid.mixins" as grid-mixins;
+@use "grid.variables" as grid-variables;
 
 main,
 form {
@@ -35,27 +35,27 @@ form {
 }
 
 .container {
-  @include css-grid-mixins.container-fixed();
+  @include grid-mixins.container-fixed();
 
   @media (min-width: media-query-breakpoints.$screen-sm-min) {
-    inline-size: css-grid-variables.$container-sm;
+    inline-size: grid-variables.$container-sm;
   }
 
   @media (min-width: media-query-breakpoints.$screen-md-min) {
-    inline-size: css-grid-variables.$container-md;
+    inline-size: grid-variables.$container-md;
   }
 
   @media (min-width: media-query-breakpoints.$screen-lg-min) {
-    inline-size: css-grid-variables.$container-lg;
+    inline-size: grid-variables.$container-lg;
   }
 }
 
 .container-fluid {
-  @include css-grid-mixins.container-fixed();
+  @include grid-mixins.container-fixed();
 }
 
 .row {
-  @include css-grid-mixins.make-row();
+  @include grid-mixins.make-row();
 
   &:is(ol) {
     padding-inline-start: 0;
@@ -88,9 +88,9 @@ form {
   }
 
   &.dso-featured {
-    @include css-grid-mixins.full-width-row(css-grid-variables.$grid-gutter-width);
+    @include grid-mixins.full-width-row(grid-variables.$grid-gutter-width);
 
-    background-color: css-grid-variables.$featured-background-color;
+    background-color: grid-variables.$featured-background-color;
     color: colors.$zwart;
   }
 }
@@ -113,9 +113,9 @@ dso-hero-image + .row {
   }
 }
 
-@include css-grid-mixins.make-grid-columns();
+@include grid-mixins.make-grid-columns();
 
-@include css-grid-mixins.make-grid(xs);
-@include css-grid-mixins.make-grid(sm, media-query-breakpoints.$screen-sm-min);
-@include css-grid-mixins.make-grid(md, media-query-breakpoints.$screen-md-min);
-@include css-grid-mixins.make-grid(lg, media-query-breakpoints.$screen-lg-min);
+@include grid-mixins.make-grid(xs);
+@include grid-mixins.make-grid(sm, media-query-breakpoints.$screen-sm-min);
+@include grid-mixins.make-grid(md, media-query-breakpoints.$screen-md-min);
+@include grid-mixins.make-grid(lg, media-query-breakpoints.$screen-lg-min);

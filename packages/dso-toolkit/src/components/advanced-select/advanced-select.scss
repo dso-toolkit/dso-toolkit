@@ -4,9 +4,9 @@
 @use "../../variables/units";
 @use "../../variables/zindex";
 
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 
-@use "advanced-select.variables" as advanced-select;
+@use "advanced-select.variables" as advanced-select-variables;
 
 :host {
   display: block;
@@ -39,10 +39,10 @@
   justify-content: flex-start;
   align-items: center;
   padding: 0;
-  border: 1px solid advanced-select.$border-color;
-  border-radius: advanced-select.$border-radius;
+  border: 1px solid advanced-select-variables.$border-color;
+  border-radius: advanced-select-variables.$border-radius;
   cursor: pointer;
-  background-color: advanced-select.$bg-color;
+  background-color: advanced-select-variables.$bg-color;
   text-align: start;
   line-height: inherit;
   font-family: inherit;
@@ -50,11 +50,11 @@
   letter-spacing: inherit;
 
   &.open {
-    border-radius: advanced-select.$border-radius advanced-select.$border-radius 0 0;
+    border-radius: advanced-select-variables.$border-radius advanced-select-variables.$border-radius 0 0;
   }
 
   dso-icon {
-    color: advanced-select.$icon-color;
+    color: advanced-select-variables.$icon-color;
   }
 }
 
@@ -64,23 +64,23 @@
   }
 
   line-height: 1.5;
-  padding-block: advanced-select.$active-option-block-padding;
-  padding-inline: advanced-select.$active-option-inline-padding;
+  padding-block: advanced-select-variables.$active-option-block-padding;
+  padding-inline: advanced-select-variables.$active-option-inline-padding;
 
   dso-label {
-    margin-inline-end: advanced-select.$inline-padding * 0.5;
+    margin-inline-end: advanced-select-variables.$inline-padding * 0.5;
   }
 }
 
 .active-option-aside {
-  padding-inline: advanced-select.$active-option-inline-padding;
+  padding-inline: advanced-select-variables.$active-option-inline-padding;
   margin-inline-start: auto;
 }
 
 .badges {
   display: flex;
   justify-content: space-between;
-  gap: advanced-select.$block-padding;
+  gap: advanced-select-variables.$block-padding;
   padding-block-start: units.$u1;
   padding-inline-start: units.$u1;
 
@@ -105,9 +105,9 @@
   margin: 0;
   padding: 0;
   overflow-block: auto;
-  background-color: advanced-select.$bg-color;
-  border: 1px solid advanced-select.$border-color;
-  border-radius: 0 0 advanced-select.$border-radius advanced-select.$border-radius;
+  background-color: advanced-select-variables.$bg-color;
+  border: 1px solid advanced-select-variables.$border-color;
+  border-radius: 0 0 advanced-select-variables.$border-radius advanced-select-variables.$border-radius;
 
   li {
     &::marker {
@@ -126,19 +126,19 @@
 
 .group-label {
   margin: 0;
-  padding-block: advanced-select.$block-padding;
-  padding-inline: advanced-select.$inline-padding;
-  color: advanced-select.$group-label-color;
-  font-size: advanced-select.$group-label-font-size;
+  padding-block: advanced-select-variables.$block-padding;
+  padding-inline: advanced-select-variables.$inline-padding;
+  color: advanced-select-variables.$group-label-color;
+  font-size: advanced-select-variables.$group-label-font-size;
   font-weight: 600;
 }
 
 .group-link {
   display: block;
-  padding-block: advanced-select.$group-link-block-padding;
-  padding-inline: advanced-select.$group-link-inline-padding;
+  padding-block: advanced-select-variables.$group-link-block-padding;
+  padding-inline: advanced-select-variables.$group-link-inline-padding;
   text-align: end;
-  color: advanced-select.$group-link-color;
+  color: advanced-select-variables.$group-link-color;
   text-decoration: none;
 
   &:hover,
@@ -147,32 +147,32 @@
   }
 
   dso-icon {
-    color: advanced-select.$redirect-icon-color;
+    color: advanced-select-variables.$redirect-icon-color;
   }
 }
 
 .group-info .option-label::before {
-  @include set-colors.apply(advanced-select.$info-variant-color, "advanced-select");
+  @include set-colors.apply(advanced-select-variables.$info-variant-color, "advanced-select");
 }
 
 .group-primary .option-label::before {
-  @include set-colors.apply(advanced-select.$primary-variant-color, "advanced-select");
+  @include set-colors.apply(advanced-select-variables.$primary-variant-color, "advanced-select");
 }
 
 .group-success .option-label::before {
-  @include set-colors.apply(advanced-select.$success-variant-color, "advanced-select");
+  @include set-colors.apply(advanced-select-variables.$success-variant-color, "advanced-select");
 }
 
 .group-warning .option-label::before {
-  @include set-colors.apply(advanced-select.$warning-variant-color, "advanced-select");
+  @include set-colors.apply(advanced-select-variables.$warning-variant-color, "advanced-select");
 }
 
 .group-error .option-label::before {
-  @include set-colors.apply(advanced-select.$error-variant-color, "advanced-select");
+  @include set-colors.apply(advanced-select-variables.$error-variant-color, "advanced-select");
 }
 
 .group-attention .option-label::before {
-  @include set-colors.apply(advanced-select.$attention-variant-color, "advanced-select");
+  @include set-colors.apply(advanced-select-variables.$attention-variant-color, "advanced-select");
 }
 
 .options {
@@ -185,8 +185,8 @@
   align-items: flex-start;
   gap: units.$u1;
   inline-size: 100%;
-  padding-block: advanced-select.$block-padding * 2;
-  padding-inline: advanced-select.$inline-padding;
+  padding-block: advanced-select-variables.$block-padding * 2;
+  padding-inline: advanced-select-variables.$inline-padding;
   cursor: pointer;
   line-height: inherit;
   font-family: inherit;
@@ -194,7 +194,7 @@
   letter-spacing: inherit;
   border: none;
   text-align: start;
-  background-color: advanced-select.$bg-color;
+  background-color: advanced-select-variables.$bg-color;
 
   dso-icon {
     flex-shrink: 0;
@@ -204,11 +204,11 @@
     &,
     &:hover,
     &:focus {
-      background-color: advanced-select.$option-active-bg-color;
+      background-color: advanced-select-variables.$option-active-bg-color;
 
       .option-label,
       dso-icon {
-        color: advanced-select.$option-active-color;
+        color: advanced-select-variables.$option-active-color;
         font-weight: 600;
       }
     }
@@ -216,25 +216,25 @@
 
   &:hover,
   &:focus {
-    background-color: advanced-select.$option-hover-bg-color;
+    background-color: advanced-select-variables.$option-hover-bg-color;
   }
 }
 
 .option-label {
   position: relative;
-  color: advanced-select.$option-color;
+  color: advanced-select-variables.$option-color;
 }
 
 .option-hint {
   padding-inline-start: 5px;
-  color: advanced-select.$option-active-color;
+  color: advanced-select-variables.$option-active-color;
   font-weight: 600;
 }
 
 .placeholder {
   margin: 0;
-  padding-block: advanced-select.$block-padding * 2;
-  padding-inline: advanced-select.$inline-padding;
-  color: advanced-select.$option-placeholder-color;
+  padding-block: advanced-select-variables.$block-padding * 2;
+  padding-inline: advanced-select-variables.$inline-padding;
+  color: advanced-select-variables.$option-placeholder-color;
   font-style: italic;
 }

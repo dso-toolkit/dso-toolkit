@@ -1,10 +1,10 @@
 @use "../../../styles/shared/mixins/utilities.mixins";
 @use "../../../variables/units";
-@use "../../../styles/shared/mixins/symbol.mixins" as symbol-mixins;
+@use "../../../styles/shared/mixins/symbol.mixins";
 
 @use "../../insert/insert";
 @use "../../delete/delete";
-@use "../../delete" as delete-mixins;
+@use "../../delete/delete.mixins" as delete-mixins;
 
 @use "plekinfo-card-item.variables" as plekinfo-card-item-variables;
 
@@ -23,7 +23,7 @@
   padding-inline: units.$u1;
 
   ::slotted([slot="symbol"]) {
-    @include symbol-mixins.symbolContainer(
+    @include symbol.symbolContainer(
       plekinfo-card-item-variables.$symbol-block-size,
       plekinfo-card-item-variables.$symbol-inline-size,
       $important: true
