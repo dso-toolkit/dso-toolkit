@@ -50,6 +50,45 @@ Als de conversatie is afgerond is het uiteindelijk de reviewer die de conversati
 
 We introduceren geen nieuwe HTML/CSS componenten meer omdat deze een groot koppelvlak hebben. Onderhoud verrichten we nog wel. We kiezen voor Web componenten omdat deze duurzamer zijn en er een duidelijke abstractie tussen koppelvlak en implementatie is. Het koppelvlak van een HTML/CSS component is voor een groot deel ook de implementatie. De enige beweegruimte die we als maintainers hebben is de CSS. Daarnaast kan je met een Web Component ook gedrag meeleveren, d.m.v scripting, i.p.v. documenteren.
 
+## Sass modules
+
+Bij `@use` volgt de namespace altijd uit het bestand dat je laadt:
+
+- Variables, mixins en functions van een component krijgen de volledige naam: `<naam>-variables`, `<naam>-mixins` of
+  `<naam>-functions`. Bij een subcomponent is dat de naam van het subcomponent.
+- Al het andere krijgt de naam die Sass zelf kiest, zonder `as`. Sass negeert daarbij alles vanaf de eerste punt:
+  `set-colors.mixins` heet `set-colors`.
+- Van buiten een component laad je alleen bestanden van dat component zelf, niet van een subcomponent.
+
+```scss
+/* ✅ Variables van een component en van een subcomponent, binnen Action List */
+@use "action-list.variables" as action-list-variables;
+@use "components/action-list-item.variables" as action-list-item-variables;
+
+/* ✅ Vanuit een ander component */
+@use "../action-list/action-list.variables" as action-list-variables;
+
+/* ✅ Alle mixins en variables van een component samen, via _index.scss */
+@use "../button";
+
+/* ✅ Geen component */
+@use "../../variables/colors";
+@use "../../styles/shared/mixins/set-colors.mixins";
+
+/* ❌ De namespace zegt niet wat er in het bestand staat */
+@use "action-list.variables" as action-list;
+
+/* ❌ Dubbelop, de namespace is al set-colors */
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+
+/* ❌ Een subcomponent van een ander component */
+@use "../action-list/components/action-list-item.variables" as action-list-item-variables;
+```
+
+- Zonder `as` heten `grid.variables` en `grid.mixins` allebei `grid`. Sass geeft dan een fout als één bestand ze allebei
+  laadt.
+- De Stylelint-regel `local/sass-use-namespace` borgt deze afspraak.
+
 ## CSS media queries
 
 We nesten media queries altijd in de selector waarop ze van toepassing zijn en gebruiken geen losse media-queryblokken met meerdere selectors erin. Dat geeft een duidelijk verwachtingspatroon: als je een selector leest, vind je de responsive varianten op dezelfde plek.

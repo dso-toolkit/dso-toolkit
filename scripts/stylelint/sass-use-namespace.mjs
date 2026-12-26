@@ -37,6 +37,7 @@ function parseUrl(url) {
 /**
  * Voor variables, mixins en functions van een component is de namespace `<naam>-<soort>`, bijvoorbeeld
  * `grid-variables`. Voor al het andere is het de namespace die Sass zelf kiest, zonder `as`.
+ * Zie ook website/docs/voor-maintainers/werk-afspraken.md.
  */
 const ruleFunction = (primary) => (root, result) => {
   const validOptions = stylelint.utils.validateOptions(result, ruleName, {
