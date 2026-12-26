@@ -10,7 +10,7 @@ import { FormGroupRadios } from "./form-group-radios.models.js";
 export interface FormGroupRadiosArgs {
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupRadios["state"];
   required: boolean;
   disabled: boolean;
   errorText?: string;
@@ -148,7 +148,7 @@ export function formGroupRadiosArgsMapper(a: FormGroupRadiosArgs): FormGroupRadi
         ? {
             active: a.infoActive,
             fixed: a.infoFixed,
-            dsoClose: a.infoCloseHandler,
+            dsoClose: (e) => a.infoCloseHandler(e.detail),
             closeLabel: `Sluit toelichting ${a.label}`,
             content: a.infoText,
           }

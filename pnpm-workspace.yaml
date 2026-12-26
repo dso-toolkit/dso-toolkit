@@ -25,6 +25,7 @@ catalog:
   react-dom: ^19.3.1
   rimraf: ^6.1.5
   sass: 1.109.0
+  sass-embedded: 1.109.0
   stylelint: ^18.2.0
   tslib: ^2.9.1
   tsx: ^4.23.16
@@ -57,6 +58,7 @@ catalogs:
     vite: ^8.4.3
 
 overrides:
+  "@stencil/sass>sass-embedded": "catalog:"
   "@angular-devkit/core>ajv": ">=8.18.0"
   "@azure/core-xml>fast-xml-parser": "^5.12.1"
   "@babel/core": "^7.29.6"
@@ -107,3 +109,4 @@ allowBuilds:
 patchedDependencies:
   # Remove when https://github.com/stenciljs/store/pull/761 is released.
   "@stencil/store@2.2.5": patches/@stencil__store@2.2.5.patch
+  "@stencil/core@4.45.6": patches/@stencil__core@4.45.6.patch

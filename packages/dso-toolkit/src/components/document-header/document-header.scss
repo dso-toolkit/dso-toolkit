@@ -1,15 +1,14 @@
-@use "../../di";
-
-@use "../../utilities";
+@use "../../styles/shared/di";
 @use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/typography";
 @use "../../variables/zindex";
-@use "../button";
 @use "../../variables/icon";
+@use "../../styles/shared/mixins/set-colors.mixins";
 
+@use "../button";
 @use "../grid/grid.variables.scss" as grid-variables;
-@use "../../global/mixins/set-colors.mixin" as set-colors;
+
 @use "document-header.variables" as document-header-variables;
 
 .dso-document-header {

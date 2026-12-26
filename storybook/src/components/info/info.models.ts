@@ -1,4 +1,4 @@
-import { InfoCloseEvent } from "@dso-toolkit/core";
+import { DsoInfoCustomEvent, InfoCloseEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Info {
@@ -7,5 +7,5 @@ export interface Info {
   active?: boolean;
   closeLabel?: string;
   content: TemplateResult | string;
-  dsoClose?: (e: CustomEvent<InfoCloseEvent>) => void;
+  dsoClose?: (e: DsoInfoCustomEvent<InfoCloseEvent>) => void;
 }

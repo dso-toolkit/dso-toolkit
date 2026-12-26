@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { ShoppingCartItemMode, ShoppingCartMode } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
@@ -16,10 +17,10 @@ export interface ShoppingCartArgs {
   items: ShoppingCartItem[];
   shoppingcartTitleTag: "h2" | "h3";
   shoppingcartTitle: string;
-  mode?: "main" | "side";
+  mode?: ShoppingCartMode;
   editable?: boolean;
   removable?: boolean;
-  itemMode?: "view" | "edit";
+  itemMode?: ShoppingCartItemMode;
   warning?: boolean;
   click: HandlerFunction;
   dsoClick: HandlerFunction;
@@ -117,9 +118,9 @@ export function shoppingCartArgsMapper(a: ShoppingCartArgs): ShoppingCart {
           a.dsoSubmit(event);
         },
       },
-      dsoClose: (event) => a.dsoClose(event),
-      dsoEdit: (event) => a.dsoEdit(event),
-      dsoDelete: (event) => a.dsoDelete(event),
+      dsoClose: (event) => a.dsoClose(event.detail),
+      dsoEdit: (event) => a.dsoEdit(event.detail),
+      dsoDelete: (event) => a.dsoDelete(event.detail),
     })),
     titleTag: a.shoppingcartTitleTag,
     title: a.shoppingcartTitle,

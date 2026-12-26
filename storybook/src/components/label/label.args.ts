@@ -1,9 +1,10 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { LabelStatus } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { Label, LabelStatus } from "./label.models.js";
+import { Label } from "./label.models.js";
 
 const LABEL_STATUS_OPTIONS: LabelStatus[] = [
   "primary",
@@ -64,5 +65,5 @@ export const labelArgTypes: ArgTypes<LabelArgs> = {
 };
 
 export function labelArgsMapper(a: LabelArgs): Required<Label> {
-  return { ...a };
+  return { ...a, dsoRemoveClick: (e) => a.dsoRemoveClick(e.detail) };
 }

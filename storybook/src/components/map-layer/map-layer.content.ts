@@ -1,6 +1,5 @@
+import { RenvooiValue } from "dso-toolkit";
 import { TemplateResult, html } from "lit-html";
-
-import { RenvooiValue } from "../renvooi/renvooi.models.js";
 
 import { MapLayerObject } from "./map-layer.models.js";
 

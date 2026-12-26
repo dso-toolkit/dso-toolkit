@@ -1,4 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { ShoppingCartMode } from "dso-toolkit";
 import { html } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -25,7 +26,7 @@ type ShoppingCartBlockArgs = {
 };
 
 type ShoppingCartOverlayArgs = {
-  mode: "side" | "main";
+  mode: ShoppingCartMode;
   gridColumnDsoClose: HandlerFunction;
   buttonClick: HandlerFunction;
   iconButtonDsoClick: HandlerFunction;
@@ -80,7 +81,7 @@ export const Block: StoryObj<ShoppingCartBlockArgs> = {
             formDsoSubmit(event);
           },
         },
-        dsoClose: shoppingCartItemDsoClose,
+        dsoClose: (e) => shoppingCartItemDsoClose(e.detail),
       },
       {
         label:
@@ -95,24 +96,24 @@ export const Block: StoryObj<ShoppingCartBlockArgs> = {
             warning: itemWarning(),
           },
         ],
-        dsoEdit: shoppingCartItemDsoEdit,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoEdit: (e) => shoppingCartItemDsoEdit(e.detail),
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
       {
         label: "Verspreiding Aziatische duizendknoopsoorten voorkomen (1)",
         info: "Melding (gemeente Woerden)",
         editable: true,
         removable: true,
-        dsoEdit: shoppingCartItemDsoEdit,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoEdit: (e) => shoppingCartItemDsoEdit(e.detail),
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
       {
         label: "Graven in bodem met een kwaliteit onder of gelijk aan de interventiewaarde bodemkwaliteit",
         info: "Informatie",
         editable: true,
         removable: true,
-        dsoEdit: shoppingCartItemDsoEdit,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoEdit: (e) => shoppingCartItemDsoEdit(e.detail),
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
     ];
 
@@ -188,19 +189,19 @@ export const Overlay: StoryObj<ShoppingCartOverlayArgs> = {
             label: "Afscheiding tussen balkons of dakterrassen plaatsen of vervangen",
           },
         ],
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
       {
         label: "Flora- en fauna-activiteit",
         info: "Aanvraag vergunning",
         removable: true,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
       {
         label: "Verspreiding Aziatische duizendknoopsoorten voorkomen",
         info: "Melding (gemeente Woerden) - 2x",
         removable: true,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
     ];
 
@@ -239,7 +240,7 @@ export const Overlay: StoryObj<ShoppingCartOverlayArgs> = {
             formDsoSubmit(event);
           },
         },
-        dsoClose: shoppingCartItemDsoClose,
+        dsoClose: (e) => shoppingCartItemDsoClose(e.detail),
       },
       {
         label:
@@ -254,24 +255,24 @@ export const Overlay: StoryObj<ShoppingCartOverlayArgs> = {
             warning: itemWarning(),
           },
         ],
-        dsoEdit: shoppingCartItemDsoEdit,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoEdit: (e) => shoppingCartItemDsoEdit(e.detail),
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
       {
         label: "Verspreiding Aziatische duizendknoopsoorten voorkomen (1)",
         info: "Melding (gemeente Woerden)",
         editable: true,
         removable: true,
-        dsoEdit: shoppingCartItemDsoEdit,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoEdit: (e) => shoppingCartItemDsoEdit(e.detail),
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
       {
         label: "Graven in bodem met een kwaliteit onder of gelijk aan de interventiewaarde bodemkwaliteit",
         info: "Informatie",
         editable: true,
         removable: true,
-        dsoEdit: shoppingCartItemDsoEdit,
-        dsoDelete: shoppingCartItemDsoDelete,
+        dsoEdit: (e) => shoppingCartItemDsoEdit(e.detail),
+        dsoDelete: (e) => shoppingCartItemDsoDelete(e.detail),
       },
     ];
 
@@ -359,7 +360,7 @@ export const Overlay: StoryObj<ShoppingCartOverlayArgs> = {
             ${gridColumnTemplate({
               columns: "xs-12 sm-4",
               overlay: mode === "main",
-              dsoClose: gridColumnDsoClose,
+              dsoClose: (e) => gridColumnDsoClose(e.detail),
               content: shoppingCartTemplate({
                 mode,
                 button:
@@ -375,7 +376,7 @@ export const Overlay: StoryObj<ShoppingCartOverlayArgs> = {
                         icon: "chevron-left",
                         variant: "secondary",
                         label: "Openen",
-                        dsoClick: iconButtonDsoClick,
+                        dsoClick: (e) => iconButtonDsoClick(e.detail),
                       },
                 title: "Gekozen activiteiten",
                 items: mode === "main" ? mainItems : sideItems,

@@ -1,10 +1,8 @@
-import {
-  DocumentComponent,
-  DocumentComponentMarkFunction,
-} from "../../src/components/document-component/document-component.models.js";
+import { Components, DocumentComponentMarkFunction } from "dso-toolkit";
+
 import { isOdd } from "../support/is-odd";
 
-function setProps(props: Partial<DocumentComponent>) {
+function setProps(props: Partial<Components.DsoDocumentComponent>) {
   return cy.get("@document-component").then(($el) => {
     const element = $el[0];
     if (!element) {

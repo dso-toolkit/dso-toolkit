@@ -23,10 +23,10 @@ De DSO Toolkit biedt een iconenset aan. Deze set is op een aantal manieren te ge
     hebben een vaste kleurstelling. Daarnaast wordt het icon `spinner` niet door het script geprocessed, omdat dit een
     speciaal icon is met een animatie erin.
   - schrijft de geoptimaliseerde svg-bestanden weg naar `/packages/dso-toolkit/src/icons`
-  - werkt het Web Component `/packages/core/src/components/icon/icon.tsx` bij. Dit betekent dat de import-statements
+  - werkt het Web Component `/packages/dso-toolkit/src/components/icon/icon.tsx` bij. Dit betekent dat de import-statements
     van alle svg-bestanden worden vervangen en dat de const `icons` opnieuw gevuld wordt met de nieuwe alias-objecten.
   - genereert het type IconAlias in 2 bestanden:
-    - packages/core/src/components/icon/icon.interfaces.ts
+    - packages/dso-toolkit/src/components/icon/icon.interfaces.ts
     - storybook/src/components/icon/icon.models.ts
   - genereert een json-file `storybook/assets/icons.json`: dit bestand wordt gebruikt tbv van icon-selectie in Storybook
 - Daarna is het nog wel zaak om de ontstane diff te beoordelen en eventueel handmatig bij te werken.
@@ -34,7 +34,7 @@ De DSO Toolkit biedt een iconenset aan. Deze set is op een aantal manieren te ge
 ## `di` mixins
 
 De `di` mixins maken gebruik van iconen die als data-uri worden ingebakken in CSS custom properties op `:root`
-(gegenereerd door `@include di.inline-icons();` in `dso.scss`).
+(gegenereerd door `@include di.inline-icons();` in `src/styles/global/icons.scss`).
 
 "di" staat voor **D**SO Toolkit **I**con. De `di.base()` en `di.variant()` mixins worden in HTML/CSS implementaties
 gebruikt voor werkvormen waar de afnemer het icoon niet zelf kiest, maar waar het icoon vastligt bij een variant van
@@ -68,14 +68,14 @@ ul > li.dso-status-warning {
 ```
 
 Om een icoon (en optioneel een kleur) beschikbaar te maken voor de `di` mixins, registreer je de combinatie in
-`packages/dso-toolkit/src/di.scss`:
+`packages/dso-toolkit/src/styles/shared/di.scss`:
 
 - `$colors`: de beschikbare kleurnamen met hun sass-kleurwaarde.
 - `$icons`: per icoon een lijst met toegestane kleurnamen. Een lege lijst betekent dat het icoon vaste kleuren heeft
   (geen `currentColor` in de svg) en dus zonder kleur-argument gebruikt wordt.
 
 ```scss
-// /packages/dso-toolkit/src/di.scss
+// /packages/dso-toolkit/src/styles/shared/di.scss
 $icons: (
   // ...
   "cross": (
@@ -95,10 +95,10 @@ afmetingen, `vertical-align`) toe. Als op hetzelfde element voorwaardelijk een a
 (bijvoorbeeld bij `:hover`), gebruik dan `di.variant($icon, $color, $override-property)`: hiermee wordt alleen het
 icoon (dus alleen `background-image`) gewijzigd, zonder de overige CSS-properties te dupliceren.
 `di.custom-property($icon, $color)` geeft de naam van de onderliggende custom property terug, bruikbaar wanneer je
-zelf een `var()` wilt samenstellen (zoals in `global/mixins/set-colors.mixin.scss`).
+zelf een `var()` wilt samenstellen (zoals in `styles/shared/mixins/set-colors.mixins.scss`).
 
 ```scss
-@use "di";
+@use "../../styles/shared/di";
 
 .dso-component {
   &::before {
@@ -114,9 +114,11 @@ zelf een `var()` wilt samenstellen (zoals in `global/mixins/set-colors.mixin.scs
 ```
 
 De `di.base()` en `di.variant()` mixins worden nooit in een Web Component gebruikt. Gebruik dan `<dso-icon>`.
-`di.custom-property()` mag wel in Web Components gebruikt worden (bijvoorbeeld via `set-colors.mixin.scss`): de custom
+`di.custom-property()` mag wel in Web Components gebruikt worden (bijvoorbeeld via `set-colors.mixins.scss`): de custom
 properties worden op `:root` gedefinieerd en erven door in de shadow DOM. Roep `di.inline-icons()` nooit aan vanuit
-`packages/core`; dit gebeurt alleen in `dso.scss` en vereist de sass-functie uit de gulp-build van `dso-toolkit`.
+de Web Components; dit gebeurt alleen in `icons.scss` en vereist de sass-functie `inline-icon-DI-ONLY` die via het
+`@stencil/sass`-plugin in `packages/dso-toolkit/stencil.config.ts` is geregistreerd (geïmplementeerd in
+`packages/dso-toolkit/scripts/sass-functions`).
 
 ## Icon component
 

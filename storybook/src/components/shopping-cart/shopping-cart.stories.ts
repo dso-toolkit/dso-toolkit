@@ -1,5 +1,5 @@
-import { cancelSwoopie, swoopie } from "@dso-toolkit/core";
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { DsoListButtonCustomEvent, ListButtonSelectedEvent, cancelSwoopie, swoopie } from "dso-toolkit";
 import { html } from "lit-html";
 import { fn } from "storybook/test";
 
@@ -64,7 +64,7 @@ const render = (args: ShoppingCartArgs, button?: Button | IconButton) =>
     warning: args.warning ? warningExplanation() : undefined,
   });
 
-const handleAnimationSelectedChange = (event: CustomEvent<{ checked: boolean }>) => {
+const handleAnimationSelectedChange = (event: DsoListButtonCustomEvent<ListButtonSelectedEvent>) => {
   if (!(event.currentTarget instanceof HTMLElement)) {
     return;
   }

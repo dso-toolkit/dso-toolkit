@@ -1,21 +1,17 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { options } from "./advanced-select.content.js";
-import {
-  AdvancedSelect,
-  AdvancedSelectGroup,
-  AdvancedSelectOption,
-  AdvancedSelectPlaceholder,
-} from "./advanced-select.models.js";
+import { AdvancedSelect } from "./advanced-select.models.js";
 
 export interface AdvancedSelectArgs {
   activeIndex?: number;
   activeHint?: string;
-  optionsOrGroup: (AdvancedSelectOption | AdvancedSelectGroup | AdvancedSelectPlaceholder)[];
+  optionsOrGroup: (AdvancedSelectOption<unknown> | AdvancedSelectGroup<unknown> | AdvancedSelectPlaceholder)[];
   dsoChange: HandlerFunction;
   dsoRedirect: HandlerFunction;
 }
@@ -65,8 +61,8 @@ export function advancedSelectArgsMapper(a: AdvancedSelectArgs): AdvancedSelect 
 
 export function selectExampleOption(
   index: number = 0,
-  options: (AdvancedSelectOption | AdvancedSelectGroup | AdvancedSelectPlaceholder)[],
-): AdvancedSelectOption | undefined {
+  options: (AdvancedSelectOption<unknown> | AdvancedSelectGroup<unknown> | AdvancedSelectPlaceholder)[],
+): AdvancedSelectOption<unknown> | undefined {
   return options.flatMap((optionOrGroup) =>
     "options" in optionOrGroup ? optionOrGroup.options : "placeholder" in optionOrGroup ? [] : optionOrGroup,
   )[index];

@@ -1,4 +1,4 @@
-import { HeaderMenuItem } from "../../components/header/header.models.js";
+import { HeaderMenuItem } from "dso-toolkit";
 
 export function mainMenu(label?: string): HeaderMenuItem[] {
   return [

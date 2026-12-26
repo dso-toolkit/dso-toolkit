@@ -1,6 +1,6 @@
 @use "../../variables/typography";
 
-@use "fieldset.variables" as css-fieldset-variables;
+@use "fieldset.variables" as fieldset-variables;
 
 fieldset {
   border: 0;
@@ -11,7 +11,7 @@ fieldset {
 
 legend {
   border: 0;
-  color: css-fieldset-variables.$legend-color;
+  color: fieldset-variables.$legend-color;
   font-size: typography.$font-size-base * 1.5;
   line-height: inherit;
   margin-block-end: typography.$line-height-computed;

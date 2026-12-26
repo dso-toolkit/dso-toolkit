@@ -10,7 +10,7 @@ import {
   output,
 } from "@angular/core";
 import { FormValueControl } from "@angular/forms/signals";
-import { DsoSelectableCustomEvent, SelectableChangeEvent } from "@dso-toolkit/core/dist/components";
+import { DsoSelectableCustomEvent, SelectableChangeEvent } from "dso-toolkit";
 
 import { DsoSelectable } from "../stencil-generated/components";
 

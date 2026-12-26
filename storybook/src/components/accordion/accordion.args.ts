@@ -1,24 +1,24 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import {
+  AccordionHeading,
+  AccordionSectionStatus,
+  AccordionSectionWijzigactie,
+  AccordionVariant,
+  IconAlias,
+  LabelStatus,
+  RenvooiValue,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { noControl } from "../../shared/no-control.js";
-import { IconAlias } from "../icon/icon.models.js";
-import { LabelStatus } from "../label/label.models.js";
-import { RenvooiValue } from "../renvooi/renvooi.models.js";
 
-import {
-  Accordion,
-  AccordionHeading,
-  AccordionSection,
-  AccordionSectionStatus,
-  AccordionSectionWijzigactie,
-} from "./accordion.models.js";
+import { Accordion, AccordionSection } from "./accordion.models.js";
 
 export interface AccordionArgs {
-  variant: undefined | "default" | "compact" | "conclusion" | "neutral" | "compact-black";
+  variant: AccordionVariant | undefined;
   reverseAlign: boolean;
   dsoToggleClick: HandlerFunction;
   dsoAnimationStart: HandlerFunction;

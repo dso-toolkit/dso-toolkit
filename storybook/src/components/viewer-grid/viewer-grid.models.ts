@@ -1,3 +1,14 @@
+import {
+  DsoViewerGridCustomEvent,
+  ViewerGridActiveTabSwitchEvent,
+  ViewerGridChangeSizeAnimationEndEvent,
+  ViewerGridChangeSizeEvent,
+  ViewerGridCloseFilterPanelEvent,
+  ViewerGridCloseOverlayEvent,
+  ViewerGridMainToggleEvent,
+  ViewerGridPanelSize,
+  ViewerGridTab,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface ViewerGrid {
@@ -11,13 +22,13 @@ export interface ViewerGrid {
   documentPanelSize?: ViewerGridPanelSize;
   mainPanelExpanded?: boolean;
   mainPanelHidden?: boolean;
-  dsoMainSizeChangeAnimationEnd?: (e: CustomEvent<ViewerGridChangeSizeAnimationEndEvent>) => void;
-  dsoCloseOverlay?: (e: MouseEvent | KeyboardEvent | Event) => void;
-  dsoCloseFilterPanel?: (e: MouseEvent | Event) => void;
-  dsoActiveTabSwitch?: (e: CustomEvent<ViewerGridActiveTabSwitchEvent>) => void;
-  dsoDocumentPanelSizeChange?: (e: CustomEvent<ViewerGridChangeSizeEvent>) => void;
-  dsoDocumentPanelSizeChangeAnimationEnd?: (e: CustomEvent<ViewerGridChangeSizeAnimationEndEvent>) => void;
-  dsoMainPanelToggle?: (e: CustomEvent<ViewerGridMainToggleEvent>) => void;
+  dsoMainSizeChangeAnimationEnd?: (e: DsoViewerGridCustomEvent<ViewerGridChangeSizeAnimationEndEvent>) => void;
+  dsoCloseOverlay?: (e: DsoViewerGridCustomEvent<ViewerGridCloseOverlayEvent>) => void;
+  dsoCloseFilterPanel?: (e: DsoViewerGridCustomEvent<ViewerGridCloseFilterPanelEvent>) => void;
+  dsoActiveTabSwitch?: (e: DsoViewerGridCustomEvent<ViewerGridActiveTabSwitchEvent>) => void;
+  dsoDocumentPanelSizeChange?: (e: DsoViewerGridCustomEvent<ViewerGridChangeSizeEvent>) => void;
+  dsoDocumentPanelSizeChangeAnimationEnd?: (e: DsoViewerGridCustomEvent<ViewerGridChangeSizeAnimationEndEvent>) => void;
+  dsoMainPanelToggle?: (e: DsoViewerGridCustomEvent<ViewerGridMainToggleEvent>) => void;
   topBar?: TemplateResult | string;
   navbarActions?: TemplateResult | string;
   filterPanel?: TemplateResult | string;
@@ -28,26 +39,6 @@ export interface ViewerGrid {
   overlay?: TemplateResult | string;
 }
 
-export type ViewerGridPanelSize = "small" | "medium" | "large";
-export type ViewerGridTab = "search" | "map" | "document";
-
-export interface ViewerGridChangeSizeEvent {
-  currentSize: ViewerGridPanelSize;
-  nextSize: ViewerGridPanelSize;
-}
-
-export interface ViewerGridChangeSizeAnimationEndEvent {
-  currentSize: ViewerGridPanelSize;
-}
-
-export interface ViewerGridActiveTabSwitchEvent {
-  tab: ViewerGridTab;
-}
-
 export interface ViewerGridMainExpandEvent {
   expand: boolean;
-}
-
-export interface ViewerGridMainToggleEvent {
-  hide: boolean;
 }

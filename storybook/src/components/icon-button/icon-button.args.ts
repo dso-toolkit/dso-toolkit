@@ -1,11 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { IconAlias, IconButtonVariant, TooltipPlacement } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
-import { IconAlias } from "../icon/icon.models.js";
 
-import { IconButtonTooltipPlacement, IconButtonVariant } from "./icon-button.models.js";
+import { IconButton } from "./icon-button.models.js";
 
 export interface IconButtonArgs {
   expanded?: boolean;
@@ -13,7 +13,7 @@ export interface IconButtonArgs {
   icon: IconAlias;
   label: string;
   tooltip?: string;
-  tooltipPlacement?: IconButtonTooltipPlacement;
+  tooltipPlacement?: TooltipPlacement;
   dsoClick?: HandlerFunction;
   disabled: boolean;
   toggled?: boolean;
@@ -76,4 +76,8 @@ export function iconButtonArgTypes(icons: string[]): ArgTypes<IconButtonArgs> {
     },
     dsoClick: argTypeAction(),
   };
+}
+
+export function iconButtonArgsMapper(a: IconButtonArgs): IconButton {
+  return { ...a, dsoClick: (e) => a.dsoClick?.(e.detail) };
 }

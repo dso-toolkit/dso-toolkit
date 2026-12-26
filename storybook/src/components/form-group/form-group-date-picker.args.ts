@@ -5,7 +5,7 @@ import { FormGroupDatePicker } from "./form-group-date-picker.models.js";
 export interface FormGroupDatePickerArgs {
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupDatePicker["state"];
   required: boolean;
   disabled: boolean;
   errorText?: string;

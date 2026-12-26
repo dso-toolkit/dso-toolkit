@@ -1,3 +1,4 @@
+import { CardClickEvent, DsoCardCustomEvent } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { isObject } from "../../shared/is-object.js";
@@ -17,13 +18,7 @@ export interface Card {
   selectable?: Selectable;
   content?: TemplateResult | string;
   interactions?: Array<Button | IconButton | Label | InfoButton | SlideToggle>;
-  dsoCardClick?: (e: CustomEvent<CardClickEvent>) => void;
-}
-
-export interface CardClickEvent {
-  originalEvent: MouseEvent;
-  /** True when user selected the page holding Ctrl, Alt or other modifiers. Can be used to determine navigation. */
-  isModifiedEvent: boolean;
+  dsoCardClick?: (e: DsoCardCustomEvent<CardClickEvent>) => void;
 }
 
 export function isCardInterface(object: unknown): object is Card {

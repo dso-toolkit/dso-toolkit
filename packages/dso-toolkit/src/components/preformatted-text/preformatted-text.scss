@@ -1,13 +1,13 @@
 @use "../../variables/scaffolding";
 @use "../../variables/typography";
 
-@use "preformatted-text.variables" as css-preformatted-text-variables;
+@use "preformatted-text.variables" as preformatted-text-variables;
 
 pre {
-  background-color: css-preformatted-text-variables.$background-color;
-  border: 1px solid css-preformatted-text-variables.$border-color;
+  background-color: preformatted-text-variables.$background-color;
+  border: 1px solid preformatted-text-variables.$border-color;
   border-radius: scaffolding.$border-radius-base;
-  color: css-preformatted-text-variables.$color;
+  color: preformatted-text-variables.$color;
   display: block;
   font-family: typography.$font-family-monospace;
   font-size: calc(typography.$font-size-base - 1px);

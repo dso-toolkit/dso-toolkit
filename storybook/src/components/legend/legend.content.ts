@@ -1,3 +1,9 @@
+import {
+  DsoLegendGroupCustomEvent,
+  DsoLegendItemCustomEvent,
+  LegendGroupModeChangeEvent,
+  LegendItemDeleteEvent,
+} from "dso-toolkit";
 import { html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -50,8 +56,9 @@ function wijzigKaartLaagOption() {
 }
 
 export function legendaRichContent(args: LegendArgs) {
-  const modeChangeHandler = (e: CustomEvent) => args.dsoLegendGroupModeChange(e.detail);
-  const deleteHandler = (e: CustomEvent) => args.dsoDelete(e.detail);
+  const modeChangeHandler = (e: DsoLegendGroupCustomEvent<LegendGroupModeChangeEvent>) =>
+    args.dsoLegendGroupModeChange(e.detail);
+  const deleteHandler = (e: DsoLegendItemCustomEvent<LegendItemDeleteEvent>) => args.dsoDelete(e.detail);
 
   return html`${legendGroupTemplate({
       heading: html`<h3 slot="heading">Legenda</h3>`,

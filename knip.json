@@ -9,8 +9,8 @@
       "ignoreDependencies": ["axe-core", "eslint-config-prettier", "wait-on"]
     },
     "packages/dso-toolkit": {
-      "entry": ["gulp/**/*.js", "src/dso.scss"],
-      "project": ["gulp/**/*.js", "src/**/*.{sass,scss}"]
+      "entry": ["src/index.ts", "scripts/*.{ts,mjs}"],
+      "project": ["src/**/*.{ts,tsx,sass,scss}", "scripts/*.{ts,mjs}"]
     },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts"],

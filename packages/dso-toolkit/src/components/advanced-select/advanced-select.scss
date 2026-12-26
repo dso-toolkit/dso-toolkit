@@ -1,0 +1,240 @@
+@use "../../styles/shared/mixins/utilities.mixins";
+@use "../../variables/colors";
+@use "../../variables/media-query-breakpoints";
+@use "../../variables/units";
+@use "../../variables/zindex";
+
+@use "../../styles/shared/mixins/set-colors.mixins";
+
+@use "advanced-select.variables" as advanced-select-variables;
+
+:host {
+  display: block;
+}
+
+@include utilities.box-sizing();
+
+.advanced-select-container {
+  container-type: inline-size;
+}
+
+.advanced-select {
+  display: flex;
+  flex-direction: row;
+
+  @container (max-inline-size: 480px) {
+    flex-direction: column;
+  }
+}
+
+.advanced-select-button {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.active-option {
+  color: inherit;
+  display: flex;
+  inline-size: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0;
+  border: 1px solid advanced-select-variables.$border-color;
+  border-radius: advanced-select-variables.$border-radius;
+  cursor: pointer;
+  background-color: advanced-select-variables.$bg-color;
+  text-align: start;
+  line-height: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+
+  &.open {
+    border-radius: advanced-select-variables.$border-radius advanced-select-variables.$border-radius 0 0;
+  }
+
+  dso-icon {
+    color: advanced-select-variables.$icon-color;
+  }
+}
+
+.active-option-label {
+  @media (max-width: media-query-breakpoints.$screen-xs-min) {
+    hyphens: auto;
+  }
+
+  line-height: 1.5;
+  padding-block: advanced-select-variables.$active-option-block-padding;
+  padding-inline: advanced-select-variables.$active-option-inline-padding;
+
+  dso-label {
+    margin-inline-end: advanced-select-variables.$inline-padding * 0.5;
+  }
+}
+
+.active-option-aside {
+  padding-inline: advanced-select-variables.$active-option-inline-padding;
+  margin-inline-start: auto;
+}
+
+.badges {
+  display: flex;
+  justify-content: space-between;
+  gap: advanced-select-variables.$block-padding;
+  padding-block-start: units.$u1;
+  padding-inline-start: units.$u1;
+
+  @container (max-inline-size: 480px) {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding-inline-start: 0;
+  }
+}
+
+.groups-container {
+  position: relative;
+  z-index: zindex.$advanced-select-group;
+}
+
+.groups {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  max-block-size: 500px;
+  margin: 0;
+  padding: 0;
+  overflow-block: auto;
+  background-color: advanced-select-variables.$bg-color;
+  border: 1px solid advanced-select-variables.$border-color;
+  border-radius: 0 0 advanced-select-variables.$border-radius advanced-select-variables.$border-radius;
+
+  li {
+    &::marker {
+      display: none;
+    }
+  }
+}
+
+.group {
+  border-block-end: 1px solid colors.$grijs-20;
+
+  &:last-child {
+    border-block-end: none;
+  }
+}
+
+.group-label {
+  margin: 0;
+  padding-block: advanced-select-variables.$block-padding;
+  padding-inline: advanced-select-variables.$inline-padding;
+  color: advanced-select-variables.$group-label-color;
+  font-size: advanced-select-variables.$group-label-font-size;
+  font-weight: 600;
+}
+
+.group-link {
+  display: block;
+  padding-block: advanced-select-variables.$group-link-block-padding;
+  padding-inline: advanced-select-variables.$group-link-inline-padding;
+  text-align: end;
+  color: advanced-select-variables.$group-link-color;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    text-decoration: underline;
+  }
+
+  dso-icon {
+    color: advanced-select-variables.$redirect-icon-color;
+  }
+}
+
+.group-info .option-label::before {
+  @include set-colors.apply(advanced-select-variables.$info-variant-color, "advanced-select");
+}
+
+.group-primary .option-label::before {
+  @include set-colors.apply(advanced-select-variables.$primary-variant-color, "advanced-select");
+}
+
+.group-success .option-label::before {
+  @include set-colors.apply(advanced-select-variables.$success-variant-color, "advanced-select");
+}
+
+.group-warning .option-label::before {
+  @include set-colors.apply(advanced-select-variables.$warning-variant-color, "advanced-select");
+}
+
+.group-error .option-label::before {
+  @include set-colors.apply(advanced-select-variables.$error-variant-color, "advanced-select");
+}
+
+.group-attention .option-label::before {
+  @include set-colors.apply(advanced-select-variables.$attention-variant-color, "advanced-select");
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: units.$u1;
+  inline-size: 100%;
+  padding-block: advanced-select-variables.$block-padding * 2;
+  padding-inline: advanced-select-variables.$inline-padding;
+  cursor: pointer;
+  line-height: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  border: none;
+  text-align: start;
+  background-color: advanced-select-variables.$bg-color;
+
+  dso-icon {
+    flex-shrink: 0;
+  }
+
+  &.option-active {
+    &,
+    &:hover,
+    &:focus {
+      background-color: advanced-select-variables.$option-active-bg-color;
+
+      .option-label,
+      dso-icon {
+        color: advanced-select-variables.$option-active-color;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &:hover,
+  &:focus {
+    background-color: advanced-select-variables.$option-hover-bg-color;
+  }
+}
+
+.option-label {
+  position: relative;
+  color: advanced-select-variables.$option-color;
+}
+
+.option-hint {
+  padding-inline-start: 5px;
+  color: advanced-select-variables.$option-active-color;
+  font-weight: 600;
+}
+
+.placeholder {
+  margin: 0;
+  padding-block: advanced-select-variables.$block-padding * 2;
+  padding-inline: advanced-select-variables.$inline-padding;
+  color: advanced-select-variables.$option-placeholder-color;
+  font-style: italic;
+}

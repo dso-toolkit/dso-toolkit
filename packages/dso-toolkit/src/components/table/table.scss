@@ -9,7 +9,7 @@
 
 @use "../table";
 
-@use "table.mixins" as css-table-mixins;
+@use "table.mixins" as table-mixins;
 
 caption {
   color: colors.$zwart;
@@ -106,16 +106,16 @@ table.table,
   }
 
   &.dso-table-outside-lines-topbot {
-    @include css-table-mixins.outside-lines-topbot();
+    @include table-mixins.outside-lines-topbot();
   }
 
   &.dso-table-outside-lines-all {
-    @include css-table-mixins.outside-lines-topbot();
-    @include css-table-mixins.outside-lines-sides();
+    @include table-mixins.outside-lines-topbot();
+    @include table-mixins.outside-lines-sides();
   }
 
   &.dso-table-outside-lines-sides {
-    @include css-table-mixins.outside-lines-sides();
+    @include table-mixins.outside-lines-sides();
   }
 
   > thead {
@@ -283,7 +283,7 @@ table {
 }
 
 // Generate the contextual variants
-@include css-table-mixins.row-variant("active", table.$background-color-active);
+@include table-mixins.row-variant("active", table.$background-color-active);
 
 .dso-table-responsive,
 .dso-table-scroll-container {
@@ -293,12 +293,12 @@ table {
 }
 
 .dso-table-scroll-container {
-  @include css-table-mixins.responsive();
+  @include table-mixins.responsive();
 }
 
 .dso-table-responsive {
   @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
-    @include css-table-mixins.responsive();
+    @include table-mixins.responsive();
   }
 }
 
@@ -310,28 +310,12 @@ table {
 }
 
 // Web component
+// TODO #4087 Globale styling van de tabel in de slot naar het component
 dso-table table.table {
   margin-block-end: 0;
 }
 
-dso-table.dso-is-responsive {
-  margin-block-end: 0;
-
-  > .table {
-    // Ensure the content doesn't wrap
-    > thead,
-    > tbody,
-    > tfoot {
-      > tr {
-        > th,
-        > td {
-          white-space: nowrap; // stylelint-disable-line declaration-property-value-disallowed-list -- Can't have responsive tables without
-        }
-      }
-    }
-  }
-}
-
+// TODO #4029 Marge tussen naast elkaar staande Icon Buttons geldt ook buiten de tabel
 dso-icon-button + dso-icon-button {
   margin-inline-start: units.$u2;
 }

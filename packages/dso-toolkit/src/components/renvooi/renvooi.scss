@@ -1,0 +1,15 @@
+@use "../../styles/shared/mixins/utilities.mixins";
+
+@use "../insert/insert";
+@use "../delete/delete";
+@use "../mark/mark";
+
+:host {
+  display: inline;
+}
+
+@include utilities.box-sizing();
+
+.text {
+  text-decoration: var(--_dso-renvooi-text-decoration);
+}

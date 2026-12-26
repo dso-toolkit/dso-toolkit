@@ -1,10 +1,9 @@
-import { DsoSelectableCustomEvent } from "@dso-toolkit/core";
 import { TemplateResult, html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 import { unsafeHTML } from "lit-html/directives/unsafe-html.js";
 import { when } from "lit-html/directives/when.js";
 
-import { Selectable, SelectableChangeEvent } from "./selectable.models.js";
+import { Selectable } from "./selectable.models.js";
 
 export function selectableTemplate({
   type,
@@ -43,7 +42,7 @@ export function selectableTemplate({
       ?checked=${checked}
       ?indeterminate=${indeterminate}
       ?info-fixed=${info?.fixed}
-      @dsoChange=${(e: DsoSelectableCustomEvent<SelectableChangeEvent>) => dsoChange?.(e.detail)}
+      @dsoChange=${dsoChange}
     >
       ${label} ${typeof info?.content === "string" ? unsafeHTML(info.content) : (info?.content ?? nothing)}
       ${when(

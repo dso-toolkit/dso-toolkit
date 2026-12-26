@@ -1,3 +1,4 @@
+import { BannerStatus } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 export interface Banner {
@@ -6,5 +7,3 @@ export interface Banner {
   icon?: boolean;
   content: TemplateResult | string;
 }
-
-export type BannerStatus = "success" | "error" | "info" | "warning";

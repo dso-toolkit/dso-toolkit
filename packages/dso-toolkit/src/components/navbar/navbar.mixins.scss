@@ -3,7 +3,7 @@
 @use "../../variables/typography";
 @use "../../variables/media-query-breakpoints";
 @use "../link";
-@use "./navbar.variables.scss" as navbar;
+@use "navbar.variables.scss" as navbar-variables;
 
 @mixin declarations-below-screen($max-width) {
   @if not $max-width {
@@ -103,7 +103,7 @@
         &.is-active {
           > a,
           > button {
-            @include nav-item-border(navbar.$selected-color);
+            @include nav-item-border(navbar-variables.$selected-color);
 
             font-weight: bold;
           }

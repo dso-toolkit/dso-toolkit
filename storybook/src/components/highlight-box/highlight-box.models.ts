@@ -1,6 +1,5 @@
+import { IconAlias } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
-
-import { IconAlias } from "../icon/icon.models.js";
 
 export interface HighlightBox {
   yellow?: boolean;

@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { Wijzigactie } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -13,8 +14,8 @@ export interface MapLayerArgs {
   dsoActiveChange: HandlerFunction;
   dsoMouseEnter: HandlerFunction;
   dsoMouseLeave: HandlerFunction;
-  wijzigactie?: "voegtoe" | "verwijder";
-  objectWijzigactie?: "voegtoe" | "verwijder";
+  wijzigactie?: Wijzigactie;
+  objectWijzigactie?: Wijzigactie;
 }
 
 export const mapLayerArgs: MapLayerArgs = {

@@ -89,7 +89,7 @@ export function formGroupStaticArgsMapper(a: FormGroupStaticArgs): FormGroupStat
     infoButton:
       a.infoButtonLabel && a.infoText
         ? {
-            dsoToggle: a.infoButtonHandler,
+            dsoToggle: (e) => a.infoButtonHandler(e.detail),
             active: a.infoActive,
             label: a.infoButtonLabel,
           }
@@ -99,7 +99,7 @@ export function formGroupStaticArgsMapper(a: FormGroupStaticArgs): FormGroupStat
         ? {
             active: a.infoActive,
             fixed: a.infoFixed,
-            dsoClose: a.infoCloseHandler,
+            dsoClose: (e) => a.infoCloseHandler(e.detail),
             closeLabel: `Sluit toelichting ${a.label}`,
             content: html`<div class="dso-rich-content">
               <h5>Toelichting</h5>

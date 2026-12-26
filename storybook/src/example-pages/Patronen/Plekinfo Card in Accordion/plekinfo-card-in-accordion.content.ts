@@ -1,10 +1,11 @@
-import { html } from "lit-html";
-
 import {
-  AccordionSection,
   AccordionSectionActiveChangeEvent,
   AccordionSectionToggleClickEvent,
-} from "../../../components/accordion/accordion.models.js";
+  DsoAccordionSectionCustomEvent,
+} from "dso-toolkit";
+import { html } from "lit-html";
+
+import { AccordionSection } from "../../../components/accordion/accordion.models.js";
 import { Label } from "../../../components/label/label.models.js";
 import { symbol } from "../../../components/plekinfo-card/plekinfo-card.content.js";
 import { PlekinfoCard } from "../../../components/plekinfo-card/plekinfo-card.models.js";
@@ -14,13 +15,13 @@ function isAccordionSection(target: EventTarget | null): target is HTMLDsoAccord
   return target instanceof HTMLElement && target.localName === "dso-accordion-section";
 }
 
-function dsoToggleClick(event: CustomEvent<AccordionSectionToggleClickEvent>) {
+function dsoToggleClick(event: DsoAccordionSectionCustomEvent<AccordionSectionToggleClickEvent>) {
   if (isAccordionSection(event.target)) {
     event.target.open = event.detail.open;
   }
 }
 
-function dsoActiveChange(event: CustomEvent<AccordionSectionActiveChangeEvent>) {
+function dsoActiveChange(event: DsoAccordionSectionCustomEvent<AccordionSectionActiveChangeEvent>) {
   if (isAccordionSection(event.target)) {
     event.target.active = event.detail.next;
   }

@@ -5,7 +5,7 @@ import { FormGroupConfirm } from "./form-group-confirm.models.js";
 
 export interface FormGroupConfirmArgs {
   id: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupConfirm["state"];
   required: boolean;
   disabled: boolean;
   errorText?: string;

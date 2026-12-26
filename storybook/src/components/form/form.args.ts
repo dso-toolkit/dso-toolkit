@@ -5,7 +5,7 @@ import { Form, FormAsteriskExplanationPosition, FormContent } from "./form.model
 
 export interface FormArgs {
   asteriskExplanation?: FormAsteriskExplanationPosition;
-  mode: "horizontal" | "vertical" | undefined;
+  mode: Form["mode"];
   formModifier?: string;
 }
 

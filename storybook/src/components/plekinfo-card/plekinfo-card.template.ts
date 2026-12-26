@@ -1,4 +1,4 @@
-import { DsoPlekinfoCardCustomEvent } from "@dso-toolkit/core";
+import { DsoPlekinfoCardCustomEvent, PlekinfoCardClickEvent } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -8,7 +8,7 @@ import { renvooiTemplate } from "../renvooi/renvooi.template.js";
 import { richContentTemplate } from "../rich-content/rich-content.template.js";
 import { slideToggleTemplate } from "../slide-toggle/slide-toggle.template.js";
 
-import { PlekinfoCard, PlekinfoCardClickEvent, PlekinfoCardItem } from "./plekinfo-card.models.js";
+import { PlekinfoCard, PlekinfoCardItem } from "./plekinfo-card.models.js";
 
 function textTemplate(text: Renvooi | string) {
   return typeof text === "string" ? text : renvooiTemplate(text);

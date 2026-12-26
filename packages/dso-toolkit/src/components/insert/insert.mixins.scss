@@ -1,7 +1,7 @@
 @use "../../variables/colors";
+@use "../../styles/shared/mixins/set-colors.mixins";
 
 @use "insert.variables" as insert-variables;
-@use "../../global/mixins/set-colors.mixin" as set-colors;
 
 @mixin element() {
   text-decoration: none;

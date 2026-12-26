@@ -2,9 +2,9 @@
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/typography";
 @use "../../variables/icon";
-@use "../form-control";
+@use "../../styles/shared/di";
 
-@use "../../di";
+@use "../form-control";
 
 .dso-context-wrapper {
   align-items: center;
