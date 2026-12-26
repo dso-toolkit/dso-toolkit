@@ -59,7 +59,6 @@
 
 @mixin dso-web-component-accordion-neutral-open {
   > .dso-section-handle {
-    background-color: transparant;
     border-radius: 0;
     border-start-start-radius: accordion-variables.$border-radius;
     border-start-end-radius: accordion-variables.$border-radius;
