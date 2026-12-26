@@ -1,26 +1,26 @@
 @use "../../variables/units";
 @use "../../variables/colors";
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 
-@use "../grid" as css-grid;
+@use "../grid";
 
-@use "footer.variables" as css-footer-variables;
+@use "footer.variables" as footer-variables;
 
 footer {
-  @include css-grid.full-width-row();
+  @include grid.full-width-row();
 
   @include set-colors.apply(colors.$grijs-5, "footer");
 
   --_dso-link-visited-color: currentColor;
 
-  border-block-start: 1px solid css-footer-variables.$border-color;
+  border-block-start: 1px solid footer-variables.$border-color;
   display: block;
   margin-block-start: units.$u6;
   padding-block-end: units.$u6;
   padding-block-start: units.$u3;
 
   h2 {
-    border-block-end: 1px solid css-footer-variables.$header-border-color;
+    border-block-end: 1px solid footer-variables.$header-border-color;
     color: colors.$zwart;
     font-size: 1.25em;
     font-weight: 700;

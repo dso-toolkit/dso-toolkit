@@ -4,12 +4,12 @@
 @use "../../variables/media-query-breakpoints";
 @use "../../components/button";
 
-@use "../grid/grid.variables" as css-grid-variables;
+@use "../grid/grid.variables" as grid-variables;
 
 dso-viewer-grid {
   .dso-filterblok {
-    margin-inline-start: css-grid-variables.$grid-gutter-width * -0.5;
-    margin-inline-end: css-grid-variables.$grid-gutter-width * -0.5;
+    margin-inline-start: grid-variables.$grid-gutter-width * -0.5;
+    margin-inline-end: grid-variables.$grid-gutter-width * -0.5;
 
     @media screen and (max-width: media-query-breakpoints.$screen-xs-min) {
       .dso-context-wrapper {

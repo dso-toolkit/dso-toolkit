@@ -34,7 +34,7 @@ De DSO Toolkit biedt een iconenset aan. Deze set is op een aantal manieren te ge
 ## `di` mixins
 
 De `di` mixins maken gebruik van iconen die als data-uri worden ingebakken in CSS custom properties op `:root`
-(gegenereerd door `@include di.inline-icons();` in `dso.scss`).
+(gegenereerd door `@include di.inline-icons();` in `src/styles/global/icons.scss`).
 
 "di" staat voor **D**SO Toolkit **I**con. De `di.base()` en `di.variant()` mixins worden in HTML/CSS implementaties
 gebruikt voor werkvormen waar de afnemer het icoon niet zelf kiest, maar waar het icoon vastligt bij een variant van
@@ -116,7 +116,7 @@ zelf een `var()` wilt samenstellen (zoals in `styles/shared/mixins/set-colors.mi
 De `di.base()` en `di.variant()` mixins worden nooit in een Web Component gebruikt. Gebruik dan `<dso-icon>`.
 `di.custom-property()` mag wel in Web Components gebruikt worden (bijvoorbeeld via `set-colors.mixins.scss`): de custom
 properties worden op `:root` gedefinieerd en erven door in de shadow DOM. Roep `di.inline-icons()` nooit aan vanuit
-de Web Components; dit gebeurt alleen in `dso.scss` en vereist de sass-functie `inline-icon-DI-ONLY` die via het
+de Web Components; dit gebeurt alleen in `icons.scss` en vereist de sass-functie `inline-icon-DI-ONLY` die via het
 `@stencil/sass`-plugin in `packages/dso-toolkit/stencil.config.ts` is geregistreerd (geïmplementeerd in
 `packages/dso-toolkit/scripts/sass-functions`).
 

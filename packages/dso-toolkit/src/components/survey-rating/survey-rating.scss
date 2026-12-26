@@ -1,7 +1,7 @@
 @use "sass:list";
 @use "sass:map";
 
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";

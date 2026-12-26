@@ -1,7 +1,7 @@
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/units";
-@use "../../styles/shared/mixins/symbol.mixins" as symbol-mixins;
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/symbol.mixins";
+@use "../../styles/shared/mixins/set-colors.mixins";
 @use "../delete";
 @use "../insert";
 
@@ -21,7 +21,7 @@
 ::slotted([slot="symbol"]) {
   background-color: label-variables.$primary-color;
 
-  @include symbol-mixins.symbolContainer(
+  @include symbol.symbolContainer(
     label-variables.$symbol-block-size,
     label-variables.$symbol-block-size * label-variables.$symbol-aspect-ratio
   );

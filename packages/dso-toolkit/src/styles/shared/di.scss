@@ -3,7 +3,7 @@
 @use "sass:string";
 
 @use "../../variables/colors";
-@use "../../variables/icon" as icon-variables;
+@use "../../variables/icon";
 
 @forward "../../variables/icon";
 
@@ -112,13 +112,7 @@ $icons: (
   }
 }
 
-@mixin base(
-  $icon,
-  $color: null,
-  $override-property: null,
-  $size: icon-variables.$size,
-  $vertical-align: icon-variables.$vertical-align
-) {
+@mixin base($icon, $color: null, $override-property: null, $size: icon.$size, $vertical-align: icon.$vertical-align) {
   @include variant($icon, $color, $override-property);
 
   background-repeat: no-repeat;

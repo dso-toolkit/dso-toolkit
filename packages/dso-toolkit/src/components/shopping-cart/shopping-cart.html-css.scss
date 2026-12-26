@@ -2,19 +2,19 @@
 @use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/zindex";
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+@use "../../styles/shared/mixins/set-colors.mixins";
 
 @use "../list";
 @use "../form-control";
 
-@use "shopping-cart.variables" as css-shopping-cart-variables;
+@use "shopping-cart.variables" as shopping-cart-variables;
 
 .dso-shopping-cart {
   .dso-status {
     @include set-colors.apply(colors.$grijs-5, "shopping-cart");
 
     border: 0;
-    border-radius: css-shopping-cart-variables.$radius;
+    border-radius: shopping-cart-variables.$radius;
     box-shadow: none;
     display: block;
     font-weight: 600;
@@ -47,7 +47,7 @@
   .dso-status,
   .dso-delete {
     + .dso-items {
-      border-block-start: 1px solid css-shopping-cart-variables.$border-color;
+      border-block-start: 1px solid shopping-cart-variables.$border-color;
       border-start-start-radius: 0;
       border-start-end-radius: 0;
     }
@@ -57,7 +57,7 @@
     @include set-colors.apply(colors.$grijs-5, "shopping-cart");
 
     border: 0;
-    border-radius: css-shopping-cart-variables.$radius;
+    border-radius: shopping-cart-variables.$radius;
     position: relative;
 
     > .dso-delete {
@@ -81,12 +81,12 @@
 
     @include set-colors.apply(colors.$grijs-5, "shopping-cart");
 
-    border-radius: css-shopping-cart-variables.$radius;
+    border-radius: shopping-cart-variables.$radius;
     margin-block-end: 0;
     margin-block-start: 0;
 
     li {
-      border-block-start: 1px solid css-shopping-cart-variables.$border-color;
+      border-block-start: 1px solid shopping-cart-variables.$border-color;
     }
   }
 

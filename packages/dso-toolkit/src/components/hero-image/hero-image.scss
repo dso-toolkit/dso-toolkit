@@ -1,13 +1,13 @@
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
-@use "../grid/grid.variables" as css-grid-variables;
-@use "../grid/grid.mixins" as css-grid-mixins;
+@use "../grid/grid.variables" as grid-variables;
+@use "../grid/grid.mixins" as grid-mixins;
 
 :host {
   --dso-hero-image-background-color: #{colors.$grasgroen-10};
 
-  @include css-grid-mixins.full-width-row(css-grid-variables.$grid-gutter-width);
+  @include grid-mixins.full-width-row(grid-variables.$grid-gutter-width);
 
   display: block;
   position: relative;

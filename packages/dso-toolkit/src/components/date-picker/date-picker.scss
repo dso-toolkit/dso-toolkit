@@ -3,7 +3,7 @@
 @use "../../variables/zindex";
 @use "../form-control";
 
-@use "date-picker.variables" as core-date-picker-variables;
+@use "date-picker.variables" as date-picker-variables;
 
 :host {
   display: block;

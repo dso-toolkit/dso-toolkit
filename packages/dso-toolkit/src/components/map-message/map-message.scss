@@ -1,7 +1,7 @@
 @use "../../variables/units";
 @use "../../styles/shared/mixins/utilities.mixins";
-@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
-@use "map-message.variables" as *;
+@use "../../styles/shared/mixins/set-colors.mixins";
+@use "map-message.variables" as map-message-variables;
 
 @include utilities.box-sizing();
 
@@ -10,7 +10,7 @@
 }
 
 .map-message-content {
-  @include set-colors.apply($background, "map-message");
+  @include set-colors.apply(map-message-variables.$background, "map-message");
 
   padding-inline: units.$u3;
   padding-block: units.$u2;
@@ -28,7 +28,7 @@
 
   &.has-icon {
     padding-inline-end: units.$u2;
-    padding-inline-start: calc(#{$icon-size} + #{units.$u3});
+    padding-inline-start: calc(#{map-message-variables.$icon-size} + #{units.$u3});
   }
 
   .map-message-body {
@@ -36,7 +36,7 @@
 
     .map-message-icon {
       position: absolute;
-      inset-inline-start: calc((#{$icon-size} + #{units.$u1}) * -1);
+      inset-inline-start: calc((#{map-message-variables.$icon-size} + #{units.$u1}) * -1);
       inset-block-start: 0;
     }
   }

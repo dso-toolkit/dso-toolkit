@@ -4,12 +4,12 @@
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/zindex";
 
-@use "../grid" as css-grid;
+@use "../grid";
 @use "../button";
 @use "../heading";
 @use "../navbar";
 
-@use "viewer-grid.variables" as core-viewer-grid-variables;
+@use "viewer-grid.variables" as viewer-grid-variables;
 
 $desktop-panels-min: media-query-breakpoints.$screen-md-min + units.$u5;
 $mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
@@ -37,8 +37,8 @@ $mobile-max: media-query-breakpoints.$screen-sm-max + units.$u5 + 0.99;
 
   .dso-main-panel {
     transition:
-      min-inline-size core-viewer-grid-variables.$transition-time ease-in,
-      margin-inline-start core-viewer-grid-variables.$transition-time ease-in;
+      min-inline-size viewer-grid-variables.$transition-time ease-in,
+      margin-inline-start viewer-grid-variables.$transition-time ease-in;
   }
 }
 
@@ -78,7 +78,7 @@ button {
   position: absolute;
   line-height: 1;
   inset-block-start: units.$u1;
-  inset-inline-end: css-grid.$grid-gutter-width * 0.5;
+  inset-inline-end: grid.$grid-gutter-width * 0.5;
 }
 
 .content.invisible {
@@ -94,7 +94,7 @@ button {
   .content {
     block-size: 100%;
     padding-block: 0;
-    padding-inline: css-grid.$grid-gutter-width * 0.5;
+    padding-inline: grid.$grid-gutter-width * 0.5;
   }
 }
 
@@ -104,9 +104,9 @@ button {
   flex-grow: 0;
   position: relative;
   transition:
-    flex-basis core-viewer-grid-variables.$transition-time ease-in,
-    max-inline-size core-viewer-grid-variables.$transition-time ease-in,
-    min-inline-size core-viewer-grid-variables.$transition-time ease-in;
+    flex-basis viewer-grid-variables.$transition-time ease-in,
+    max-inline-size viewer-grid-variables.$transition-time ease-in,
+    min-inline-size viewer-grid-variables.$transition-time ease-in;
   z-index: zindex.$viewer-grid-main-panel;
 
   &.compact,
@@ -132,7 +132,7 @@ button {
   .sizing-buttons,
   .toggle-button {
     inset-inline-start: calc(100% + 1px);
-    transition: inset-inline-start core-viewer-grid-variables.$transition-time ease-in;
+    transition: inset-inline-start viewer-grid-variables.$transition-time ease-in;
     padding-block: 0 units.$u1;
     padding-inline: 0 units.$u1 * 0.5;
   }
@@ -149,16 +149,16 @@ button {
   flex-grow: 0;
   position: relative;
   transition:
-    flex-basis core-viewer-grid-variables.$transition-time ease-in,
-    max-inline-size core-viewer-grid-variables.$transition-time ease-in,
-    min-inline-size core-viewer-grid-variables.$transition-time ease-in;
+    flex-basis viewer-grid-variables.$transition-time ease-in,
+    max-inline-size viewer-grid-variables.$transition-time ease-in,
+    min-inline-size viewer-grid-variables.$transition-time ease-in;
   z-index: zindex.$viewer-grid-main-panel;
 
   .sizing-buttons {
     inset-block-start: auto;
-    inset-block-end: core-viewer-grid-variables.$sizing-buttons-block-start;
+    inset-block-end: viewer-grid-variables.$sizing-buttons-block-start;
     inset-inline-end: calc(100% + 1px);
-    transition: inset-inline-end core-viewer-grid-variables.$transition-time ease-in;
+    transition: inset-inline-end viewer-grid-variables.$transition-time ease-in;
     padding-block: 0 units.$u1;
     padding-inline: units.$u1 * 0.5 0;
 
@@ -176,8 +176,8 @@ button {
 .toggle-button {
   overflow-inline: hidden;
   position: absolute;
-  inset-block-start: core-viewer-grid-variables.$sizing-buttons-block-start;
-  inline-size: core-viewer-grid-variables.$resize-button-size + units.$u1 * 0.5;
+  inset-block-start: viewer-grid-variables.$sizing-buttons-block-start;
+  inline-size: viewer-grid-variables.$resize-button-size + units.$u1 * 0.5;
   z-index: zindex.$viewer-grid-sizing-buttons;
 }
 
@@ -217,14 +217,14 @@ slot[name="legend"] {
   display: block;
   position: absolute;
   padding-block: units.$u1;
-  padding-inline: css-grid.$grid-gutter-width * 0.5;
+  padding-inline: grid.$grid-gutter-width * 0.5;
   inset-block-start: 0;
   block-size: 100%;
-  inset-inline-start: calc(core-viewer-grid-variables.$filter-panel-max-inline-size * -1);
+  inset-inline-start: calc(viewer-grid-variables.$filter-panel-max-inline-size * -1);
   inline-size: 100%;
-  transition: inset-inline-start core-viewer-grid-variables.$transition-time ease-in;
+  transition: inset-inline-start viewer-grid-variables.$transition-time ease-in;
 
-  @media screen and (max-width: core-viewer-grid-variables.$filter-panel-inline-size) {
+  @media screen and (max-width: viewer-grid-variables.$filter-panel-inline-size) {
     inline-size: 100vi;
 
     &::before {
@@ -233,13 +233,13 @@ slot[name="legend"] {
   }
 
   @media screen and (min-width: #{media-query-breakpoints.$screen-md-min}) {
-    max-inline-size: core-viewer-grid-variables.$filter-panel-max-inline-size;
+    max-inline-size: viewer-grid-variables.$filter-panel-max-inline-size;
   }
 
   &[open] {
     inset-inline-start: 0;
     box-shadow: none;
-    border-inline-end: 1px solid core-viewer-grid-variables.$filter-panel-border-color;
+    border-inline-end: 1px solid viewer-grid-variables.$filter-panel-border-color;
   }
 
   h3 {
@@ -257,64 +257,64 @@ slot[name="legend"] {
 
 .overlay {
   padding-block: units.$u5 units.$u1;
-  padding-inline: css-grid.$grid-gutter-width * 0.5;
+  padding-inline: grid.$grid-gutter-width * 0.5;
   inset-inline-end: 0;
-  inline-size: core-viewer-grid-variables.$overlay-inline-size;
+  inline-size: viewer-grid-variables.$overlay-inline-size;
 
   &::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
   }
 
-  @media screen and (max-width: core-viewer-grid-variables.$overlay-inline-size) {
+  @media screen and (max-width: viewer-grid-variables.$overlay-inline-size) {
     inline-size: 100vi;
   }
 }
 
 :host(:not([print])[main-size="small"]) .dso-main-panel {
   @media screen and (min-width: $desktop-panels-min) {
-    flex-basis: core-viewer-grid-variables.$main-panel-small;
+    flex-basis: viewer-grid-variables.$main-panel-small;
     min-inline-size: 0;
-    max-inline-size: core-viewer-grid-variables.$main-panel-small;
+    max-inline-size: viewer-grid-variables.$main-panel-small;
   }
 }
 
 :host(:not([print])[main-size="medium"]) .dso-main-panel {
   @media screen and (min-width: $desktop-panels-min) {
-    flex-basis: core-viewer-grid-variables.$main-panel-medium;
-    min-inline-size: core-viewer-grid-variables.$main-panel-small;
-    max-inline-size: core-viewer-grid-variables.$main-panel-medium;
+    flex-basis: viewer-grid-variables.$main-panel-medium;
+    min-inline-size: viewer-grid-variables.$main-panel-small;
+    max-inline-size: viewer-grid-variables.$main-panel-medium;
   }
 }
 
 :host(:not([print])[main-size="large"]) .dso-main-panel {
   @media screen and (min-width: $desktop-panels-min) {
-    flex-basis: core-viewer-grid-variables.$main-panel-large;
-    min-inline-size: core-viewer-grid-variables.$main-panel-large-min;
-    max-inline-size: core-viewer-grid-variables.$main-panel-large-max;
+    flex-basis: viewer-grid-variables.$main-panel-large;
+    min-inline-size: viewer-grid-variables.$main-panel-large-min;
+    max-inline-size: viewer-grid-variables.$main-panel-large-max;
   }
 }
 
 :host(:not([print])[document-panel-size="small"]) .dso-document-panel {
   @media screen and (min-width: $desktop-panels-min) {
-    flex-basis: core-viewer-grid-variables.$document-panel-small;
-    min-inline-size: core-viewer-grid-variables.$document-panel-small-min;
-    max-inline-size: core-viewer-grid-variables.$document-panel-small-max;
+    flex-basis: viewer-grid-variables.$document-panel-small;
+    min-inline-size: viewer-grid-variables.$document-panel-small-min;
+    max-inline-size: viewer-grid-variables.$document-panel-small-max;
   }
 }
 
 :host(:not([print])[document-panel-size="medium"]) .dso-document-panel {
   @media screen and (min-width: $desktop-panels-min) {
-    flex-basis: core-viewer-grid-variables.$document-panel-medium;
-    min-inline-size: core-viewer-grid-variables.$document-panel-medium-min;
-    max-inline-size: core-viewer-grid-variables.$document-panel-medium-max;
+    flex-basis: viewer-grid-variables.$document-panel-medium;
+    min-inline-size: viewer-grid-variables.$document-panel-medium-min;
+    max-inline-size: viewer-grid-variables.$document-panel-medium-max;
   }
 }
 
 :host(:not([print])[document-panel-size="large"]) .dso-document-panel {
   @media screen and (min-width: $desktop-panels-min) {
-    flex-basis: core-viewer-grid-variables.$document-panel-large;
-    min-inline-size: core-viewer-grid-variables.$document-panel-large-min;
-    max-inline-size: core-viewer-grid-variables.$document-panel-large-max;
+    flex-basis: viewer-grid-variables.$document-panel-large;
+    min-inline-size: viewer-grid-variables.$document-panel-large-min;
+    max-inline-size: viewer-grid-variables.$document-panel-large-max;
   }
 }
 
@@ -338,7 +338,7 @@ slot[name="legend"] {
       inline-size: calc(100vi - 40px);
 
       &[open] {
-        border-inline-end: 1px solid core-viewer-grid-variables.$filter-panel-border-color;
+        border-inline-end: 1px solid viewer-grid-variables.$filter-panel-border-color;
       }
     }
 
@@ -350,19 +350,19 @@ slot[name="legend"] {
 
 @include filter-open-main-panel() {
   @media screen and (min-width: $desktop-panels-min) and (max-width: $mobile-max) {
-    margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
-    max-inline-size: calc(100vi - #{core-viewer-grid-variables.$filter-panel-max-inline-size});
+    margin-inline-start: viewer-grid-variables.$filter-panel-max-inline-size;
+    max-inline-size: calc(100vi - #{viewer-grid-variables.$filter-panel-max-inline-size});
   }
 }
 
 :host(:not([print])) .filter-panel {
   @media screen and (min-width: $desktop-panels-min) and (max-width: $mobile-max) {
-    inline-size: core-viewer-grid-variables.$filter-panel-max-inline-size;
-    inset-inline-start: -(core-viewer-grid-variables.$filter-panel-max-inline-size);
+    inline-size: viewer-grid-variables.$filter-panel-max-inline-size;
+    inset-inline-start: -(viewer-grid-variables.$filter-panel-max-inline-size);
   }
 }
 
-@include navbar.root($mobile-max, core-viewer-grid-variables.$navbar-actions-padding-block-end);
+@include navbar.root($mobile-max, viewer-grid-variables.$navbar-actions-padding-block-end);
 
 .dso-navbar {
   @media screen and (max-width: $mobile-max) {
@@ -444,7 +444,7 @@ slot[name="legend"] {
 
 @include filter-open-main-panel() {
   @media screen and (min-width: #{media-query-breakpoints.$screen-md-min}) {
-    margin-inline-start: core-viewer-grid-variables.$filter-panel-max-inline-size;
+    margin-inline-start: viewer-grid-variables.$filter-panel-max-inline-size;
   }
 }
 
@@ -499,7 +499,7 @@ slot[name="legend"] {
       block-size: auto;
       display: flex;
       flex-direction: row;
-      gap: css-grid.$grid-gutter-width;
+      gap: grid.$grid-gutter-width;
       overflow-block: visible;
 
       slot[name="main"] {
@@ -514,7 +514,7 @@ slot[name="legend"] {
     block-size: auto;
     box-shadow: none;
     flex-shrink: 0;
-    inline-size: core-viewer-grid-variables.$filter-panel-max-inline-size;
+    inline-size: viewer-grid-variables.$filter-panel-max-inline-size;
     margin-inline: 0;
     max-inline-size: none;
     min-inline-size: 0;

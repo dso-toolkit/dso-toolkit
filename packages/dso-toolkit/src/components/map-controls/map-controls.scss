@@ -7,7 +7,7 @@
 @use "../button/button";
 @use "../button/button.variables" as button-variables;
 
-@use "map-controls.variables" as core-map-controls-variables;
+@use "map-controls.variables" as map-controls-variables;
 
 :host {
   background-color: colors.$wit;
@@ -18,7 +18,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 100%;
-  transition: transform core-map-controls-variables.$transition-duration ease;
+  transition: transform map-controls-variables.$transition-duration ease;
   inline-size: 300px;
 }
 
@@ -45,14 +45,14 @@
     display: inline-block;
     position: absolute;
     inset-block-start: units.$u2;
-    inset-inline-end: calc(100% + core-map-controls-variables.$controls-inset);
+    inset-inline-end: calc(100% + map-controls-variables.$controls-inset);
   }
 }
 
 .toggle-visibility-button {
   position: absolute;
-  inset-inline-end: calc(100% + #{core-map-controls-variables.$controls-inset + button-variables.$map-size});
-  inset-block-start: core-map-controls-variables.$controls-inset;
+  inset-inline-end: calc(100% + #{map-controls-variables.$controls-inset + button-variables.$map-size});
+  inset-block-start: map-controls-variables.$controls-inset;
 }
 
 button.toggle-visibility-button {
@@ -63,8 +63,8 @@ button.toggle-visibility-button {
 
 .zoom-buttons {
   position: absolute;
-  inset-inline-end: calc(100% + core-map-controls-variables.$controls-inset);
-  inset-block-start: core-map-controls-variables.$controls-inset;
+  inset-inline-end: calc(100% + map-controls-variables.$controls-inset);
+  inset-block-start: map-controls-variables.$controls-inset;
 
   @media screen and (max-width: media-query-breakpoints.$screen-xs-max) {
     inset-block-start: units.$u9;
@@ -74,8 +74,8 @@ button.toggle-visibility-button {
 .close-button {
   padding: 0;
   position: absolute;
-  inset-inline-end: core-map-controls-variables.$controls-inset;
-  inset-block-start: core-map-controls-variables.$controls-inset;
+  inset-inline-end: map-controls-variables.$controls-inset;
+  inset-block-start: map-controls-variables.$controls-inset;
 }
 
 section:not([hidden]) {
