@@ -4,8 +4,6 @@
 @use "../../variables/units";
 @use "../../styles/shared/mixins/utilities.mixins";
 
-@use "../button";
-
 @include utilities.box-sizing();
 
 :host {

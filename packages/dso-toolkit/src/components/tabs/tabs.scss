@@ -3,9 +3,6 @@
 @use "../../variables/units";
 
 @use "../../variables/media-query-breakpoints";
-@use "../../variables/scaffolding";
-@use "../../variables/typography";
-@use "../link";
 
 @include utilities.box-sizing();
 

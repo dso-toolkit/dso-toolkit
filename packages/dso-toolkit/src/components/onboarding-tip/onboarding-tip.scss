@@ -6,8 +6,6 @@
 @use "../../variables/zindex";
 @use "../../styles/shared/mixins/set-colors.mixins";
 
-@use "../button";
-
 @use "onboarding-tip.variables" as onboarding-tip-variables;
 
 @include utilities.box-sizing();
