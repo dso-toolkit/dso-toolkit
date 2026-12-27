@@ -38,7 +38,3 @@ export interface ViewerGrid {
   documentPanel?: TemplateResult | string;
   overlay?: TemplateResult | string;
 }
-
-export interface ViewerGridMainExpandEvent {
-  expand: boolean;
-}
