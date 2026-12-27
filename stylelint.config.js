@@ -9,6 +9,7 @@ module.exports = {
     "stylelint-use-logical-spec",
     "./stylelint-rules/no-root-media-queries.mts",
     "./stylelint-rules/sass-use-namespace.mts",
+    "./stylelint-rules/sass-use-no-unused.mts",
     "./stylelint-rules/sass-use-path.mts",
   ],
   rules: {
@@ -24,6 +25,7 @@ module.exports = {
     "no-invalid-position-declaration": null,
     "local/no-root-media-queries": ["always", { severity: "warning" }],
     "local/sass-use-namespace": "always",
+    "local/sass-use-no-unused": "always",
     "local/sass-use-path": "always",
   },
 };
