@@ -1,5 +1,6 @@
-@use "../../utilities";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
+
 @use "link.mixins" as link-mixins;
 @use "link.variables" as link-variables;
 

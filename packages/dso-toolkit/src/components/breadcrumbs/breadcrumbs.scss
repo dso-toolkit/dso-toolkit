@@ -1,5 +1,5 @@
-@use "../breadcrumbs";
+@use "breadcrumbs.mixins" as breadcrumbs-mixins;
 
 ol.dso-breadcrumbs {
-  @include breadcrumbs.root();
+  @include breadcrumbs-mixins.root();
 }

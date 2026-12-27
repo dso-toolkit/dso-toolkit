@@ -1,5 +1,4 @@
-export type HistoryItemType =
-  "in-werking" | "besluit" | "tijdelijk-regelingdeel" | "tijdelijk-regelingdeel-besluit" | "waarschuwing" | "ontwerp";
+import { DsoHistoryItemCustomEvent, HistoryItemClickEvent, HistoryItemType } from "dso-toolkit";
 
 export interface HistoryItem {
   date: string;
@@ -10,11 +9,5 @@ export interface HistoryItem {
   type: HistoryItemType;
   warning?: string;
   current?: boolean;
-  dsoClick?: (e: CustomEvent<HistoryItemClickEvent>) => void;
-}
-
-export interface HistoryItemClickEvent {
-  originalEvent: MouseEvent;
-  /** True when user selected the page holding Ctrl, Alt or other modifiers. Can be used to determine navigation. */
-  isModifiedEvent: boolean;
+  dsoClick?: (e: DsoHistoryItemCustomEvent<HistoryItemClickEvent>) => void;
 }

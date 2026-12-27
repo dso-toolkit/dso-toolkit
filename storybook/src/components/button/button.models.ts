@@ -2,12 +2,6 @@ import { isObject } from "../../shared/is-object.js";
 import { Icon } from "../icon/icon.models.js";
 
 interface ButtonBase {
-  /**
-   * - `primary`: Primary button
-   * - `secondary`: Secondary button
-   * - `tertiary`: Tertiary button
-   * - `map`: Map button
-   */
   label: string;
   modifier?: string;
   mode?: ButtonMode;
@@ -21,9 +15,13 @@ interface ButtonBase {
 
 export type ButtonMode = "download" | "extern";
 
+export type ButtonType = "button" | "submit";
+
+export type ButtonVariant = "primary" | "secondary" | "tertiary" | "map";
+
 export interface Button extends ButtonBase {
-  variant: "primary" | "secondary" | "tertiary" | "map" | null;
-  type?: "button" | "submit";
+  variant: ButtonVariant | null;
+  type?: ButtonType;
   disabled?: boolean;
   truncate?: boolean;
   compact?: boolean;
@@ -37,13 +35,7 @@ export interface Button extends ButtonBase {
 }
 
 export interface ButtonAnchor extends ButtonBase {
-  /**
-   * - `primary`: Primary button
-   * - `secondary`: Secondary button
-   * - `tertiary`: Tertiary button
-   * - `map`: Map button
-   */
-  variant: "primary" | "secondary" | "tertiary" | "map";
+  variant: ButtonVariant;
   url: string;
 }
 

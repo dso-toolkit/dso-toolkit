@@ -3,12 +3,12 @@
 @use "../../variables/scaffolding";
 @use "../../variables/typography";
 
-@use "code.variables" as css-code-variables;
+@use "code.variables" as code-variables;
 
 code {
-  background-color: css-code-variables.$background-color;
+  background-color: code-variables.$background-color;
   border-radius: scaffolding.$border-radius-base;
-  color: css-code-variables.$color;
+  color: code-variables.$color;
   font-family: typography.$font-family-monospace;
   font-size: 90%;
   line-height: math.div(typography.$line-height-base, 0.9);

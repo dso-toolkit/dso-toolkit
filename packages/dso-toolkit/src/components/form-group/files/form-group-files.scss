@@ -1,13 +1,12 @@
-@use "../../../utilities";
-@use "../../../variables/units";
+@use "../../../styles/shared/di";
+@use "../../../styles/shared/mixins/utilities.mixins";
 @use "../../../variables/colors";
 @use "../../../variables/media-query-breakpoints";
 @use "../../../variables/typography";
+@use "../../../variables/units";
+
 @use "../../button";
 
-@use "../../../di";
-
-@use "../form-group.variables" as form-group-variables;
 @use "../form-group.mixins" as form-group-mixins;
 
 .form-group.dso-files {

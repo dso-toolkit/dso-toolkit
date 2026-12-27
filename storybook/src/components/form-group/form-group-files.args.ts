@@ -1,12 +1,13 @@
 import { ArgTypes } from "@storybook/web-components-vite";
 
-import { FormGroupFiles, FormGroupFilesFile } from "./form-group-files.models.js";
+import { FormGroupFiles, FormGroupFilesAddFileButtonVariant, FormGroupFilesFile } from "./form-group-files.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupFilesArgs {
   id: string;
   label: string;
-  addFileButtonVariant: "primary" | "secondary";
-  state?: "invalid" | "valid";
+  addFileButtonVariant: FormGroupFilesAddFileButtonVariant;
+  state?: FormGroupState;
   required: boolean;
   disabled: false;
   errorText: string;

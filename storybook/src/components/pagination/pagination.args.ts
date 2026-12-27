@@ -35,10 +35,7 @@ export function paginationArgsMapper(a: PaginationArgs): Pagination {
     ...a,
     totalPages,
     currentPage,
-    dsoSelectPage: (event) => {
-      event.detail.originalEvent.preventDefault();
-      a.dsoSelectPage(event.detail);
-    },
+    dsoSelectPage: (e) => a.dsoSelectPage(e.detail),
     formatHref: (page) => "#" + page,
   };
 }

@@ -1,4 +1,7 @@
-import { getActiveElement } from "@dso-toolkit/core/src/utils/get-active-element";
+/** Geeft het element met focus, ook als dat in een shadow DOM staat. */
+function getActiveElement({ activeElement }: DocumentOrShadowRoot): Element | null {
+  return (activeElement?.shadowRoot && getActiveElement(activeElement.shadowRoot)) ?? activeElement;
+}
 
 /**
  * Safari geeft een link of button bij een muisklik geen focus. De focus gaat dan naar niets en de focusout heeft geen

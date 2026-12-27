@@ -1,5 +1,5 @@
-@use "../label-group";
+@use "label-group.mixins" as label-group-mixins;
 
 .dso-label-group {
-  @include label-group.root();
+  @include label-group-mixins.root();
 }

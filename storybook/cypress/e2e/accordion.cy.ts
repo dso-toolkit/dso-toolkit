@@ -1,4 +1,4 @@
-import { IconAlias } from "../../src/components/icon/icon.models.js";
+import { IconAlias } from "dso-toolkit";
 
 describe("Accordion", () => {
   beforeEach(() => {

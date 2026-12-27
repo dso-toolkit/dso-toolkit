@@ -1,8 +1,8 @@
-import { DsoSegmentedButtonCustomEvent } from "@dso-toolkit/core";
+import { DsoSegmentedButtonCustomEvent, SegmentedButtonChangeEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { SegmentedButton, SegmentedButtonChangeEvent } from "./segmented-button.models.js";
+import { SegmentedButton } from "./segmented-button.models.js";
 
 export function segmentedButtonTemplate({
   options,

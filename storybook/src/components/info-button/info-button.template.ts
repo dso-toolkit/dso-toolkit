@@ -9,7 +9,7 @@ export function infoButtonTemplate({ label, active, toggletipPlacement, dsoToggl
       label=${label}
       ?active=${active}
       toggletip-placement=${ifDefined(toggletipPlacement)}
-      @dsoToggle=${(e: CustomEvent) => dsoToggle?.(e.detail)}
+      @dsoToggle=${dsoToggle}
     >
       ${children && html`<div slot="toggletip">${children}</div>`}
     </dso-info-button>

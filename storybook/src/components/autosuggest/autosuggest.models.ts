@@ -1,6 +1,10 @@
+import {
+  AutosuggestMarkFunction,
+  AutosuggestSuggestion,
+  AutosuggestSuggestionGroup,
+  DsoAutosuggestCustomEvent,
+} from "dso-toolkit";
 import { TemplateResult } from "lit-html";
-
-export type AutosuggestMarkItem = { mark: string } | string;
 
 export interface Autosuggest {
   suggestions: AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null;
@@ -8,26 +12,9 @@ export interface Autosuggest {
   loadingLabel?: string;
   loadingDelayed?: number;
   notFoundLabel?: string;
-  dsoChange: (value: CustomEvent<string>) => void;
-  dsoSelect: (suggestion: CustomEvent<AutosuggestSuggestion>) => void;
-  dsoSearch: (value: CustomEvent<string>) => void;
+  dsoChange: (e: DsoAutosuggestCustomEvent<string>) => void;
+  dsoSelect: (e: DsoAutosuggestCustomEvent<AutosuggestSuggestion>) => void;
+  dsoSearch: (e: DsoAutosuggestCustomEvent<string>) => void;
   children: TemplateResult | string;
-  mark?: (
-    suggestion: AutosuggestSuggestion,
-    text: string,
-    type: "value" | "type" | "extra",
-    extraIndex?: number,
-  ) => AutosuggestMarkItem[];
-}
-
-export interface AutosuggestSuggestion {
-  extras?: string[];
-  value: string;
-  type?: string;
-  item?: unknown;
-}
-
-export interface AutosuggestSuggestionGroup {
-  groupLabel: string;
-  suggestions: AutosuggestSuggestion[];
+  mark?: AutosuggestMarkFunction;
 }

@@ -5,11 +5,12 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { FormGroupTextarea } from "./form-group-textarea.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupTextareaArgs {
   id: string;
   label: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupState;
   value: string;
   required: boolean;
   disabled: boolean;
@@ -151,7 +152,7 @@ export function formGroupTextareaArgsMapper(a: FormGroupTextareaArgs): FormGroup
     infoButton:
       a.infoButtonLabel && a.infoText
         ? {
-            dsoToggle: a.infoButtonHandler,
+            dsoToggle: (e) => a.infoButtonHandler(e.detail),
             active: a.infoActive,
             label: a.infoButtonLabel,
           }
@@ -161,7 +162,7 @@ export function formGroupTextareaArgsMapper(a: FormGroupTextareaArgs): FormGroup
         ? {
             active: a.infoActive,
             fixed: a.infoFixed,
-            dsoClose: a.infoCloseHandler,
+            dsoClose: (e) => a.infoCloseHandler(e.detail),
             closeLabel: `Sluit toelichting ${a.label}`,
             content: a.infoText,
           }

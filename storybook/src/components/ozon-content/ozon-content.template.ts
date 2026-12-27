@@ -1,3 +1,4 @@
+import { DsoOzonContentCustomEvent, OzonContentClickEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -23,7 +24,13 @@ export function ozonContentTemplate({
       .begripResolver=${ifDefined(begripResolver)}
       ?inline=${inline}
       ?annotated=${annotated}
-      @dsoClick=${ifDefined(dsoClick)}
+      @dsoClick=${(e: DsoOzonContentCustomEvent<OzonContentClickEvent>) => {
+        if (e.detail.type === "IntRef" && !e.detail.isModifiedEvent) {
+          e.detail.originalEvent.preventDefault();
+        }
+
+        dsoClick(e);
+      }}
       @dsoOzonContentMarkItemHighlight=${ifDefined(dsoOzonContentMarkItemHighlight)}
     >
     </dso-ozon-content>

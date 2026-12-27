@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { DropdownMenuVariant } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
@@ -8,7 +9,7 @@ import { DropdownMenu, DropdownMenuGroup } from "./dropdown-menu.models.js";
 
 export interface DropdownMenuArgs {
   buttonLabel: string;
-  buttonVariant: "primary" | "secondary" | "tertiary";
+  buttonVariant: DropdownMenuVariant;
   checkable: boolean;
   dropdownMenuPosition: "left" | "right";
   groups: DropdownMenuGroup[];

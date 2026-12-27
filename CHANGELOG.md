@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Changed
+* **BREAKING** Packages: `@dso-toolkit/core` samenvoegen met `dso-toolkit` ([#3931](https://github.com/dso-toolkit/dso-toolkit/issues/3931))
+
 ### Task
 * Website: toon alle blogposts in de zijbalk ([#4180](https://github.com/dso-toolkit/dso-toolkit/issues/4180))
 

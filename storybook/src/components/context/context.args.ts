@@ -1,10 +1,10 @@
 import { ArgTypes } from "@storybook/web-components-vite";
 import { TemplateResult } from "lit-html";
 
-import { Context } from "./context.models.js";
+import { Context, ContextType } from "./context.models.js";
 
 export interface ContextArgs {
-  type: "legend" | "label";
+  type: ContextType;
   alignLeft: boolean;
 }
 

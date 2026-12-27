@@ -1,10 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { CardContainerMode } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { noControl } from "../../shared/no-control.js";
 import { CardArgs, cardArgsMapper } from "../card/card.args.js";
 
-import { CardContainer, CardContainerMode } from "./card-container.models.js";
+import { CardContainer } from "./card-container.models.js";
 
 export interface CardContainerArgs {
   mode: CardContainerMode;

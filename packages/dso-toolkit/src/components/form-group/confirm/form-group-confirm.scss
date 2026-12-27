@@ -4,8 +4,9 @@
 @use "../../../variables/media-query-breakpoints";
 
 @use "../../grid";
-@use "../form-group.variables" as form-group-variables;
+
 @use "../form-group.mixins" as form-group-mixins;
+@use "../form-group.variables" as form-group-variables;
 
 .form-group.dso-confirm {
   &.dso-invalid {

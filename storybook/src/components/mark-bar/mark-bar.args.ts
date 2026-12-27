@@ -8,7 +8,7 @@ import { noControl } from "../../shared/no-control.js";
 import { MarkBar } from "./mark-bar.models.js";
 
 export interface MarkBarArgs {
-  value: string;
+  value?: string;
   label: string;
   current: number;
   totalCount: number;
@@ -19,7 +19,7 @@ export interface MarkBarArgs {
   dsoClear: HandlerFunction;
 }
 
-export const markBarArgs: Omit<MarkBarArgs, "value"> = {
+export const markBarArgs: MarkBarArgs = {
   label: "Zoeken binnen gehele document, en verder dan dat.",
   current: 1,
   totalCount: 8,
@@ -63,6 +63,9 @@ export function markBarArgsMapper(a: MarkBarArgs): MarkBar {
 
   return {
     ...a,
-    dsoInput: (e) => a.dsoInput(e),
+    dsoInput: (e) => a.dsoInput(e.detail),
+    dsoNext: (e) => a.dsoNext(e.detail),
+    dsoPrevious: (e) => a.dsoPrevious(e.detail),
+    dsoClear: (e) => a.dsoClear(e.detail),
   };
 }

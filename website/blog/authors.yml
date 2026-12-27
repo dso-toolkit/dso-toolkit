@@ -1,35 +1,33 @@
 tfrijsewijk:
   name: Thomas Rijsewijk
-  title: DSO Toolkit Product Owner & Architect
+  title: Architect
   url: https://github.com/tfrijsewijk
   image_url: https://github.com/tfrijsewijk.png
-anneke:
-  name: Anneke Sinnema
-  title: DSO Toolkit Maintainer
-  url: https://github.com/anneke
-  image_url: https://github.com/anneke.png
-hansgrimm:
-  name: Hans Grimm
-  title: DSO Toolkit Maintainer
-  url: https://github.com/hansgrimm
-  image_url: https://github.com/hansgrimm.png
 iterox:
   name: Eric Tamminga
-  title: DSO Toolkit Maintainer
+  title: Maintainer
   url: https://github.com/iterox
   image_url: https://github.com/iterox.png
 cvanderleij:
   name: Chris van der Leij
-  title: DSO Toolkit Maintainer
+  title: Maintainer
   url: https://github.com/cvanderleij-ilionx
   image_url: https://github.com/cvanderleij-ilionx.png
 xiangjuzou-prog:
   name: Xiangju Zou
-  title: DSO Toolkit Maintainer
+  title: Maintainer
   url: https://github.com/xiangjuzou-prog
   image_url: https://github.com/xiangjuzou-prog.png
 wouterheldens:
   name: Wouter Heldens
-  title: DSO Toolkit Maintainer
+  title: Maintainer
   url: https://github.com/wheldens
   image_url: https://github.com/wheldens.png
+anneke:
+  name: Anneke Sinnema
+  url: https://github.com/anneke
+  image_url: https://github.com/anneke.png
+hansgrimm:
+  name: Hans Grimm
+  url: https://github.com/hansgrimm
+  image_url: https://github.com/hansgrimm.png

@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { TooltipPlacement } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 
@@ -10,7 +11,7 @@ import { OnboardingTip, onboardingTipPlacements } from "./onboarding-tip.models.
 export interface OnboardingTipArgs {
   id: string;
   box: number | undefined;
-  placement: (typeof onboardingTipPlacements)[number];
+  placement: TooltipPlacement;
   dsoClose: HandlerFunction;
 }
 

@@ -1,5 +1,5 @@
-@use "../application-heading";
+@use "application-heading.mixins" as application-heading-mixins;
 
 .dso-app-heading {
-  @include application-heading.root();
+  @include application-heading-mixins.root();
 }

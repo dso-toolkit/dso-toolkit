@@ -1,3 +1,4 @@
+import { DropdownMenuItemClickEvent, DsoDropdownMenuItemCustomEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -15,7 +16,13 @@ export function dropdownMenuTemplate({ label, variant, checkable, groups }: Drop
                   .type=${item.type}
                   .href=${"href" in item ? item.href : undefined}
                   ?checked=${item.checked}
-                  @dsoClick=${ifDefined(item.dsoClick)}
+                  @dsoClick=${(e: DsoDropdownMenuItemCustomEvent<DropdownMenuItemClickEvent>) => {
+                    if (item.type === "link" && !e.detail.isModifiedEvent) {
+                      e.detail.originalEvent.preventDefault();
+                    }
+
+                    item.dsoClick?.(e);
+                  }}
                   >${item.label}</dso-dropdown-menu-item
                 >
               `,

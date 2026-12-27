@@ -1,0 +1,183 @@
+---
+authors: [tfrijsewijk]
+date: 2026-12-27
+---
+
+# DSO Toolkit v107.0.0 👋
+
+Deze release bevat **BREAKING** changes: `@dso-toolkit/core` is samengevoegd in `dso-toolkit`, en een aantal types van de Web Components is gewijzigd.
+
+## Vertrek Thomas
+
+Dit is tevens mijn laatste DSO Toolkit release 👋 Na 8 jaar neem ik afscheid van het DSO Toolkit team. Het was een geweldige ervaring om samen te werken aan dit project en bij te dragen aan de ontwikkeling van de DSO Toolkit, en het DSO-LV als geheel.
+
+Bedankt voor het vertrouwen en de samenwerking!
+
+Groet,\
+Thomas
+
+<!-- truncate -->
+
+## Waarom
+
+In het epic "Platform versimpelen" [#3928](https://github.com/dso-toolkit/dso-toolkit/issues/3928) maken we het platform eenvoudiger te gebruiken en te onderhouden. De HTML/CSS componenten (`dso-toolkit`) en de Web Components (`@dso-toolkit/core`) zijn onlosmakelijk met elkaar verbonden en worden altijd samen gebruikt. Toch moesten afnemers twee packages installeren en de versies op elkaar afstemmen. Vanaf 107.0.0 is er nog maar één basis package: `dso-toolkit`.
+
+`@dso-toolkit/react` en `@dso-toolkit/angular` blijven bestaan als optionele framework bindings, met een peerDependency op `dso-toolkit` in plaats van op `@dso-toolkit/core`.
+
+## Migratiepad
+
+### 1. Vervang `@dso-toolkit/core` door `dso-toolkit`
+
+De Web Components zitten nu in `dso-toolkit`. Verwijder `@dso-toolkit/core` en installeer `dso-toolkit`:
+
+```sh
+npm uninstall @dso-toolkit/core
+npm install dso-toolkit@107.0.0
+```
+
+Gebruik je `@dso-toolkit/angular` of `@dso-toolkit/react`? Installeer die dan in hetzelfde commando, bijvoorbeeld:
+
+```sh
+npm uninstall @dso-toolkit/core
+npm install dso-toolkit@107.0.0 @dso-toolkit/angular@107.0.0
+```
+
+### 2. Vervang imports
+
+| Oud                                     | Nieuw                             |
+| --------------------------------------- | --------------------------------- |
+| `@dso-toolkit/core`                     | `dso-toolkit`                     |
+| `@dso-toolkit/core/loader`              | `dso-toolkit/loader`              |
+| `@dso-toolkit/core/dist/components/...` | `dso-toolkit/dist/components/...` |
+| `@dso-toolkit/core/dist/bundle/...`     | `dso-toolkit/dist/bundle/...`     |
+
+Types die je eerder uit `@dso-toolkit/core` importeerde, importeer je nu op dezelfde manier uit `dso-toolkit`. Alle types van de Web Components komen nu uit de root, ook de geneste types zoals `MarkTextText` en `HeaderClickEvent`. Importeer je een type uit `dist/types/...`, importeer het dan uit `dso-toolkit`. Bijvoorbeeld:
+
+```diff
+- import { HeaderEvent } from "@dso-toolkit/core";
+- import { HeaderClickEvent } from "@dso-toolkit/core/dist/types/components/header/header.interfaces";
++ import { HeaderClickEvent, HeaderEvent } from "dso-toolkit";
+```
+
+### 3. Gewijzigde types
+
+Zeven types hebben een nieuwe naam. `AccordionSectionStatus` heet nu naar de prop `status`, en de andere zes beginnen nu met de naam van het component of subcomponent:
+
+| Oud                             | Nieuw                        |
+| ------------------------------- | ---------------------------- |
+| `AccordionSectionState`         | `AccordionSectionStatus`     |
+| `AccordionHeading`              | `AccordionSectionHeading`    |
+| `Suggestion`                    | `AutosuggestSuggestion`      |
+| `SuggestionGroup`               | `AutosuggestSuggestionGroup` |
+| `DsoScrollEndEvent`             | `ScrollableScrollEndEvent`   |
+| `Wijzigactie` van Map Layer     | `MapLayerWijzigactie`        |
+| `Wijzigactie` van Plekinfo Card | `PlekinfoCardWijzigactie`    |
+
+Vervang de naam in je imports en type-annotaties:
+
+```diff
+- import { AccordionSectionState } from "@dso-toolkit/core";
++ import { AccordionSectionStatus } from "dso-toolkit";
+```
+
+#### Modal en Image Overlay
+
+Gebruik je Modal of Image Overlay met TypeScript? Twee props accepteerden elke `string`, en accepteren nu alleen de waarden die het component kent:
+
+| Component     | Prop          | Type                      | Waarden                                |
+| ------------- | ------------- | ------------------------- | -------------------------------------- |
+| Modal         | `dialogRole`  | `ModalRole`               | `"dialog"`, `"alert"`, `"alertdialog"` |
+| Image Overlay | `wijzigactie` | `ImageOverlayWijzigactie` | `"voegtoe"`, `"verwijder"`             |
+
+Schrijf je een van deze waarden direct in je template, dan hoef je niets te doen:
+
+```tsx
+<DsoModal dialogRole="alertdialog" />
+```
+
+Een waarde die niet in de tabel staat, geeft nu een fout in TypeScript. Voorheen werd die stil geaccepteerd:
+
+```tsx
+<DsoModal dialogRole="alertdialoog" /> // Fout: deze waarde bestaat niet
+```
+
+Komt de waarde uit een variabele van het type `string`, dan geeft TypeScript nu een fout. Geef de variabele het nieuwe type:
+
+```diff
++ import { ModalRole } from "dso-toolkit";
++
+- const dialogRole: string = isUrgent ? "alertdialog" : "dialog";
++ const dialogRole: ModalRole = isUrgent ? "alertdialog" : "dialog";
+
+  <DsoModal dialogRole={dialogRole} />
+```
+
+### 4. CSS
+
+`dso-toolkit/dist/dso.css` blijft ongewijzigd beschikbaar. `dso.min.css` en de bijbehorende sourcemaps (`*.map`) vervallen; minify je stylesheets zelf als je dat nodig hebt.
+
+### 5. SCSS
+
+De variables blijven beschikbaar onder `dso-toolkit/src/variables`. Aan je bestaande imports hoef je niets te veranderen:
+
+```scss
+@use "dso-toolkit/src/variables/colors";
+```
+
+De andere SCSS in `dso-toolkit/src` is intern en kan in elke versie wijzigen. Gebruik die dus niet.
+
+Nieuw is dat je de variables ook met een `pkg:`-URL kunt importeren. Je hebt dan geen pad naar `src` meer nodig:
+
+```scss
+@use "pkg:dso-toolkit/variables/colors";
+```
+
+Hiervoor heb je Sass 1.71 of nieuwer nodig, en je moet de [Node.js package importer](https://sass-lang.com/documentation/js-api/classes/nodepackageimporter/) aanzetten in je build:
+
+```js
+import * as sass from "sass";
+
+sass.compile("style.scss", { importers: [new sass.NodePackageImporter()] });
+```
+
+### 6. `exports`
+
+`package.json` van `dso-toolkit` heeft een `exports` veld. Deep imports buiten de volgende paden werken niet meer:
+
+- `.`
+- `./loader`
+- `./dist/components` en `./dist/components/*`
+- `./dist/bundle` en `./dist/bundle/*`
+- `./dist/dso.css`
+- `./src/*`, waarvan alleen `src/variables` voor afnemers is
+- `./variables/*`
+- `./assets/*`
+- `./package.json`
+
+### 7. CDN
+
+Nieuwe versies worden vanaf 107.0.0 alleen nog gepubliceerd onder `https://cdn.dso-toolkit.nl/dso-toolkit/<versie>/`.
+Dit geldt voor de Web Components (`dso-toolkit.esm.js`) en de globale stylesheet (`dso.css`).
+
+Voor deze versie zijn ook SRI-hashes beschikbaar, zodat je zowel de stylesheet als de Web Components met een `integrity`-attribuut kunt laden, bijvoorbeeld:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.dso-toolkit.nl/dso-toolkit/107.0.0/dist/dso.css"
+  integrity="sha384-<hash uit hashes.json>"
+  crossorigin="anonymous"
+/>
+<script
+  type="module"
+  src="https://cdn.dso-toolkit.nl/dso-toolkit/107.0.0/dist/dso-toolkit/dso-toolkit.esm.js"
+  integrity="sha384-<hash uit hashes.json>"
+  crossorigin="anonymous"
+></script>
+```
+
+Onder `https://cdn.dso-toolkit.nl/@dso-toolkit/core/<versie>/` komen geen nieuwe versies meer bij; bestaande versies (`<107.0.0`) blijven daar wel beschikbaar. Per versie is er één `hashes.json` met de SRI-hashes (`sha384`/`sha512`) voor alle build artifacts.
+
+## Vragen?
+
+Loop je tegen problemen aan bij het migreren, meld je dan via [#3931](https://github.com/dso-toolkit/dso-toolkit/issues/3931) of in onze Slack.

@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { SegmentedButtonOption } from "dso-toolkit";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
 
@@ -7,7 +8,7 @@ import { argTypeAction } from "../../shared/arg-type-action.js";
 import { SegmentedButton } from "./segmented-button.models.js";
 
 export interface SegmentedButtonArgs {
-  options: SegmentedButton["options"];
+  options: SegmentedButtonOption[];
   activeOption?: number;
   dsoChange: HandlerFunction;
   segmentedAriaRequired?: boolean;

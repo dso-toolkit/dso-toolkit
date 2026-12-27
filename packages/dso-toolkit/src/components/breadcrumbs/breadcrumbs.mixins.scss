@@ -1,7 +1,7 @@
-@use "../../variables/units";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
+@use "../../variables/units";
 
-@use "../../utilities";
 @use "../link";
 
 @mixin root() {

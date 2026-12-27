@@ -12,7 +12,7 @@
       "cypress-axe",
       "cypress-real-events",
       "@simonsmith/cypress-image-snapshot/types",
-      "@dso-toolkit/core"
+      "dso-toolkit"
     ],
     "forceConsistentCasingInFileNames": true
   },

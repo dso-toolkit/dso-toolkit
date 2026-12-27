@@ -1,5 +1,7 @@
+import { ProgressIndicatorSize } from "dso-toolkit";
+
 export interface ProgressIndicator {
   label?: string;
-  size?: "small" | "medium" | "large";
+  size?: ProgressIndicatorSize;
   block?: boolean;
 }

@@ -1,4 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
+import { AutosuggestSuggestion, AutosuggestSuggestionGroup } from "dso-toolkit";
 import { html } from "lit-html";
 import { fn } from "storybook/test";
 
@@ -6,7 +7,6 @@ import { buttonTemplate } from "../button/button.template.js";
 
 import { AutosuggestArgs, autosuggestArgTypes } from "./autosuggest.args.js";
 import { fetchSuggestionGroups, fetchSuggestions, mark } from "./autosuggest.demo.js";
-import { AutosuggestSuggestion, AutosuggestSuggestionGroup } from "./autosuggest.models.js";
 import { autosuggestTemplate } from "./autosuggest.template.js";
 
 type AutosuggestStory = StoryObj<AutosuggestArgs>;
@@ -52,7 +52,7 @@ const autosuggestConnector: AutosuggestConnector = ([
   children: html`<input id="autosuggestInputId" type="text" class="form-control" />`,
   suggestions: null,
   dsoChange(e) {
-    dsoChange(e);
+    dsoChange(e.detail);
 
     if (loadingDelayed) {
       setTimeout(() => {
@@ -70,8 +70,8 @@ const autosuggestConnector: AutosuggestConnector = ([
       processSuggestions(this.suggestions);
     }
   },
-  dsoSelect,
-  dsoSearch,
+  dsoSelect: (e) => dsoSelect(e.detail),
+  dsoSearch: (e) => dsoSearch(e.detail),
   loading,
   loadingLabel,
   loadingDelayed,

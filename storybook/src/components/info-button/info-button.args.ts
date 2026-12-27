@@ -1,14 +1,15 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { TooltipPlacement } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { InfoButton, InfoButtonTooltipPlacement } from "./info-button.models.js";
+import { InfoButton } from "./info-button.models.js";
 
 export interface InfoButtonArgs {
   active: boolean;
-  toggletipPlacement: InfoButtonTooltipPlacement;
+  toggletipPlacement: TooltipPlacement;
   label: string;
   dsoToggle: HandlerFunction;
 }
@@ -34,5 +35,5 @@ export const infoButtonArgTypes: ArgTypes<InfoButtonArgs> = {
 };
 
 export function infoButtonArgsMapper(a: InfoButtonArgs, children?: TemplateResult): InfoButton {
-  return { ...a, children };
+  return { ...a, dsoToggle: (e) => a.dsoToggle(e.detail), children };
 }

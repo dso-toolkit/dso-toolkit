@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { OzonContentBegripResolver, OzonContentUrlResolver } from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
 import { HandlerFunction } from "storybook/actions";
 
@@ -7,7 +8,7 @@ import { isOdd } from "../../shared/is-odd.js";
 import { noControl } from "../../shared/no-control.js";
 
 import { begripResolver } from "./ozon-content.content.js";
-import { OzonContent, OzonContentBegripResolver, OzonContentUrlResolver } from "./ozon-content.models.js";
+import { OzonContent } from "./ozon-content.models.js";
 
 export interface OzonContentArgs {
   content: string;
@@ -68,13 +69,7 @@ export function ozonContentArgsMapper(a: OzonContentArgs): OzonContent {
             )
       : undefined,
     dsoOzonContentMarkItemHighlight: (e) => dsoOzonContentMarkItemHighlight(e.detail),
-    dsoClick: (e) => {
-      if (e.detail.type === "IntRef" && !e.detail.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-      }
-
-      dsoClick(e.detail);
-    },
+    dsoClick: (e) => dsoClick(e.detail),
     urlResolver: (name, attribute, value, element) => {
       if (!value) {
         return "";

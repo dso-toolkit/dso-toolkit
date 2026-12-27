@@ -1,7 +1,7 @@
-import { DsoPanelCustomEvent } from "@dso-toolkit/core";
+import { DsoPanelCustomEvent, PanelCloseEvent } from "dso-toolkit";
 import { html } from "lit-html";
 
-import { Panel, PanelCloseEvent } from "./panel.models.js";
+import { Panel } from "./panel.models.js";
 
 export function panelTemplate({ children, heading, dsoCloseClick, emphasized }: Panel) {
   return html`<dso-panel

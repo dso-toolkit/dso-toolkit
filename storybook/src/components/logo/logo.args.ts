@@ -45,13 +45,7 @@ export function logoArgsMapper(a: LogoArgs): Logo {
     labelUrl: a.labelUrl,
     logoUrl: a.logoUrl,
     ribbon: a.ribbon,
-    dsoLogoClick: (event) => {
-      event.detail.originalEvent.preventDefault();
-      a.dsoLogoClick?.(event.detail);
-    },
-    dsoLabelClick: (event) => {
-      event.detail.originalEvent.preventDefault();
-      a.dsoLabelClick?.(event.detail);
-    },
+    dsoLogoClick: (e) => a.dsoLogoClick?.(e.detail),
+    dsoLabelClick: (e) => a.dsoLabelClick?.(e.detail),
   };
 }

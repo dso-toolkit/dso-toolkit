@@ -1,4 +1,15 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import {
+  BadgeStatus,
+  DocumentComponentAnnotationsWijzigactie,
+  DocumentComponentInputType,
+  DocumentComponentMode,
+  DocumentComponentType,
+  DocumentComponentWijzigactie,
+  LabelStatus,
+  OzonContentBegripResolver,
+  OzonContentUrlResolver,
+} from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
@@ -6,18 +17,8 @@ import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 import { isOdd } from "../../shared/is-odd.js";
-import { BadgeStatus } from "../badge/badge.models.js";
-import { LabelStatus } from "../label/label.models.js";
-import { OzonContentBegripResolver, OzonContentUrlResolver } from "../ozon-content/ozon-content.models.js";
 
-import {
-  DocumentComponent,
-  DocumentComponentAnnotationsWijzigactie,
-  DocumentComponentInputType,
-  DocumentComponentMode,
-  DocumentComponentType,
-  DocumentComponentWijzigactie,
-} from "./document-component.models.js";
+import { DocumentComponent } from "./document-component.models.js";
 
 const BADGE_STATUS_OPTIONS: (BadgeStatus | undefined)[] = [
   undefined,
@@ -76,7 +77,7 @@ export interface DocumentComponentArgs {
   badgeStatus?: BadgeStatus;
   badgeTooltip?: string;
   dsoAnnotationToggle: HandlerFunction;
-  dsoToggle: HandlerFunction;
+  dsoOpenToggle: HandlerFunction;
   dsoMarkItemHighlight: HandlerFunction;
   filtered: boolean;
   gereserveerd: DocumentComponentInputType;
@@ -102,10 +103,7 @@ export interface DocumentComponentArgs {
   ozonContentBegripResolver?: OzonContentBegripResolver;
 }
 
-export const documentComponentArgs: Omit<
-  DocumentComponentArgs,
-  "dsoToggle" | "dsoMarkItemHighlight" | "dsoTableOfContentsClick" | "dsoOzonContentClick"
-> = {
+export const documentComponentArgs: DocumentComponentArgs = {
   annotated: true,
   badge: undefined,
   badgeStatus: undefined,
@@ -127,7 +125,11 @@ export const documentComponentArgs: Omit<
   mode: "document",
   kop: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Kop xmlns='https://standaarden.overheid.nl/stop/imop/tekst/'><Label>Artikel</Label><Nummer>13.12c</Nummer><Opschrift>NootInKop III <Noot type='voet' id='N8'><NootNummer>8</NootNummer><Al>Thomas en Eric test 3.</Al></Noot>Opschrift</Opschrift></Kop>",
   dsoAnnotationToggle: fn(),
+  dsoMarkItemHighlight: fn(),
+  dsoOpenToggle: fn(),
+  dsoOzonContentClick: fn(),
   dsoRecursiveToggle: fn(),
+  dsoTableOfContentsClick: fn(),
 };
 
 export const documentComponentArgTypes: ArgTypes<DocumentComponentArgs> = {
@@ -159,7 +161,7 @@ export const documentComponentArgTypes: ArgTypes<DocumentComponentArgs> = {
     },
   },
   dsoAnnotationToggle: argTypeAction(),
-  dsoToggle: argTypeAction(),
+  dsoOpenToggle: argTypeAction(),
   dsoMarkItemHighlight: argTypeAction(),
   dsoOzonContentClick: argTypeAction(),
   dsoTableOfContentsClick: argTypeAction(),
@@ -284,21 +286,11 @@ export function documentComponentMapper(
   return {
     ...a,
     href: a.mode === "table-of-contents" ? "/document/id" : undefined,
-    dsoTableOfContentsClick: (e) => {
-      if (!e.detail.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-      }
-
-      a.dsoTableOfContentsClick(e.detail);
-    },
-    dsoOzonContentClick: (e) => {
-      if (e.detail.ozonContentClick.type === "IntRef" && !e.detail.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-      }
-
-      a.dsoOzonContentClick(e.detail);
-    },
-    dsoToggle: (e) => a.dsoToggle(e.detail),
+    dsoTableOfContentsClick: (e) => a.dsoTableOfContentsClick(e.detail),
+    dsoOzonContentClick: (e) => a.dsoOzonContentClick(e.detail),
+    dsoMarkItemHighlight: (e) => a.dsoMarkItemHighlight(e.detail),
+    dsoOpenToggle: (e) => a.dsoOpenToggle(e.detail),
+    dsoRecursiveToggle: (e) => a.dsoRecursiveToggle(e.detail),
     children: a.open || a.openAnnotation ? children : undefined,
     mark: searchTerm
       ? (text) =>

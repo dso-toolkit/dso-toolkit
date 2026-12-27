@@ -1,19 +1,17 @@
 @use "sass:math";
 
-@use "../../variables/units";
+@use "../../styles/shared/di";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/typography";
+@use "../../variables/units";
 @use "../../variables/zindex";
+
 @use "../form-control";
+@use "../grid";
 @use "../heading";
 
-@use "../../di";
-
-@use "../grid";
-
 @use "form-group.variables" as form-group-variables;
-
 @use "checkboxes/form-group-checkboxes";
 @use "confirm/form-group-confirm";
 @use "files/form-group-files";

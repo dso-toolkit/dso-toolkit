@@ -1,10 +1,11 @@
+import { AccordionVariant } from "dso-toolkit";
 import { html } from "lit-html";
 
 import { getAnimatedFormContent } from "../../example-pages/Patronen/animated-form.content.js";
 import { iconTemplate } from "../icon/icon.template.js";
 import { richContentTemplate } from "../rich-content/rich-content.template.js";
 
-import { AccordionSection, AccordionVariant } from "./accordion.models.js";
+import { AccordionSection } from "./accordion.models.js";
 import { accordionTemplate } from "./accordion.template.js";
 
 function section1(): AccordionSection {

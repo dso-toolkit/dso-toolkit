@@ -1,50 +1,16 @@
-import { TemplateResult } from "lit-html";
-
-export type AdvancedSelectVariant = "primary" | "success" | "info" | "warning" | "error" | "attention";
-
-export interface AdvancedSelectOption {
-  label: string;
-  selectedLabel?: string;
-  value?: TemplateResult | string;
-}
-
-export interface AdvancedSelectGroupRedirect {
-  label: string;
-  href: string;
-}
-
-export interface AdvancedSelectGroup {
-  label: string;
-  badgeLabel?: string;
-  activeLabel?: string;
-  summaryCounter?: boolean;
-  redirect?: AdvancedSelectGroupRedirect;
-  options: AdvancedSelectOption[];
-  variant?: AdvancedSelectVariant;
-  toggletip?: string;
-}
-
-export interface AdvancedSelectPlaceholder {
-  label: string;
-  redirect?: AdvancedSelectGroupRedirect;
-  placeholder: string;
-}
+import {
+  AdvancedSelectChangeEvent,
+  AdvancedSelectGroup,
+  AdvancedSelectOption,
+  AdvancedSelectPlaceholder,
+  AdvancedSelectRedirectEvent,
+  DsoAdvancedSelectCustomEvent,
+} from "dso-toolkit";
 
 export interface AdvancedSelect {
-  options: (AdvancedSelectOption | AdvancedSelectGroup | AdvancedSelectPlaceholder)[];
-  active?: AdvancedSelectOption;
+  options: (AdvancedSelectOption<unknown> | AdvancedSelectGroup<unknown> | AdvancedSelectPlaceholder)[];
+  active?: AdvancedSelectOption<unknown>;
   activeHint?: string;
-  dsoChange?: (e: CustomEvent<AdvancedSelectChangeEvent>) => void;
-  dsoRedirect?: (e: CustomEvent<AdvancedSelectRedirectEvent>) => void;
-}
-
-export interface AdvancedSelectChangeEvent {
-  originalEvent: MouseEvent;
-  option: AdvancedSelectOption;
-}
-
-export interface AdvancedSelectRedirectEvent {
-  originalEvent: MouseEvent;
-  redirect: AdvancedSelectGroupRedirect;
-  isModifiedEvent: boolean;
+  dsoChange?: (e: DsoAdvancedSelectCustomEvent<AdvancedSelectChangeEvent<unknown>>) => void;
+  dsoRedirect?: (e: DsoAdvancedSelectCustomEvent<AdvancedSelectRedirectEvent>) => void;
 }

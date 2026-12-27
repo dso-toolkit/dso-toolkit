@@ -2,10 +2,11 @@ import { ArgTypes } from "@storybook/web-components-vite";
 import { v4 as uuidv4 } from "uuid";
 
 import { FormGroupConfirm } from "./form-group-confirm.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupConfirmArgs {
   id: string;
-  state?: "invalid" | "valid";
+  state?: FormGroupState;
   required: boolean;
   disabled: boolean;
   errorText?: string;

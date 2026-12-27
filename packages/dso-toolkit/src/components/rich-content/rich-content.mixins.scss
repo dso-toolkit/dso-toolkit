@@ -1,5 +1,6 @@
-@use "../../variables/units";
 @use "../../variables/typography";
+@use "../../variables/units";
+
 @use "rich-content.variables" as rich-content-variables;
 
 @mixin children() {

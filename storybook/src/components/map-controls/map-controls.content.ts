@@ -1,4 +1,4 @@
-import { BaseLayer, Overlay } from "./map-controls.models.js";
+import { BaseLayer, Overlay } from "dso-toolkit";
 
 export function baseLayers(): BaseLayer[] {
   return [

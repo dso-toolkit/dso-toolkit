@@ -1,7 +1,6 @@
-@use "../../../di";
-@use "../../../variables/units";
-
+@use "../../../styles/shared/di";
 @use "../../../variables/icon";
+@use "../../../variables/units";
 
 @use "../form-group.mixins" as form-group-mixins;
 

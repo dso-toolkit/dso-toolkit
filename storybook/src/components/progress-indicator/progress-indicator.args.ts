@@ -1,10 +1,11 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { ProgressIndicatorSize } from "dso-toolkit";
 
 import { ProgressIndicator } from "./progress-indicator.models.js";
 
 export interface ProgressIndicatorArgs {
   label: string;
-  size: "small" | "medium" | "large";
+  size: ProgressIndicatorSize;
   block: boolean;
 }
 

@@ -1,3 +1,4 @@
+import { DsoHeaderCustomEvent, HeaderEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -35,7 +36,13 @@ export function headerTemplate({
     user-profile-name=${ifDefined(userProfileName)}
     user-home-url=${ifDefined(userHomeUrl)}
     user-home-active=${ifDefined(userHomeActive)}
-    @dsoHeaderClick=${dsoHeaderClick}
+    @dsoHeaderClick=${(e: DsoHeaderCustomEvent<HeaderEvent>) => {
+      if (!e.detail.isModifiedEvent) {
+        e.detail.originalEvent.preventDefault();
+      }
+
+      dsoHeaderClick?.(e);
+    }}
   >
     <div slot="logo">${logoTemplate({ label, ribbon, labelUrl, logoUrl })}</div>
   </dso-header>`;

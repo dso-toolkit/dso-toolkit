@@ -1,5 +1,5 @@
-@use "../form-control";
+@use "form-control.mixins" as form-control-mixins;
 
 .form-control {
-  @include form-control.root();
+  @include form-control-mixins.root();
 }

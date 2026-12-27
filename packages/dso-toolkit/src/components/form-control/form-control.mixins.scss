@@ -1,8 +1,8 @@
-@use "../../variables/units";
+@use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
 @use "../../variables/scaffolding";
 @use "../../variables/typography";
-@use "../../utilities";
+@use "../../variables/units";
 
 @use "form-control.variables" as form-control-variables;
 

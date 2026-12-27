@@ -1,4 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { ImageOverlayWijzigactie } from "dso-toolkit";
 
 import { images } from "./image-overlay.content.js";
 import { ImageOverlay } from "./image-overlay.models.js";
@@ -7,7 +8,7 @@ export interface ImageOverlayArgs {
   image: 0 | 1 | 2 | 3;
   title?: string;
   bijschrift?: string;
-  wijzigactie?: "voegtoe" | "verwijder";
+  wijzigactie?: ImageOverlayWijzigactie;
 }
 
 export const imageOverlayArgTypes: ArgTypes<ImageOverlayArgs> = {

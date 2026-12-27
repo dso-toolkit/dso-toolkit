@@ -1,9 +1,10 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { InputRangeChangeEvent } from "dso-toolkit";
 import { fn } from "storybook/test";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { InputRange, InputRangeChangeEvent } from "./input-range.models.js";
+import { InputRange } from "./input-range.models.js";
 
 export interface InputRangeArgs {
   unit: string;
@@ -49,5 +50,5 @@ export const inputRangeArgTypes: ArgTypes<InputRangeArgs> = {
 };
 
 export function inputRangeArgsMapper(a: InputRangeArgs): InputRange {
-  return { ...a };
+  return { ...a, dsoChange: (e) => a.dsoChange(e.detail) };
 }

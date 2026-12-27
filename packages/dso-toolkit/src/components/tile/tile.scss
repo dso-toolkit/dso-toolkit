@@ -1,16 +1,17 @@
 @use "../../variables/colors";
-@use "../tile";
+
+@use "tile.mixins" as tile-mixins;
 
 .dso-whitebox-small,
 .dso-tile {
-  @include tile.root();
+  @include tile-mixins.root();
 }
 
 .row.dso-equal-heights {
   > [class*="col-"] {
     > .dso-tile,
     > .dso-whitebox-small {
-      @include tile.equal-heights();
+      @include tile-mixins.equal-heights();
     }
   }
 }

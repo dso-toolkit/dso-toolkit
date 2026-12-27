@@ -1,6 +1,10 @@
+import {
+  AutosuggestMarkFunction,
+  AutosuggestMarkItem,
+  AutosuggestSuggestion,
+  AutosuggestSuggestionGroup,
+} from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
-
-import { AutosuggestMarkItem, AutosuggestSuggestion, AutosuggestSuggestionGroup } from "./autosuggest.models.js";
 
 const suggestionGroups: AutosuggestSuggestionGroup[] = [
   {
@@ -4710,12 +4714,7 @@ export function fetchSuggestionGroups(value: string): AutosuggestSuggestionGroup
     : [];
 }
 
-export function mark(
-  _suggestion: AutosuggestSuggestion,
-  _text: string,
-  type: "value" | "type" | "extra",
-  extraIndex?: number,
-): AutosuggestMarkItem[] {
+export const mark: AutosuggestMarkFunction = (_suggestion, _text, type, extraIndex) => {
   const extras: AutosuggestMarkItem[][] = [
     ["Ontwerp ", { mark: "18-" }, "01-2024"],
     ["gemeente Gron", { mark: "ing" }, "en"],
@@ -4738,4 +4737,4 @@ export function mark(
   }
 
   return result;
-}
+};

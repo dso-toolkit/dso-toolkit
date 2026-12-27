@@ -4,13 +4,13 @@
   "ignoreWorkspaces": ["packages/react"],
   "workspaces": {
     ".": {
-      "entry": ["scripts/**/*.{mts,ts}"],
-      "project": ["scripts/**/*.ts", "*.{mjs,js}"],
+      "entry": ["scripts/*.mts"],
+      "project": ["scripts/*.mts", "stylelint-rules/**/*.mts", "*.{mjs,js}"],
       "ignoreDependencies": ["axe-core", "eslint-config-prettier", "wait-on"]
     },
     "packages/dso-toolkit": {
-      "entry": ["gulp/**/*.js", "src/dso.scss"],
-      "project": ["gulp/**/*.js", "src/**/*.{sass,scss}"]
+      "entry": ["src/index.ts", "scripts/*.{ts,mjs}"],
+      "project": ["src/**/*.{ts,tsx,sass,scss}", "{scripts,stencil}/*.{ts,mjs}"]
     },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts"],

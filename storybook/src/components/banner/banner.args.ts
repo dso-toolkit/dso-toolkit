@@ -1,7 +1,8 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { BannerStatus } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
-import { Banner, BannerStatus } from "./banner.models.js";
+import { Banner } from "./banner.models.js";
 
 export interface BannerArgs {
   status: BannerStatus;

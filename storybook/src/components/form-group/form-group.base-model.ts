@@ -1,6 +1,8 @@
 import { Info } from "../info/info.models.js";
 import { InfoButton } from "../info-button/info-button.models.js";
 
+export type FormGroupState = "invalid" | "valid";
+
 export interface FormGroupBase {
   group: string;
   label: string;
@@ -10,7 +12,7 @@ export interface FormGroupBase {
   disabled?: boolean;
   infoButton?: InfoButton;
   info?: Info;
-  state?: "invalid" | "valid";
+  state?: FormGroupState;
   errorText?: string;
   helpText?: string;
 }

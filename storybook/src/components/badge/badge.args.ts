@@ -1,9 +1,10 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { BadgeStatus, TooltipPlacement } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { noControl } from "../../shared/no-control.js";
 
-import { Badge, BadgeStatus, BadgeTooltipPlacement } from "./badge.models.js";
+import { Badge } from "./badge.models.js";
 
 const BADGE_STATUS_OPTIONS: (BadgeStatus | undefined)[] = [
   undefined,
@@ -20,7 +21,7 @@ export interface BadgeArgs {
   status?: BadgeStatus;
   message: string;
   label?: string;
-  toggletipPlacement: BadgeTooltipPlacement;
+  toggletipPlacement: TooltipPlacement;
   toggletip?: boolean;
 }
 

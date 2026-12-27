@@ -1,8 +1,8 @@
-import { DsoHistoryItemCustomEvent } from "@dso-toolkit/core";
+import { DsoHistoryItemCustomEvent, HistoryItemClickEvent } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { HistoryItem, HistoryItemClickEvent } from "./history-item.models.js";
+import { HistoryItem } from "./history-item.models.js";
 
 export function historyItemTemplate({
   date,

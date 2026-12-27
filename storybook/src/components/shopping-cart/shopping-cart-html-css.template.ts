@@ -1,7 +1,7 @@
+import { IconAlias } from "dso-toolkit";
 import { html, nothing } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
-import { IconAlias } from "../icon/icon.models.js";
 import { iconTemplate } from "../icon/icon.template.js";
 
 import { ShoppingCart, ShoppingCartItem } from "./shopping-cart.models.js";

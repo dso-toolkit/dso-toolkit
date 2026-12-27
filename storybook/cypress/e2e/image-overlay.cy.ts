@@ -134,7 +134,7 @@ describe("Image Overlay", () => {
   it("should observe a replaced image when the mutations start with an attribute change", () => {
     cy.viewport(1200, 1000);
 
-    cy.get("dso-image-overlay img").then(($img) => {
+    cy.get<HTMLImageElement>("dso-image-overlay img").then(($img) => {
       const img = $img[0]!;
       const newImg = img.ownerDocument.createElement("img");
       newImg.src = "images/houtkachel-of-open-haard-infographic.jpg";

@@ -1,11 +1,12 @@
 import { ArgTypes } from "@storybook/web-components-vite";
+import { MapMessageVariant } from "dso-toolkit";
 
 import { Button } from "../button/button.models.js";
 
 import { MapMessage } from "./map-message.models.js";
 
 export interface MapMessageArgs {
-  variant: "success" | "error" | "instruction";
+  variant: MapMessageVariant;
   message: string;
   buttons?: Button[];
 }

@@ -46,9 +46,67 @@ Als de conversatie is afgerond is het uiteindelijk de reviewer die de conversati
   Zo blijft Stencil ze als verplicht zien, maar dwingt onze code rekening te houden met `undefined` wanneer een element zonder verplichte attributen wordt gebruikt. Zonder dit kan een exceptie het component breken.
 - Primitive props (`boolean`, `string`, `number`) altijd `reflect: true` meegeven. Dit maakt debuggen makkelijker en is transparanter voor afnemers. Dit geldt ook voor types die uit primitives bestaan.
 
+### Types
+
+- Een type is voor afnemers als de root van `dso-toolkit` het exporteert. Zit een type alleen in een ander type, exporteer het dan zelf in `src/index.ts`.
+- De naam van een type begint met de naam van het component waar het bij hoort. Bij een subcomponent is dat de naam van het subcomponent: `AccordionSectionStatus`. Delen meerdere subcomponenten een type, dan is het de naam van het hoofdcomponent: `AnnotationWijzigactie`.
+- Componenten delen geen type, ook niet als de waarden gelijk zijn. `MapLayerWijzigactie` en `PlekinfoCardWijzigactie` zijn dus twee types.
+  - Een afnemer ziet aan de import bij welk component een type hoort.
+  - Een component kan een waarde krijgen zonder dat andere componenten veranderen. `DocumentComponentWijzigactie` heeft bijvoorbeeld ook `nieuweContainer`.
+- Geeft een component een waarde door aan een ander component, of krijgt het er een van, dan gebruikt het wel het type van dat component. Accordion Section gebruikt `RenvooiValue`, omdat het de titel doorgeeft aan Renvooi.
+
 ## HTML/CSS componenten
 
 We introduceren geen nieuwe HTML/CSS componenten meer omdat deze een groot koppelvlak hebben. Onderhoud verrichten we nog wel. We kiezen voor Web componenten omdat deze duurzamer zijn en er een duidelijke abstractie tussen koppelvlak en implementatie is. Het koppelvlak van een HTML/CSS component is voor een groot deel ook de implementatie. De enige beweegruimte die we als maintainers hebben is de CSS. Daarnaast kan je met een Web Component ook gedrag meeleveren, d.m.v scripting, i.p.v. documenteren.
+
+## Sass modules
+
+Bij `@use` volgt de namespace altijd uit het bestand dat je laadt:
+
+- Variables, mixins en functions van een component krijgen de volledige naam: `<naam>-variables`, `<naam>-mixins` of
+  `<naam>-functions`. Bij een subcomponent is dat de naam van het subcomponent.
+- Al het andere krijgt de naam die Sass zelf kiest, zonder `as`. Sass negeert daarbij alles vanaf de eerste punt:
+  `set-colors.mixins` heet `set-colors`.
+- Van buiten een component laad je alleen bestanden van dat component zelf, niet van een subcomponent.
+- Binnen een component laad je de losse bestanden, niet de eigen `_index.scss`.
+
+```scss
+/* ✅ Variables van een component en van een subcomponent, binnen Action List */
+@use "action-list.variables" as action-list-variables;
+@use "components/action-list-item.variables" as action-list-item-variables;
+
+/* ✅ Vanuit een ander component */
+@use "../action-list/action-list.variables" as action-list-variables;
+
+/* ✅ Vanuit een ander component, alle mixins en variables samen via _index.scss */
+@use "../button";
+
+/* ✅ Geen component */
+@use "../../variables/colors";
+@use "../../styles/shared/mixins/set-colors.mixins";
+
+/* ❌ De namespace zegt niet wat er in het bestand staat */
+@use "action-list.variables" as action-list;
+
+/* ❌ Dubbelop, de namespace is al set-colors */
+@use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
+
+/* ❌ De eigen _index.scss, binnen Button */
+@use "../button";
+
+/* ❌ Een subcomponent van een ander component */
+@use "../action-list/components/action-list-item.variables" as action-list-item-variables;
+```
+
+- Zonder `as` heten `grid.variables` en `grid.mixins` allebei `grid`. Sass geeft dan een fout als één bestand ze allebei
+  laadt.
+- De eigen `_index.scss` laden we niet, om drie redenen:
+  - Het kan een kringverwijzing geven. `_index.scss` laadt de losse bestanden. Laadt een los bestand `_index.scss`, dan
+    stopt Sass met `Module loop`.
+  - `_index.scss` is bedoeld voor andere componenten en geeft niet altijd alles door. Een component heeft zelf vaak meer
+    nodig.
+  - De namespace vertelt in welk bestand iets staat: `table-variables.$cell-padding` staat in `table.variables.scss`.
+- De Stylelint-regel `local/sass-use-namespace` borgt deze afspraak.
 
 ## CSS media queries
 
