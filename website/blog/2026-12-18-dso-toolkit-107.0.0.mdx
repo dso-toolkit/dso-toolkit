@@ -17,14 +17,13 @@ In het epic "Platform versimpelen" [#3928](https://github.com/dso-toolkit/dso-to
 
 ## Migratiepad
 
-### 1. Installeer `dso-toolkit`
+### 1. Verwijder `@dso-toolkit/core`
+
+De Web Components zitten nu in `dso-toolkit`. Verwijder `@dso-toolkit/core` uit je project:
 
 ```sh
 npm uninstall @dso-toolkit/core
-npm install dso-toolkit@107
 ```
-
-Gebruik je `@dso-toolkit/react` of `@dso-toolkit/angular`? Zet ook deze bindings op 107. Hun peerDependency wijst nu naar `dso-toolkit` in plaats van naar `@dso-toolkit/core`.
 
 ### 2. Vervang imports
 
@@ -35,11 +34,17 @@ Gebruik je `@dso-toolkit/react` of `@dso-toolkit/angular`? Zet ook deze bindings
 | `@dso-toolkit/core/dist/components/...` | `dso-toolkit/dist/components/...` |
 | `@dso-toolkit/core/dist/bundle/...`     | `dso-toolkit/dist/bundle/...`     |
 
-Types die je eerder uit `@dso-toolkit/core` importeerde, importeer je nu op dezelfde manier uit `dso-toolkit`. Alle types van de Web Components komen nu uit de root, ook de geneste types zoals `MarkTextText` en `HeaderClickEvent`. Importeer je een type uit `dist/types/...`, importeer het dan uit `dso-toolkit`.
+Types die je eerder uit `@dso-toolkit/core` importeerde, importeer je nu op dezelfde manier uit `dso-toolkit`. Alle types van de Web Components komen nu uit de root, ook de geneste types zoals `MarkTextText` en `HeaderClickEvent`. Importeer je een type uit `dist/types/...`, importeer het dan uit `dso-toolkit`. Bijvoorbeeld:
+
+```diff
+- import { HeaderEvent } from "@dso-toolkit/core";
+- import { HeaderClickEvent } from "@dso-toolkit/core/dist/types/components/header/header.interfaces";
++ import { HeaderClickEvent, HeaderEvent } from "dso-toolkit";
+```
 
 ### 3. Gewijzigde types
 
-Zes types hebben een nieuwe naam. `AccordionSectionStatus` heet nu naar de prop `status`, en de andere vijf beginnen nu met de naam van het component:
+Zeven types hebben een nieuwe naam. `AccordionSectionStatus` heet nu naar de prop `status`, en de andere zes beginnen nu met de naam van het component of subcomponent:
 
 | Oud                             | Nieuw                        |
 | ------------------------------- | ---------------------------- |
