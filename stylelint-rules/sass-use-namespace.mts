@@ -7,6 +7,7 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
   namespace: (actual: string, expected: string) => `Use namespace "${expected}" instead of "${actual}".`,
   redundant: (name: string) => `Remove "as ${name}", this already is the default namespace.`,
   subcomponent: (component: string) => `Only load files of "${component}" itself from outside that component.`,
+  ownIndex: (component: string) => `Load the separate files of "${component}" instead of its own _index.scss.`,
 });
 
 const USE_AT_RULE = /^use$/i;
@@ -15,6 +16,7 @@ const COMPONENT_PART_KINDS = ["variables", "mixins", "functions"];
 /**
  * Voor variables, mixins en functions van een component is de namespace `<naam>-<soort>`, bijvoorbeeld
  * `grid-variables`. Voor al het andere is het de namespace die Sass zelf kiest, zonder `as`.
+ * Binnen een component laden we de losse bestanden, niet de eigen `_index.scss`.
  * Zie ook website/docs/voor-maintainers/werk-afspraken.md.
  */
 const ruleFunction: stylelint.Rule<"always"> = (primary) => (root, result) => {
@@ -44,6 +46,12 @@ const ruleFunction: stylelint.Rule<"always"> = (primary) => (root, result) => {
 
     if (target?.file && target.component !== ownComponent && name !== target.component) {
       report(messages.subcomponent(target.component));
+
+      return;
+    }
+
+    if (target && !target.file && target.component === ownComponent) {
+      report(messages.ownIndex(target.component));
 
       return;
     }

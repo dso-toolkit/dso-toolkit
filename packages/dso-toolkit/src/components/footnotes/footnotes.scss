@@ -1,5 +1,5 @@
-@use "../footnotes";
+@use "footnotes.mixins" as footnotes-mixins;
 
 .dso-footnotes {
-  @include footnotes.root();
+  @include footnotes-mixins.root();
 }

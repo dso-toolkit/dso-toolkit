@@ -6,7 +6,7 @@
 @use "../rich-content";
 @use "../step-counter";
 
-@use "../list";
+@use "list.mixins" as list-mixins;
 @use "list.variables" as list-variables;
 
 .list-group-item {
@@ -102,7 +102,7 @@ ol {
   }
 
   &.dso-list-unstyled {
-    @include list.unstyled();
+    @include list-mixins.unstyled();
   }
 }
 
@@ -145,7 +145,7 @@ ul:has(dso-project-item) {
 
 ol.dso-action-list,
 ul.dso-action-list {
-  @include list.unstyled();
+  @include list-mixins.unstyled();
   counter-reset: item;
 
   li {

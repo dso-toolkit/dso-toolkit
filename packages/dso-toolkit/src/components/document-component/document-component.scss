@@ -9,7 +9,7 @@
 @use "../button/button";
 @use "../mark/mark";
 
-@use "../document-component";
+@use "document-component.variables" as document-component-variables;
 
 .sr-only {
   @include utilities.sr-only();
@@ -138,8 +138,8 @@
 }
 
 :host([mode="document"]:not([not-collapsible])) {
-  --_dso-link-color: #{document-component.$heading-anchor-color};
-  --_dso-link-hover-color: #{document-component.$heading-anchor-hover-color};
+  --_dso-link-color: #{document-component-variables.$heading-anchor-color};
+  --_dso-link-hover-color: #{document-component-variables.$heading-anchor-hover-color};
 
   dso-ozon-content {
     &.kop::part(_kop) {
@@ -153,7 +153,7 @@
   }
 
   .editaction-label {
-    margin-inline-start: document-component.$indent;
+    margin-inline-start: document-component-variables.$indent;
   }
 }
 
@@ -165,7 +165,7 @@
 
 :host([mode="table-of-contents"]) {
   .heading-container {
-    padding-inline-start: document-component.$indent-table-of-contents;
+    padding-inline-start: document-component-variables.$indent-table-of-contents;
   }
 
   .heading-element {

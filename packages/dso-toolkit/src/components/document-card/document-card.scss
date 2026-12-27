@@ -3,7 +3,7 @@
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
 
-@use "../document-card";
+@use "document-card.variables" as document-card-variables;
 
 @include utilities.box-sizing();
 
@@ -26,13 +26,13 @@
   }
 
   &:has(.dso-document-card-heading a:is(:hover, :focus-visible)) {
-    background-color: document-card.$background-color-hover;
+    background-color: document-card-variables.$background-color-hover;
   }
 }
 
 :host([active]:not([active="false"])) {
   .dso-document-card-container {
-    background-color: document-card.$background-color-active;
+    background-color: document-card-variables.$background-color-active;
   }
 }
 ::slotted([slot="heading"]) {
@@ -46,16 +46,16 @@
 }
 
 .heading-anchor {
-  color: document-card.$heading-anchor-color;
+  color: document-card-variables.$heading-anchor-color;
   text-decoration: none;
 
   &:hover {
-    color: document-card.$heading-anchor-hover-color;
+    color: document-card-variables.$heading-anchor-hover-color;
     text-decoration: underline;
   }
 
   &:visited {
-    color: document-card.$heading-anchor-color;
+    color: document-card-variables.$heading-anchor-color;
   }
 
   .sr-only {

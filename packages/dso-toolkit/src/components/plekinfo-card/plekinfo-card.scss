@@ -6,7 +6,7 @@
 @use "../insert/insert";
 @use "../delete/delete";
 
-@use "../plekinfo-card";
+@use "plekinfo-card.variables" as plekinfo-card-variables;
 
 @include utilities.box-sizing();
 
@@ -51,29 +51,29 @@
   }
 
   &:has(.dso-plekinfo-card-heading a:is(:hover, :focus-visible)) {
-    background-color: plekinfo-card.$background-color-hover;
+    background-color: plekinfo-card-variables.$background-color-hover;
   }
 }
 
 ins.dso-plekinfo-card-container:has(.dso-plekinfo-card-heading a:is(:hover, :focus-visible)) {
-  background-color: plekinfo-card.$background-color-hover-voegtoe;
+  background-color: plekinfo-card-variables.$background-color-hover-voegtoe;
 }
 
 del.dso-plekinfo-card-container:has(.dso-plekinfo-card-heading a:is(:hover, :focus-visible)) {
-  background-color: plekinfo-card.$background-color-hover-verwijder;
+  background-color: plekinfo-card-variables.$background-color-hover-verwijder;
 }
 
 :host([active]:not([active="false"])) {
   .dso-plekinfo-card-container {
-    background-color: plekinfo-card.$background-color-active;
+    background-color: plekinfo-card-variables.$background-color-active;
   }
 
   ins.dso-plekinfo-card-container {
-    background-color: plekinfo-card.$background-color-active-voegtoe;
+    background-color: plekinfo-card-variables.$background-color-active-voegtoe;
   }
 
   del.dso-plekinfo-card-container {
-    background-color: plekinfo-card.$background-color-active-verwijder;
+    background-color: plekinfo-card-variables.$background-color-active-verwijder;
   }
 }
 
@@ -126,7 +126,7 @@ del.dso-plekinfo-card-container:has(.dso-plekinfo-card-heading a:is(:hover, :foc
 }
 
 .heading-anchor {
-  color: plekinfo-card.$heading-anchor-color;
+  color: plekinfo-card-variables.$heading-anchor-color;
   text-decoration: none;
   white-space: nowrap; // stylelint-disable-line declaration-property-value-disallowed-list -- No text wrap after icon
 
@@ -139,12 +139,12 @@ del.dso-plekinfo-card-container:has(.dso-plekinfo-card-heading a:is(:hover, :foc
   }
 
   &:hover {
-    color: plekinfo-card.$heading-anchor-hover-color;
+    color: plekinfo-card-variables.$heading-anchor-hover-color;
     text-decoration: underline;
   }
 
   &:visited {
-    color: plekinfo-card.$heading-anchor-color;
+    color: plekinfo-card-variables.$heading-anchor-color;
   }
 
   .sr-only {

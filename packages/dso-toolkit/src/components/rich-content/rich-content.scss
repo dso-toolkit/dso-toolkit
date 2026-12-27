@@ -1,16 +1,17 @@
-@use "../rich-content";
+@use "rich-content.mixins" as rich-content-mixins;
+@use "rich-content.variables" as rich-content-variables;
 
 .dso-rich-content {
-  @include rich-content.children();
+  @include rich-content-mixins.children();
 
   padding-inline-end: var(--_dso-rich-content-padding-inline-end, 0);
 
   > :first-child:not(hr, .dso-button-row) {
-    margin-block-start: var(--_dso-rich-content-margin-block-start, rich-content.$margin-block-start * 0.5);
+    margin-block-start: var(--_dso-rich-content-margin-block-start, rich-content-variables.$margin-block-start * 0.5);
     margin-inline-end: var(--_dso-rich-content-margin-inline-end, 0);
   }
 
   > :last-child:not(hr, .dso-button-row) {
-    margin-block-end: var(--_dso-rich-content-margin-block-end, rich-content.$margin-block-end * 0.5);
+    margin-block-end: var(--_dso-rich-content-margin-block-end, rich-content-variables.$margin-block-end * 0.5);
   }
 }

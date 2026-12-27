@@ -1,11 +1,11 @@
 @use "../../styles/shared/di";
 
-@use "../description";
+@use "description.mixins" as description-mixins;
 
 $content-selector: ".dso-description-content";
 
 .dso-description-term {
-  @include description.root($content-selector);
+  @include description-mixins.root($content-selector);
 
   + #{$content-selector} {
     > a {

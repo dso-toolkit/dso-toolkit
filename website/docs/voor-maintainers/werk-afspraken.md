@@ -63,6 +63,7 @@ Bij `@use` volgt de namespace altijd uit het bestand dat je laadt:
 - Al het andere krijgt de naam die Sass zelf kiest, zonder `as`. Sass negeert daarbij alles vanaf de eerste punt:
   `set-colors.mixins` heet `set-colors`.
 - Van buiten een component laad je alleen bestanden van dat component zelf, niet van een subcomponent.
+- Binnen een component laad je de losse bestanden, niet de eigen `_index.scss`.
 
 ```scss
 /* ✅ Variables van een component en van een subcomponent, binnen Action List */
@@ -72,7 +73,7 @@ Bij `@use` volgt de namespace altijd uit het bestand dat je laadt:
 /* ✅ Vanuit een ander component */
 @use "../action-list/action-list.variables" as action-list-variables;
 
-/* ✅ Alle mixins en variables van een component samen, via _index.scss */
+/* ✅ Vanuit een ander component, alle mixins en variables samen via _index.scss */
 @use "../button";
 
 /* ✅ Geen component */
@@ -85,12 +86,21 @@ Bij `@use` volgt de namespace altijd uit het bestand dat je laadt:
 /* ❌ Dubbelop, de namespace is al set-colors */
 @use "../../styles/shared/mixins/set-colors.mixins" as set-colors;
 
+/* ❌ De eigen _index.scss, binnen Button */
+@use "../button";
+
 /* ❌ Een subcomponent van een ander component */
 @use "../action-list/components/action-list-item.variables" as action-list-item-variables;
 ```
 
 - Zonder `as` heten `grid.variables` en `grid.mixins` allebei `grid`. Sass geeft dan een fout als één bestand ze allebei
   laadt.
+- De eigen `_index.scss` laden we niet, om drie redenen:
+  - Het kan een kringverwijzing geven. `_index.scss` laadt de losse bestanden. Laadt een los bestand `_index.scss`, dan
+    stopt Sass met `Module loop`.
+  - `_index.scss` is bedoeld voor andere componenten en geeft niet altijd alles door. Een component heeft zelf vaak meer
+    nodig.
+  - De namespace vertelt in welk bestand iets staat: `table-variables.$cell-padding` staat in `table.variables.scss`.
 - De Stylelint-regel `local/sass-use-namespace` borgt deze afspraak.
 
 ## CSS media queries

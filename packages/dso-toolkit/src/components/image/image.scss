@@ -1,4 +1,4 @@
-@use "../image";
+@use "image.mixins" as image-mixins;
 
 img {
   border: 0;
@@ -11,17 +11,17 @@ img {
 }
 
 .img-responsive {
-  @include image.responsive();
+  @include image-mixins.responsive();
 }
 
 .img-rounded {
-  @include image.rounded();
+  @include image-mixins.rounded();
 }
 
 .img-thumbnail {
-  @include image.thumbnail();
+  @include image-mixins.thumbnail();
 }
 
 .img-circle {
-  @include image.circle();
+  @include image-mixins.circle();
 }

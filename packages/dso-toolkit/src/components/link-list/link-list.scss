@@ -1,9 +1,9 @@
 @use "../../styles/shared/di";
 
-@use "../link-list";
+@use "link-list.mixins" as link-list-mixins;
 
 .dso-link-list {
-  @include link-list.root();
+  @include link-list-mixins.root();
 
   a {
     &::before {

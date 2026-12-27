@@ -1,21 +1,21 @@
 @use "../../variables/units";
 
-@use "../table";
+@use "table.variables" as table-variables;
 
 @mixin outside-lines-sides() {
   thead {
-    border-inline-start: 1px solid table.$th-border-color;
-    border-inline-end: 1px solid table.$th-border-color;
+    border-inline-start: 1px solid table-variables.$th-border-color;
+    border-inline-end: 1px solid table-variables.$th-border-color;
   }
   tbody {
-    border-inline-start: 1px solid table.$border-color;
-    border-inline-end: 1px solid table.$border-color;
+    border-inline-start: 1px solid table-variables.$border-color;
+    border-inline-end: 1px solid table-variables.$border-color;
   }
 }
 
 @mixin outside-lines-topbot() {
-  border-block-start: 1px solid table.$th-border-color;
-  border-block-end: 1px solid table.$border-color;
+  border-block-start: 1px solid table-variables.$th-border-color;
+  border-block-end: 1px solid table-variables.$border-color;
 }
 
 @mixin row-variant($state, $background) {
@@ -43,15 +43,15 @@
     &.#{$state}:hover > td,
     &:hover > .#{$state},
     &.#{$state}:hover > th {
-      background-color: table.$background-color-active;
+      background-color: table-variables.$background-color-active;
     }
 
     &:hover > th,
     &:hover > td {
-      background-color: table.$background-color-active;
+      background-color: table-variables.$background-color-active;
 
       a {
-        color: table.$link-color;
+        color: table-variables.$link-color;
 
         &:hover {
           text-decoration: none;
@@ -63,10 +63,10 @@
   .table > tbody > tr {
     &.#{$state} > th,
     &.#{$state} > td {
-      background-color: table.$background-color-active;
+      background-color: table-variables.$background-color-active;
 
       a {
-        color: table.$link-color;
+        color: table-variables.$link-color;
 
         &:hover {
           text-decoration: none;
@@ -78,7 +78,7 @@
 
 @mixin responsive() {
   -ms-overflow-style: -ms-autohiding-scrollbar;
-  border: 1px solid table.$border-color;
+  border: 1px solid table-variables.$border-color;
   margin-block-end: 0;
   overflow-block: hidden;
   inline-size: 100%;
