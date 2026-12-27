@@ -72,10 +72,16 @@ Gebruik je Modal of Image Overlay met TypeScript? Twee props accepteerden elke `
 | Modal         | `dialogRole`  | `ModalRole`               | `"dialog"`, `"alert"`, `"alertdialog"` |
 | Image Overlay | `wijzigactie` | `ImageOverlayWijzigactie` | `"voegtoe"`, `"verwijder"`             |
 
-Schrijf je de waarde direct in je template, dan hoef je niets te doen. TypeScript wijst je voortaan wel op een typfout:
+Schrijf je een van deze waarden direct in je template, dan hoef je niets te doen:
 
 ```tsx
 <DsoModal dialogRole="alertdialog" />
+```
+
+Een waarde die niet in de tabel staat, geeft nu een fout in TypeScript. Voorheen werd die stil geaccepteerd:
+
+```tsx
+<DsoModal dialogRole="alertdialoog" /> // Fout: deze waarde bestaat niet
 ```
 
 Komt de waarde uit een variabele van het type `string`, dan geeft TypeScript nu een fout. Geef de variabele het nieuwe type:
@@ -95,13 +101,27 @@ Komt de waarde uit een variabele van het type `string`, dan geeft TypeScript nu 
 
 ### 5. SCSS
 
-De variables blijven beschikbaar onder `dso-toolkit/src/variables`. Je kunt ze ook importeren met de `pkg:`-importer van Sass:
+De variables blijven beschikbaar onder `dso-toolkit/src/variables`. Aan je bestaande imports hoef je niets te veranderen:
+
+```scss
+@use "dso-toolkit/src/variables/colors";
+```
+
+De andere SCSS in `dso-toolkit/src` is intern en kan in elke versie wijzigen. Gebruik die dus niet.
+
+Nieuw is dat je de variables ook met een `pkg:`-URL kunt importeren. Je hebt dan geen pad naar `src` meer nodig:
 
 ```scss
 @use "pkg:dso-toolkit/variables/colors";
 ```
 
-Alleen `src/variables` is bedoeld voor afnemers. De overige SCSS is intern en kan in elke versie wijzigen.
+Hiervoor heb je Sass 1.71 of nieuwer nodig, en je moet de [Node.js package importer](https://sass-lang.com/documentation/js-api/classes/nodepackageimporter/) aanzetten in je build:
+
+```js
+import * as sass from "sass";
+
+sass.compile("style.scss", { importers: [new sass.NodePackageImporter()] });
+```
 
 ### 6. `exports`
 
