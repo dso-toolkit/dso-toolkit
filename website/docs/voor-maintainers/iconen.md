@@ -118,7 +118,7 @@ De `di.base()` en `di.variant()` mixins worden nooit in een Web Component gebrui
 properties worden op `:root` gedefinieerd en erven door in de shadow DOM. Roep `di.inline-icons()` nooit aan vanuit
 de Web Components; dit gebeurt alleen in `icons.scss` en vereist de sass-functie `inline-icon-DI-ONLY` die via het
 `@stencil/sass`-plugin in `packages/dso-toolkit/stencil.config.ts` is geregistreerd (geïmplementeerd in
-`packages/dso-toolkit/scripts/sass-functions`).
+`packages/dso-toolkit/stencil/sass-functions.ts`).
 
 ## Icon component
 

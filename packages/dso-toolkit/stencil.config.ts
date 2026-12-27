@@ -3,8 +3,8 @@ import { Config } from "@stencil/core";
 import { reactOutputTarget } from "@stencil/react-output-target";
 import { sass } from "@stencil/sass";
 
-import { inlineSvg } from "./scripts/inline-svg";
-import { dsoToolkitVersion, inlineIcon } from "./scripts/sass-functions";
+import { inlineSvg } from "./stencil/inline-svg";
+import { dsoToolkitVersion, inlineIcon } from "./stencil/sass-functions";
 
 export const config: Config = {
   namespace: "dso-toolkit",
@@ -51,7 +51,7 @@ export const config: Config = {
       externalRuntime: false,
       copy: [
         {
-          src: "../scripts/custom-elements",
+          src: "../stencil/custom-elements",
           dest: "dist/components",
           warn: true,
         },

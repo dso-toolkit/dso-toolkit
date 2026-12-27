@@ -387,7 +387,7 @@ const resolvableSpecifiers = [
 
 const mustFailSpecifiers = [
   "dso-toolkit/dist/collection/index.js",
-  "dso-toolkit/scripts/sass-functions.ts",
+  "dso-toolkit/stencil/sass-functions.ts",
 ];
 
 function isDomReferenceError(error) {

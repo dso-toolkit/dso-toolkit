@@ -10,7 +10,7 @@
     },
     "packages/dso-toolkit": {
       "entry": ["src/index.ts", "scripts/*.{ts,mjs}"],
-      "project": ["src/**/*.{ts,tsx,sass,scss}", "scripts/*.{ts,mjs}"]
+      "project": ["src/**/*.{ts,tsx,sass,scss}", "{scripts,stencil}/*.{ts,mjs}"]
     },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts"],
