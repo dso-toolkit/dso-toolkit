@@ -204,6 +204,8 @@ export default [
       ],
     },
   },
+  // ESLint neemt `.mts` alleen mee als een configuratie het noemt.
+  { files: ["stylelint-rules/**/*.mts"] },
   ...storybook.configs["flat/recommended"],
   {
     files: ["storybook/**/*.stories.@(ts|tsx)"],

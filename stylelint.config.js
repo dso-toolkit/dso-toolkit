@@ -7,8 +7,8 @@ module.exports = {
   defaultSeverity: "error",
   plugins: [
     "stylelint-use-logical-spec",
-    "./scripts/stylelint/no-root-media-queries.mjs",
-    "./scripts/stylelint/sass-use-namespace.mjs",
+    "./stylelint-rules/no-root-media-queries.mts",
+    "./stylelint-rules/sass-use-namespace.mts",
   ],
   rules: {
     // ex @infoprojects/stylelint-config-scss

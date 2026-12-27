@@ -1,11 +1,11 @@
 {
-  "include": ["scripts/**/*"],
+  "include": ["scripts/**/*", "stylelint-rules/**/*"],
   "compilerOptions": {
     "strict": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "lib": ["ES2020"],
+    "lib": ["ES2023"],
     "types": ["node"],
     "module": "node16",
     "moduleResolution": "node16"

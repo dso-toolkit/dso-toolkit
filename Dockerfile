@@ -72,6 +72,7 @@ ARG DT_REF
 
 RUN pnpm build
 
+RUN pnpm exec tsc --noEmit -p tsconfig.json
 RUN pnpm exec tsc --noEmit -p storybook/tsconfig.json
 RUN pnpm package-check
 

@@ -5,7 +5,7 @@
   "workspaces": {
     ".": {
       "entry": ["scripts/**/*.{mts,ts}"],
-      "project": ["scripts/**/*.ts", "*.{mjs,js}"],
+      "project": ["scripts/**/*.ts", "stylelint-rules/**/*.mts", "*.{mjs,js}"],
       "ignoreDependencies": ["axe-core", "eslint-config-prettier", "wait-on"]
     },
     "packages/dso-toolkit": {

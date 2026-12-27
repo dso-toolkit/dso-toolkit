@@ -5,10 +5,9 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
   rejected: "Nest this @media query inside the selector it applies to.",
 });
 
-const MEDIA_AT_RULE = /^media$/i;
-const AT_ROOT_QUERY = /^\(\s*(?<directive>with|without)\s*:\s*(?<targets>[\w\s,-]+)\)$/i;
-// `rule` of `all` als zelfstandige naam, zodat bijvoorbeeld `font-rule` niet meetelt.
-const SELECTOR_SCOPE_TARGET = /(?<![\w-])(?:rule|all)(?![\w-])/i;
+type StylelintRule = stylelint.Rule<"always">;
+type Root = Parameters<ReturnType<StylelintRule>>[0];
+type Node = Root["nodes"][number];
 
 /**
  * Effect van een ancestor op de selector-scope van een `@media`:
@@ -17,17 +16,16 @@ const SELECTOR_SCOPE_TARGET = /(?<![\w-])(?:rule|all)(?![\w-])/i;
  *   `(with: ...)` zonder `rule|all`).
  * - `unknown`: niet statisch te bepalen (`@mixin`, `@include`, `@at-root` met variabele of interpolatie).
  * - `none`: geen invloed (`@if`, `@supports`, `@at-root (with: rule|all)`, ...).
- *
- * @typedef {"scope" | "remove" | "unknown" | "none"} ScopeEffect
  */
+type ScopeEffect = "scope" | "remove" | "unknown" | "none";
 
-/**
- * Sass: een kale `@at-root` is gelijk aan `(without: rule)`; `with: X` behoudt alleen X.
- *
- * @param {string} params
- * @returns {ScopeEffect}
- */
-function getAtRootEffect(params) {
+const MEDIA_AT_RULE = /^media$/i;
+const AT_ROOT_QUERY = /^\(\s*(?<directive>with|without)\s*:\s*(?<targets>[\w\s,-]+)\)$/i;
+// `rule` of `all` als zelfstandige naam, zodat bijvoorbeeld `font-rule` niet meetelt.
+const SELECTOR_SCOPE_TARGET = /(?<![\w-])(?:rule|all)(?![\w-])/i;
+
+/** Sass: een kale `@at-root` is gelijk aan `(without: rule)`; `with: X` behoudt alleen X. */
+function getAtRootEffect(params: string): ScopeEffect {
   const trimmed = params.replace(/\/\*[\s\S]*?\*\//g, " ").trim();
 
   if (trimmed === "") {
@@ -50,10 +48,7 @@ function getAtRootEffect(params) {
   return removes ? "remove" : "none";
 }
 
-/**
- * @returns {ScopeEffect}
- */
-function getScopeEffect(node) {
+function getScopeEffect(node: Node): ScopeEffect {
   if (node.type === "rule") {
     return "scope";
   }
@@ -75,9 +70,12 @@ function getScopeEffect(node) {
 }
 
 /** Doorloopt de ancestors van een node, van binnen naar buiten. */
-function* ancestorsOf(node) {
-  for (let current = node.parent; current; current = current.parent) {
+function* ancestorsOf(node: Node): Generator<Node> {
+  let current = node.parent as Node | undefined;
+
+  while (current) {
     yield current;
+    current = current.parent as Node | undefined;
   }
 }
 
@@ -85,7 +83,7 @@ function* ancestorsOf(node) {
  * Retourneert `true` wanneer zeker is dat de `@media` geen selectorcontext heeft.
  * Bij een selectorcontext of onbekende context retourneert het `false` om false positives te voorkomen.
  */
-function isUnscopedMedia(atRule) {
+function isUnscopedMedia(atRule: Node): boolean {
   // Zodra een `@at-root` de selectors verwijdert, tellen alle scopes daarboven niet meer mee.
   let selectorsRemoved = false;
 
@@ -107,7 +105,7 @@ function isUnscopedMedia(atRule) {
   return true;
 }
 
-const ruleFunction = (primary) => (root, result) => {
+const ruleFunction: StylelintRule = (primary) => (root, result) => {
   const validOptions = stylelint.utils.validateOptions(result, ruleName, {
     actual: primary,
     possible: ["always"],

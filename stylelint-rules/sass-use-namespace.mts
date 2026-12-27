@@ -4,9 +4,9 @@ import stylelint from "stylelint";
 
 const ruleName = "local/sass-use-namespace";
 const messages = stylelint.utils.ruleMessages(ruleName, {
-  namespace: (actual, expected) => `Use namespace "${expected}" instead of "${actual}".`,
-  redundant: (name) => `Remove "as ${name}", this already is the default namespace.`,
-  subcomponent: (component) => `Only load files of "${component}" itself from outside that component.`,
+  namespace: (actual: string, expected: string) => `Use namespace "${expected}" instead of "${actual}".`,
+  redundant: (name: string) => `Remove "as ${name}", this already is the default namespace.`,
+  subcomponent: (component: string) => `Only load files of "${component}" itself from outside that component.`,
 });
 
 const USE_AT_RULE = /^use$/i;
@@ -15,7 +15,7 @@ const COMPONENT_PATH = /\/(?:functional-)?components\/(?<component>[^/]+)(?:\/(?
 const COMPONENT_PART_KINDS = ["variables", "mixins", "functions"];
 
 /** Geeft het component (de map onder `components`) en het bestand daarbinnen, of `undefined` buiten een component. */
-function parseComponentPath(path) {
+function parseComponentPath(path: string) {
   return COMPONENT_PATH.exec(path.replaceAll("\\", "/"))?.groups;
 }
 
@@ -23,10 +23,9 @@ function parseComponentPath(path) {
  * Splitst de bestandsnaam: "../grid/grid.variables.scss" heeft name "grid" en kind "variables".
  * De name is ook de namespace die Sass zelf kiest, want Sass negeert alles vanaf de eerste punt.
  */
-function parseUrl(url) {
-  const [name, kind] = url
-    .split(/[/:]/)
-    .at(-1)
+function parseUrl(url: string) {
+  const fileName = url.split(/[/:]/).at(-1) ?? url;
+  const [name = "", kind = ""] = fileName
     .replace(/^_/, "")
     .replace(/\.scss$/, "")
     .split(".");
@@ -39,7 +38,7 @@ function parseUrl(url) {
  * `grid-variables`. Voor al het andere is het de namespace die Sass zelf kiest, zonder `as`.
  * Zie ook website/docs/voor-maintainers/werk-afspraken.md.
  */
-const ruleFunction = (primary) => (root, result) => {
+const ruleFunction: stylelint.Rule<"always"> = (primary) => (root, result) => {
   const validOptions = stylelint.utils.validateOptions(result, ruleName, {
     actual: primary,
     possible: ["always"],
@@ -52,9 +51,9 @@ const ruleFunction = (primary) => (root, result) => {
   }
 
   const ownComponent = parseComponentPath(file)?.component;
-  const report = (node, message) => stylelint.utils.report({ message, node, result, ruleName });
 
   root.walkAtRules(USE_AT_RULE, (atRule) => {
+    const report = (message: string) => stylelint.utils.report({ message, node: atRule, result, ruleName });
     const { url, alias } = USE_PARAMS.exec(atRule.params)?.groups ?? {};
 
     if (!url) {
@@ -65,7 +64,7 @@ const ruleFunction = (primary) => (root, result) => {
     const target = url.startsWith("sass:") ? undefined : parseComponentPath(resolve(dirname(file), url));
 
     if (target?.file && target.component !== ownComponent && name !== target.component) {
-      report(atRule, messages.subcomponent(target.component));
+      report(messages.subcomponent(target.component));
 
       return;
     }
@@ -73,9 +72,9 @@ const ruleFunction = (primary) => (root, result) => {
     const expected = target?.file && COMPONENT_PART_KINDS.includes(kind) ? `${name}-${kind}` : name;
 
     if ((alias ?? name) !== expected) {
-      report(atRule, messages.namespace(alias ?? name, expected));
+      report(messages.namespace(alias ?? name, expected));
     } else if (alias === name) {
-      report(atRule, messages.redundant(alias));
+      report(messages.redundant(alias));
     }
   });
 };
