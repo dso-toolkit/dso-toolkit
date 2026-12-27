@@ -1,3 +1,5 @@
+export type MapLayerWijzigactie = "voegtoe" | "verwijder";
+
 export interface MapLayerActiveChangeEvent {
   /**
    * The current status of the Map Layer.

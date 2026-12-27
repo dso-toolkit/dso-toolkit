@@ -1,9 +1,7 @@
 import { Component, ComponentInterface, Host, Prop, State, h } from "@stencil/core";
 
-import {
-  Wijzigactie,
-  WrapWijzigactie,
-} from "../../../functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
+import { WrapWijzigactie } from "../../../functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
+import { PlekinfoCardWijzigactie } from "../plekinfo-card.interfaces";
 
 /**
  * @slot symbol - A required slot for the symbol representing this plekinfo item.
@@ -21,7 +19,7 @@ export class PlekinfoCardItem implements ComponentInterface {
    * An optional 'wijzigactie' that signals if the plekinfo item is added or removed.
    */
   @Prop({ reflect: true })
-  wijzigactie?: Wijzigactie;
+  wijzigactie?: PlekinfoCardWijzigactie;
 
   @State()
   hasSublabel = false;

@@ -30,7 +30,7 @@ export interface OzonContentMarkItemHighlightEvent {
   elementRef: HTMLElement;
 }
 
-export type OzonContentWijzigActie = "voegtoe" | "verwijder";
+export type OzonContentWijzigactie = "voegtoe" | "verwijder";
 
 export interface OzonContentUrlResolver {
   (name: "Illustratie" | "InlineTekstAfbeelding", attribute: "naam", value: string, element: Element): string;

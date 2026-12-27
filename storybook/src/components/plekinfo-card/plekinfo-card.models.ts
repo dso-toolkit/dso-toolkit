@@ -1,4 +1,4 @@
-import { DsoPlekinfoCardCustomEvent, PlekinfoCardClickEvent, Wijzigactie } from "dso-toolkit";
+import { DsoPlekinfoCardCustomEvent, PlekinfoCardClickEvent, PlekinfoCardWijzigactie } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
 import { isObject } from "../../shared/is-object.js";
@@ -11,7 +11,7 @@ export interface PlekinfoCardItem {
   sublabel?: Renvooi | string;
   symbool: TemplateResult | string;
   meta?: Label;
-  wijzigactie?: Wijzigactie;
+  wijzigactie?: PlekinfoCardWijzigactie;
 }
 
 export interface PlekinfoCardBase {
@@ -20,7 +20,7 @@ export interface PlekinfoCardBase {
   targetBlank: boolean;
   active?: boolean;
   meta?: Label;
-  wijzigactie?: Wijzigactie;
+  wijzigactie?: PlekinfoCardWijzigactie;
   interaction?: SlideToggle;
   dsoPlekinfoCardClick?: (e: DsoPlekinfoCardCustomEvent<PlekinfoCardClickEvent>) => void;
 }

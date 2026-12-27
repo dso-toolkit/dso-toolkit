@@ -1,5 +1,5 @@
 import { ArgTypes } from "@storybook/web-components-vite";
-import { Wijzigactie } from "dso-toolkit";
+import { PlekinfoCardWijzigactie } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 import { HandlerFunction } from "storybook/actions";
 import { fn } from "storybook/test";
@@ -19,7 +19,7 @@ export interface PlekinfoCardArgs {
   interaction?: SlideToggle;
   active: boolean;
   meta: Label;
-  wijzigactie: Wijzigactie;
+  wijzigactie: PlekinfoCardWijzigactie;
   dsoPlekinfoCardClick: HandlerFunction;
 }
 

@@ -11,13 +11,10 @@ import {
   h,
 } from "@stencil/core";
 
-import {
-  Wijzigactie,
-  WrapWijzigactie,
-} from "../../functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
+import { WrapWijzigactie } from "../../functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
 import { isModifiedEvent } from "../../utils/is-modified-event";
 
-import { PlekinfoCardClickEvent } from "./plekinfo-card.interfaces";
+import { PlekinfoCardClickEvent, PlekinfoCardWijzigactie } from "./plekinfo-card.interfaces";
 
 /**
  * @slot symbol - The card symbol, required when the card has no items. Do not provide it when the card contains items.
@@ -39,7 +36,7 @@ export class PlekinfoCard implements ComponentInterface {
    * An optional 'wijzigactie' that signals if the plekinfo on the card is added or removed.
    */
   @Prop({ reflect: true })
-  wijzigactie?: Wijzigactie;
+  wijzigactie?: PlekinfoCardWijzigactie;
 
   /**
    * The URL to which the PlekinfoCard heading links.

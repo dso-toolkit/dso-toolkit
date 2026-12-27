@@ -3,7 +3,7 @@ import {
   DsoMapLayerObjectCustomEvent,
   MapLayerActiveChangeEvent,
   MapLayerObjectActiveChangeEvent,
-  Wijzigactie,
+  MapLayerWijzigactie,
 } from "dso-toolkit";
 import { TemplateResult } from "lit-html";
 
@@ -13,7 +13,7 @@ export interface MapLayer {
   dsoActiveChange?: (e: DsoMapLayerCustomEvent<MapLayerActiveChangeEvent>) => void;
   nameSlot: TemplateResult | string;
   objects: MapLayerObject[];
-  wijzigactie?: Wijzigactie;
+  wijzigactie?: MapLayerWijzigactie;
   labelSlot?: TemplateResult | string;
 }
 
@@ -24,6 +24,6 @@ export interface MapLayerObject {
   dsoMouseLeave?: (e: DsoMapLayerObjectCustomEvent<MouseEvent>) => void;
   symboolCode?: string;
   active?: boolean;
-  wijzigactie?: Wijzigactie;
+  wijzigactie?: MapLayerWijzigactie;
   labelSlot?: TemplateResult | string;
 }

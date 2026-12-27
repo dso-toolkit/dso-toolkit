@@ -1,6 +1,6 @@
-import { OzonContentWijzigActie } from "../ozon-content.interfaces";
+import { OzonContentWijzigactie } from "../ozon-content.interfaces";
 
-export function wijzigactieToClassName(wijzigactie: OzonContentWijzigActie | undefined): string | undefined {
+export function wijzigactieToClassName(wijzigactie: OzonContentWijzigactie | undefined): string | undefined {
   if (wijzigactie === "voegtoe") {
     return "editaction-add";
   }
