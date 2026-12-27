@@ -20,7 +20,12 @@ import { i18n } from "../../utils/i18n";
 import { isEventInside } from "../../utils/is-event-inside";
 
 import { translations } from "./autosuggest.i18n";
-import { AutosuggestMarkFunction, AutosuggestMarkItem, Suggestion, SuggestionGroup } from "./autosuggest.interfaces";
+import {
+  AutosuggestMarkFunction,
+  AutosuggestMarkItem,
+  AutosuggestSuggestion,
+  AutosuggestSuggestionGroup,
+} from "./autosuggest.interfaces";
 
 interface MarkedSuggestion {
   value: (VNode | string)[];
@@ -65,7 +70,9 @@ const Option: FunctionalComponent<{
   </div>
 );
 
-function isGrouped(suggestions: Suggestion[] | SuggestionGroup[] | null): suggestions is SuggestionGroup[] {
+function isGrouped(
+  suggestions: AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null,
+): suggestions is AutosuggestSuggestionGroup[] {
   return (
     !!suggestions &&
     suggestions.length > 0 &&
@@ -80,7 +87,9 @@ function isGrouped(suggestions: Suggestion[] | SuggestionGroup[] | null): sugges
   );
 }
 
-function isFlat(suggestions: Suggestion[] | SuggestionGroup[] | null): suggestions is Suggestion[] {
+function isFlat(
+  suggestions: AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null,
+): suggestions is AutosuggestSuggestion[] {
   return (
     !!suggestions &&
     suggestions.length > 0 &&
@@ -102,7 +111,7 @@ export class Autosuggest {
   /**
    * The suggestions for the value of the slotted input element.
    *
-   * This can be an array of type Suggestion or an Array of type SuggestionGroup.
+   * This can be an array of type AutosuggestSuggestion or an Array of type AutosuggestSuggestionGroup.
    *
    * A suggestionGroup must have a `groupLabel` and `suggestions`.
    *
@@ -114,7 +123,7 @@ export class Autosuggest {
    * The value should be null when no suggestions have been fetched.
    */
   @Prop()
-  readonly suggestions: Suggestion[] | SuggestionGroup[] | null = null;
+  readonly suggestions: AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null = null;
 
   /**
    * Shows progress indicator when fetching results.
@@ -151,7 +160,7 @@ export class Autosuggest {
    * The `detail` property of the `CustomEvent` will contain the selected suggestion.
    */
   @Event({ bubbles: false })
-  dsoSelect!: EventEmitter<Suggestion>;
+  dsoSelect!: EventEmitter<AutosuggestSuggestion>;
 
   /**
    * This is emitted debounced for every change for the slotted input type=text element.
@@ -173,10 +182,10 @@ export class Autosuggest {
   showSuggestions = false;
 
   @State()
-  selectedSuggestion: Suggestion | undefined;
+  selectedSuggestion: AutosuggestSuggestion | undefined;
 
   @State()
-  selectedSuggestionGroup: SuggestionGroup | undefined;
+  selectedSuggestionGroup: AutosuggestSuggestionGroup | undefined;
 
   @State()
   notFound = false;
@@ -394,7 +403,7 @@ export class Autosuggest {
   }
 
   private handleMark(
-    suggestion: Suggestion,
+    suggestion: AutosuggestSuggestion,
     text: string,
     type?: "value" | "type" | "extra",
     extraIndex?: number,
@@ -440,7 +449,7 @@ export class Autosuggest {
     });
   }
 
-  private selectSuggestion(suggestion: Suggestion, group?: SuggestionGroup) {
+  private selectSuggestion(suggestion: AutosuggestSuggestion, group?: AutosuggestSuggestionGroup) {
     this.selectedSuggestion = suggestion;
     this.selectedSuggestionGroup = group;
 
@@ -565,7 +574,7 @@ export class Autosuggest {
     }
   }
 
-  private get suggestionGroups(): SuggestionGroup[] {
+  private get suggestionGroups(): AutosuggestSuggestionGroup[] {
     return isGrouped(this.suggestions) ? this.suggestions : [];
   }
 
@@ -679,14 +688,14 @@ export class Autosuggest {
     event.preventDefault();
   };
 
-  private listboxItemId(suggestion: Suggestion): string {
+  private listboxItemId(suggestion: AutosuggestSuggestion): string {
     if (!this.suggestions) {
       return "";
     }
     return `${this.inputId}-${isFlat(this.suggestions) && this.suggestions.indexOf(suggestion) + 1}`;
   }
 
-  private listboxGroupedItemId(suggestionGroup: SuggestionGroup, suggestion: Suggestion): string {
+  private listboxGroupedItemId(suggestionGroup: AutosuggestSuggestionGroup, suggestion: AutosuggestSuggestion): string {
     if (!this.suggestions) {
       return "";
     }
@@ -694,7 +703,7 @@ export class Autosuggest {
     return `${this.inputId}-${this.suggestionGroups.indexOf(suggestionGroup) + 1}-${suggestionGroup.suggestions.indexOf(suggestion) + 1}`;
   }
 
-  private getMarkedChunkedExtras(extras: string[], suggestion: Suggestion): (string | VNode)[][][] {
+  private getMarkedChunkedExtras(extras: string[], suggestion: AutosuggestSuggestion): (string | VNode)[][][] {
     const chunkedExtras = extras.reduce((resultArray: string[][], extra, index) => {
       const chunkIndex = Math.floor(index / 2);
 
@@ -710,7 +719,7 @@ export class Autosuggest {
     );
   }
 
-  private getMarkedSuggestions(suggestion: Suggestion): MarkedSuggestion {
+  private getMarkedSuggestions(suggestion: AutosuggestSuggestion): MarkedSuggestion {
     return {
       value: this.handleMark(suggestion, suggestion.value, "value"),
       type: suggestion.type ? this.handleMark(suggestion, suggestion.type, "type") : undefined,

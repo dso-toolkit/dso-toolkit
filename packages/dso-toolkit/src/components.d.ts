@@ -14,7 +14,7 @@ import { AdvancedSelectChangeEvent, AdvancedSelectGroup, AdvancedSelectOption, A
 import { AlertCloseEvent, AlertStatus } from "./components/alert/alert.interfaces";
 import { AnnotationActiveChangeEvent, AnnotationWijzigactie } from "./components/annotation/annotation.interfaces";
 import { AnnotationKaartClickEvent } from "./components/annotation/annotation-kaart/annotation-kaart.interfaces";
-import { AutosuggestMarkFunction, Suggestion, SuggestionGroup } from "./components/autosuggest/autosuggest.interfaces";
+import { AutosuggestMarkFunction, AutosuggestSuggestion, AutosuggestSuggestionGroup } from "./components/autosuggest/autosuggest.interfaces";
 import { BadgeStatus } from "./components/badge/badge.interfaces";
 import { TooltipPlacement } from "./functional-components/tooltip/tooltip.interfaces";
 import { BannerStatus } from "./components/banner/banner.interfaces";
@@ -54,7 +54,7 @@ import { PanelCloseEvent } from "./components/panel/panel.interfaces";
 import { PlekinfoCardClickEvent } from "./components/plekinfo-card/plekinfo-card.interfaces";
 import { ProgressIndicatorSize } from "./components/progress-indicator/progress-indicator.interfaces";
 import { ResponsiveElementSize } from "./components/responsive-element/responsive-element.interfaces";
-import { DsoScrollEndEvent } from "./components/scrollable/scrollable.interfaces";
+import { ScrollableScrollEndEvent } from "./components/scrollable/scrollable.interfaces";
 import { SegmentedButtonChangeEvent, SegmentedButtonOption } from "./components/segmented-button/segmented-button.interfaces";
 import { SelectableChangeEvent, SelectableType } from "./components/selectable/selectable.interfaces";
 import { ShoppingCartMode } from "./components/shopping-cart/shopping-cart.interfaces";
@@ -75,7 +75,7 @@ export { AdvancedSelectChangeEvent, AdvancedSelectGroup, AdvancedSelectOption, A
 export { AlertCloseEvent, AlertStatus } from "./components/alert/alert.interfaces";
 export { AnnotationActiveChangeEvent, AnnotationWijzigactie } from "./components/annotation/annotation.interfaces";
 export { AnnotationKaartClickEvent } from "./components/annotation/annotation-kaart/annotation-kaart.interfaces";
-export { AutosuggestMarkFunction, Suggestion, SuggestionGroup } from "./components/autosuggest/autosuggest.interfaces";
+export { AutosuggestMarkFunction, AutosuggestSuggestion, AutosuggestSuggestionGroup } from "./components/autosuggest/autosuggest.interfaces";
 export { BadgeStatus } from "./components/badge/badge.interfaces";
 export { TooltipPlacement } from "./functional-components/tooltip/tooltip.interfaces";
 export { BannerStatus } from "./components/banner/banner.interfaces";
@@ -115,7 +115,7 @@ export { PanelCloseEvent } from "./components/panel/panel.interfaces";
 export { PlekinfoCardClickEvent } from "./components/plekinfo-card/plekinfo-card.interfaces";
 export { ProgressIndicatorSize } from "./components/progress-indicator/progress-indicator.interfaces";
 export { ResponsiveElementSize } from "./components/responsive-element/responsive-element.interfaces";
-export { DsoScrollEndEvent } from "./components/scrollable/scrollable.interfaces";
+export { ScrollableScrollEndEvent } from "./components/scrollable/scrollable.interfaces";
 export { SegmentedButtonChangeEvent, SegmentedButtonOption } from "./components/segmented-button/segmented-button.interfaces";
 export { SelectableChangeEvent, SelectableType } from "./components/selectable/selectable.interfaces";
 export { ShoppingCartMode } from "./components/shopping-cart/shopping-cart.interfaces";
@@ -395,10 +395,10 @@ export namespace Components {
          */
         "notFoundLabel"?: string;
         /**
-          * The suggestions for the value of the slotted input element.  This can be an array of type Suggestion or an Array of type SuggestionGroup.  A suggestionGroup must have a `groupLabel` and `suggestions`.  A suggestion must have a `value` and can have a `type`, an `item` or `extras`.  The `type` is used to style the suggestion. `item` can be use to reference the original object that was used to create the suggestion. `extras` is an array of additional strings to further specify the suggestion.  The value should be null when no suggestions have been fetched.
+          * The suggestions for the value of the slotted input element.  This can be an array of type AutosuggestSuggestion or an Array of type AutosuggestSuggestionGroup.  A suggestionGroup must have a `groupLabel` and `suggestions`.  A suggestion must have a `value` and can have a `type`, an `item` or `extras`.  The `type` is used to style the suggestion. `item` can be use to reference the original object that was used to create the suggestion. `extras` is an array of additional strings to further specify the suggestion.  The value should be null when no suggestions have been fetched.
           * @default null
          */
-        "suggestions": Suggestion[] | SuggestionGroup[] | null;
+        "suggestions": AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null;
     }
     interface DsoBadge {
         /**
@@ -1955,7 +1955,7 @@ declare global {
         new (): HTMLDsoAttachmentsCounterElement;
     };
     interface HTMLDsoAutosuggestElementEventMap {
-        "dsoSelect": Suggestion;
+        "dsoSelect": AutosuggestSuggestion;
         "dsoChange": string;
         "dsoSearch": string;
     }
@@ -2670,7 +2670,7 @@ declare global {
         new (): HTMLDsoResponsiveElementElement;
     };
     interface HTMLDsoScrollableElementEventMap {
-        "dsoScrollEnd": DsoScrollEndEvent;
+        "dsoScrollEnd": ScrollableScrollEndEvent;
     }
     interface HTMLDsoScrollableElement extends Components.DsoScrollable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLDsoScrollableElementEventMap>(type: K, listener: (this: HTMLDsoScrollableElement, ev: DsoScrollableCustomEvent<HTMLDsoScrollableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -3303,12 +3303,12 @@ declare namespace LocalJSX {
         /**
           * Emitted when a suggestion is selected. The `detail` property of the `CustomEvent` will contain the selected suggestion.
          */
-        "onDsoSelect"?: (event: DsoAutosuggestCustomEvent<Suggestion>) => void;
+        "onDsoSelect"?: (event: DsoAutosuggestCustomEvent<AutosuggestSuggestion>) => void;
         /**
-          * The suggestions for the value of the slotted input element.  This can be an array of type Suggestion or an Array of type SuggestionGroup.  A suggestionGroup must have a `groupLabel` and `suggestions`.  A suggestion must have a `value` and can have a `type`, an `item` or `extras`.  The `type` is used to style the suggestion. `item` can be use to reference the original object that was used to create the suggestion. `extras` is an array of additional strings to further specify the suggestion.  The value should be null when no suggestions have been fetched.
+          * The suggestions for the value of the slotted input element.  This can be an array of type AutosuggestSuggestion or an Array of type AutosuggestSuggestionGroup.  A suggestionGroup must have a `groupLabel` and `suggestions`.  A suggestion must have a `value` and can have a `type`, an `item` or `extras`.  The `type` is used to style the suggestion. `item` can be use to reference the original object that was used to create the suggestion. `extras` is an array of additional strings to further specify the suggestion.  The value should be null when no suggestions have been fetched.
           * @default null
          */
-        "suggestions"?: Suggestion[] | SuggestionGroup[] | null;
+        "suggestions"?: AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null;
     }
     interface DsoBadge {
         /**
@@ -4406,7 +4406,7 @@ declare namespace LocalJSX {
         /**
           * Event emitted when the scrollbar has reached top or bottom.
          */
-        "onDsoScrollEnd"?: (event: DsoScrollableCustomEvent<DsoScrollEndEvent>) => void;
+        "onDsoScrollEnd"?: (event: DsoScrollableCustomEvent<ScrollableScrollEndEvent>) => void;
     }
     interface DsoSegmentedButton {
         /**

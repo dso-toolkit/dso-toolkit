@@ -1,5 +1,5 @@
 export type ScrollPosition = "noScroll" | "top" | "bottom" | "middle";
 
-export interface DsoScrollEndEvent {
+export interface ScrollableScrollEndEvent {
   scrollEnd: "top" | "bottom";
 }

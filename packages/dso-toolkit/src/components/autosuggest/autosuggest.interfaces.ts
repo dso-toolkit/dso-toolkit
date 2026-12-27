@@ -1,4 +1,4 @@
-export interface Suggestion {
+export interface AutosuggestSuggestion {
   /**
    * The text that will be displayed as the suggestion.
    */
@@ -20,7 +20,7 @@ export interface Suggestion {
   extras?: string[];
 }
 
-export interface SuggestionGroup {
+export interface AutosuggestSuggestionGroup {
   /**
    * The label of the group of suggestions
    */
@@ -29,13 +29,13 @@ export interface SuggestionGroup {
   /**
    * The suggestions of this group for the value of the slotted input element.
    */
-  suggestions: Suggestion[];
+  suggestions: AutosuggestSuggestion[];
 }
 
 export type AutosuggestMarkItem = { mark: string } | string;
 
 export type AutosuggestMarkFunction = (
-  suggestion: Suggestion,
+  suggestion: AutosuggestSuggestion,
   text: string,
   type: "value" | "type" | "extra",
   extraIndex?: number,

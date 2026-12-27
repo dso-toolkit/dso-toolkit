@@ -1,7 +1,12 @@
-import { AutosuggestMarkFunction, AutosuggestMarkItem, Suggestion, SuggestionGroup } from "dso-toolkit";
+import {
+  AutosuggestMarkFunction,
+  AutosuggestMarkItem,
+  AutosuggestSuggestion,
+  AutosuggestSuggestionGroup,
+} from "dso-toolkit";
 import escapeStringRegexp from "escape-string-regexp";
 
-const suggestionGroups: SuggestionGroup[] = [
+const suggestionGroups: AutosuggestSuggestionGroup[] = [
   {
     groupLabel: "Eerste groep",
     suggestions: [
@@ -4480,7 +4485,7 @@ const suggestionGroups: SuggestionGroup[] = [
   },
 ];
 
-const suggestions: Suggestion[] = [
+const suggestions: AutosuggestSuggestion[] = [
   {
     type: "adres in Amsterdam",
     value: "Amsteldijk 130A-H, 1078RT Amsterdam",
@@ -4681,7 +4686,7 @@ const suggestions: Suggestion[] = [
   },
 ];
 
-export function fetchSuggestions(value: string): Suggestion[] {
+export function fetchSuggestions(value: string): AutosuggestSuggestion[] {
   const terms = value.match(/(\S+)/g);
 
   return terms
@@ -4691,8 +4696,8 @@ export function fetchSuggestions(value: string): Suggestion[] {
     : [];
 }
 
-export function fetchSuggestionGroups(value: string): SuggestionGroup[] {
-  const suggestionGroupsDeepCopy: SuggestionGroup[] = JSON.parse(JSON.stringify(suggestionGroups));
+export function fetchSuggestionGroups(value: string): AutosuggestSuggestionGroup[] {
+  const suggestionGroupsDeepCopy: AutosuggestSuggestionGroup[] = JSON.parse(JSON.stringify(suggestionGroups));
 
   const terms = value.match(/(\S+)/g);
 

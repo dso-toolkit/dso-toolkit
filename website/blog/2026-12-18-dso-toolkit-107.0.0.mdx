@@ -5,7 +5,7 @@ date: 2026-12-18
 
 # DSO Toolkit v107.0.0
 
-Deze release bevat **BREAKING** changes: `@dso-toolkit/core` is samengevoegd in `dso-toolkit`, en drie types van de Web Components zijn gewijzigd.
+Deze release bevat **BREAKING** changes: `@dso-toolkit/core` is samengevoegd in `dso-toolkit`, en een aantal types van de Web Components is gewijzigd.
 
 <!-- truncate -->
 
@@ -39,7 +39,16 @@ Types die je eerder uit `@dso-toolkit/core` importeerde, importeer je nu op deze
 
 ### 3. Gewijzigde types
 
-`AccordionSectionState` heet nu `AccordionSectionStatus`, naar de prop `status` van Accordion Section. Vervang de naam in je imports en type-annotaties:
+Vier types hebben een nieuwe naam. `AccordionSectionStatus` heet nu naar de prop `status`, en de andere drie beginnen nu met de naam van het component:
+
+| Oud                     | Nieuw                        |
+| ----------------------- | ---------------------------- |
+| `AccordionSectionState` | `AccordionSectionStatus`     |
+| `Suggestion`            | `AutosuggestSuggestion`      |
+| `SuggestionGroup`       | `AutosuggestSuggestionGroup` |
+| `DsoScrollEndEvent`     | `ScrollableScrollEndEvent`   |
+
+Vervang de naam in je imports en type-annotaties:
 
 ```diff
 - import { AccordionSectionState } from "@dso-toolkit/core";

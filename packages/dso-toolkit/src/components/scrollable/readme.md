@@ -5,9 +5,9 @@
 
 ## Events
 
-| Event          | Description                                                 | Type                             |
-| -------------- | ----------------------------------------------------------- | -------------------------------- |
-| `dsoScrollEnd` | Event emitted when the scrollbar has reached top or bottom. | `CustomEvent<DsoScrollEndEvent>` |
+| Event          | Description                                                 | Type                                    |
+| -------------- | ----------------------------------------------------------- | --------------------------------------- |
+| `dsoScrollEnd` | Event emitted when the scrollbar has reached top or bottom. | `CustomEvent<ScrollableScrollEndEvent>` |
 
 
 ## Slots

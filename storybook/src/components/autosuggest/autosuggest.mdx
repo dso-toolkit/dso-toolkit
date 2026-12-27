@@ -36,7 +36,7 @@ Dit custom element is een wrapper voor een `<input type="text">`.
 
 Aan de hand van het debounced `dsoChange` event van `<dso-autosuggest>` of het `change` event van de slotted `<input type="text">` moet de afnemer de property `suggestions` voorzien van relevante suggesties `Suggestion[]`. Verder is de afnemer verantwoordelijk voor sortering op relevantie en het limiteren van het aantal suggesties.
 
-Als de gebruiker een suggestie activeert wordt het event `dsoSelect` met het type `CustomEvent<Suggestion>` ge-emit.
+Als de gebruiker een suggestie activeert wordt het event `dsoSelect` met het type `CustomEvent<AutosuggestSuggestion>` ge-emit.
 
 ## Autosuggest en Search Bar
 

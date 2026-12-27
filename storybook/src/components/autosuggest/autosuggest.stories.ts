@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/web-components-vite";
-import { Suggestion, SuggestionGroup } from "dso-toolkit";
+import { AutosuggestSuggestion, AutosuggestSuggestionGroup } from "dso-toolkit";
 import { html } from "lit-html";
 import { fn } from "storybook/test";
 
@@ -12,7 +12,7 @@ import { autosuggestTemplate } from "./autosuggest.template.js";
 type AutosuggestStory = StoryObj<AutosuggestArgs>;
 type AutosuggestConnector = (
   parameters: [
-    (value: string) => Suggestion[] | SuggestionGroup[],
+    (value: string) => AutosuggestSuggestion[] | AutosuggestSuggestionGroup[],
     AutosuggestArgs["dsoSelect"],
     AutosuggestArgs["dsoChange"],
     AutosuggestArgs["dsoSearch"],
@@ -79,7 +79,7 @@ const autosuggestConnector: AutosuggestConnector = ([
   mark: markFn,
 });
 
-const processSuggestions = (suggestions: Suggestion[] | SuggestionGroup[] | null): void => {
+const processSuggestions = (suggestions: AutosuggestSuggestion[] | AutosuggestSuggestionGroup[] | null): void => {
   const suggestionsDemoPreElement = document.getElementById("suggestions-demo");
   if (suggestionsDemoPreElement) {
     suggestionsDemoPreElement.textContent = JSON.stringify(suggestions, null, 2);
@@ -87,7 +87,7 @@ const processSuggestions = (suggestions: Suggestion[] | SuggestionGroup[] | null
 };
 
 function autosuggestDemoTemplate(
-  fetchSuggestionsFn: (value: string) => Suggestion[] | SuggestionGroup[],
+  fetchSuggestionsFn: (value: string) => AutosuggestSuggestion[] | AutosuggestSuggestionGroup[],
   dsoSelect: AutosuggestArgs["dsoSelect"],
   dsoChange: AutosuggestArgs["dsoChange"],
   dsoSearch: AutosuggestArgs["dsoSearch"],
@@ -117,7 +117,7 @@ function autosuggestDemoTemplate(
 }
 
 function autosuggestInSearchBarTemplate(
-  fetchSuggestionsFn: (value: string) => Suggestion[] | SuggestionGroup[],
+  fetchSuggestionsFn: (value: string) => AutosuggestSuggestion[] | AutosuggestSuggestionGroup[],
   dsoSelect: AutosuggestArgs["dsoSelect"],
   dsoChange: AutosuggestArgs["dsoChange"],
   dsoSearch: AutosuggestArgs["dsoSearch"],
