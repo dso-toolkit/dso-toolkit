@@ -49,6 +49,7 @@ Als de conversatie is afgerond is het uiteindelijk de reviewer die de conversati
 ### Types
 
 - Een type is voor afnemers als de root van `dso-toolkit` het exporteert. Zit een type alleen in een ander type, exporteer het dan zelf in `src/index.ts`.
+- De naam van een type begint met de naam van het component waar het bij hoort. Bij een subcomponent is dat de naam van het subcomponent: `AccordionSectionStatus`. Delen meerdere subcomponenten een type, dan is het de naam van het hoofdcomponent: `AnnotationWijzigactie`.
 
 ## HTML/CSS componenten
 

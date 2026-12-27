@@ -22,10 +22,10 @@ import { SlideToggleActiveEvent } from "../../slide-toggle/slide-toggle.interfac
 import { AccordionInternalState } from "../accordion.interfaces";
 
 import {
-  AccordionHeading,
   AccordionSectionActiveChangeEvent,
   AccordionSectionAnimationEndEvent,
   AccordionSectionAnimationStartEvent,
+  AccordionSectionHeading,
   AccordionSectionStatus,
   AccordionSectionToggleClickEvent,
   AccordionSectionWijzigactie,
@@ -72,7 +72,7 @@ const HandleElement: FunctionalComponent<{
 };
 
 const Handle: FunctionalComponent<{
-  heading: AccordionHeading;
+  heading: AccordionSectionHeading;
   ref: (element: HTMLHeadingElement | undefined) => void;
 }> = ({ heading, ref }, children) => {
   switch (heading) {
@@ -183,7 +183,7 @@ export class AccordionSection implements ComponentInterface {
    * Which heading element to use.
    */
   @Prop()
-  heading: AccordionHeading = "h2";
+  heading: AccordionSectionHeading = "h2";
 
   /**
    * When set the handle will render as a `<a>`. When undefined it renders as a `<button>`

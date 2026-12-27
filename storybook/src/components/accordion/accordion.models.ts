@@ -1,8 +1,8 @@
 import {
-  AccordionHeading,
   AccordionSectionActiveChangeEvent,
   AccordionSectionAnimationEndEvent,
   AccordionSectionAnimationStartEvent,
+  AccordionSectionHeading,
   AccordionSectionStatus,
   AccordionSectionToggleClickEvent,
   AccordionSectionWijzigactie,
@@ -25,7 +25,7 @@ export interface Accordion {
 export interface AccordionSection {
   open?: boolean;
   handleTitle: RenvooiValue | RenvooiValue[];
-  heading: AccordionHeading;
+  heading: AccordionSectionHeading;
   handleUrl?: string;
   wijzigactie?: AccordionSectionWijzigactie;
   statusDescription?: string;

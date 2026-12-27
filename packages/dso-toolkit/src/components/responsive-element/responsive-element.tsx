@@ -1,8 +1,8 @@
 import { Component, ComponentInterface, Element, Event, EventEmitter, Host, Method, State, h } from "@stencil/core";
 
-import { ElementSize, ResponsiveElementSize } from "./responsive-element.interfaces";
+import { ResponsiveElementBreakpoint, ResponsiveElementSize } from "./responsive-element.interfaces";
 
-const elementSizes: [ElementSize, ElementSize, ElementSize] = [
+const elementSizes: [ResponsiveElementBreakpoint, ResponsiveElementBreakpoint, ResponsiveElementBreakpoint] = [
   {
     width: 624,
     alias: "large",

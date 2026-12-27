@@ -1,6 +1,6 @@
 import { ArgTypes } from "@storybook/web-components-vite";
 import {
-  AccordionHeading,
+  AccordionSectionHeading,
   AccordionSectionStatus,
   AccordionSectionWijzigactie,
   AccordionVariant,
@@ -28,7 +28,7 @@ export interface AccordionArgs {
   status: AccordionSectionStatus;
   attachmentCount: number;
   icon: IconAlias;
-  heading: AccordionHeading;
+  heading: AccordionSectionHeading;
   handleUrl: string;
   handleTitle: RenvooiValue;
   wijzigactie: AccordionSectionWijzigactie | undefined;

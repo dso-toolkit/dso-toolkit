@@ -7,7 +7,7 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AccordionInternalState, AccordionVariant } from "./components/accordion/accordion.interfaces";
 import { RenvooiMarkFunction, RenvooiMarkItemHighlightEvent, RenvooiValue } from "./components/renvooi/renvooi.interfaces";
-import { AccordionHeading, AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionStatus, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
+import { AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionHeading, AccordionSectionStatus, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
 import { IconAlias } from "./components/icon/icon.interfaces";
 import { LabelStatus } from "./components/label/label.interfaces";
 import { AdvancedSelectChangeEvent, AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder, AdvancedSelectRedirectEvent } from "./components/advanced-select/advanced-select.interfaces";
@@ -68,7 +68,7 @@ import { ViewerGridActiveTabSwitchEvent, ViewerGridChangeSizeAnimationEndEvent, 
 import { OzonContentBegripResolver as OzonContentBegripResolver1, OzonContentUrlResolver as OzonContentUrlResolver1 } from "./components";
 export { AccordionInternalState, AccordionVariant } from "./components/accordion/accordion.interfaces";
 export { RenvooiMarkFunction, RenvooiMarkItemHighlightEvent, RenvooiValue } from "./components/renvooi/renvooi.interfaces";
-export { AccordionHeading, AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionStatus, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
+export { AccordionSectionActiveChangeEvent, AccordionSectionAnimationEndEvent, AccordionSectionAnimationStartEvent, AccordionSectionHeading, AccordionSectionStatus, AccordionSectionToggleClickEvent, AccordionSectionWijzigactie } from "./components/accordion/components/accordion-section.interfaces";
 export { IconAlias } from "./components/icon/icon.interfaces";
 export { LabelStatus } from "./components/label/label.interfaces";
 export { AdvancedSelectChangeEvent, AdvancedSelectGroup, AdvancedSelectOption, AdvancedSelectPlaceholder, AdvancedSelectRedirectEvent } from "./components/advanced-select/advanced-select.interfaces";
@@ -175,7 +175,7 @@ export namespace Components {
           * Which heading element to use.
           * @default "h2"
          */
-        "heading": AccordionHeading;
+        "heading": AccordionSectionHeading;
         /**
           * The alias of the icon in the heading handle.
          */
@@ -3025,7 +3025,7 @@ declare namespace LocalJSX {
           * Which heading element to use.
           * @default "h2"
          */
-        "heading"?: AccordionHeading;
+        "heading"?: AccordionSectionHeading;
         /**
           * The alias of the icon in the heading handle.
          */
@@ -4767,7 +4767,7 @@ declare namespace LocalJSX {
     interface DsoAccordionSectionAttributes {
         "handleTitle": RenvooiValue | RenvooiValue[] | undefined;
         "wijzigactie": AccordionSectionWijzigactie;
-        "heading": AccordionHeading;
+        "heading": AccordionSectionHeading;
         "handleUrl": string;
         "status": AccordionSectionStatus;
         "attachmentCount": number;

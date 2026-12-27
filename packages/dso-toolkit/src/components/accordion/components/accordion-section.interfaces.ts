@@ -1,6 +1,6 @@
 export type AccordionSectionStatus = "success" | "info" | "warning" | "danger" | "error";
 
-export type AccordionHeading = "h2" | "h3" | "h4" | "h5";
+export type AccordionSectionHeading = "h2" | "h3" | "h4" | "h5";
 
 export type AccordionSectionWijzigactie = "voegtoe" | "verwijder";
 
