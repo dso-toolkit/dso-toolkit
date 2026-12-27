@@ -35,7 +35,7 @@ async function main() {
   const outputDir = process.argv[3];
 
   if (!filter) {
-    throw new Error("Missing package filter argument. Usage: tsx scripts/create-hashes.ts <filter> [outputDir]");
+    throw new Error("Missing package filter argument. Usage: tsx scripts/create-hashes.mts <filter> [outputDir]");
   }
 
   const base = outputDir ?? execSync(`pnpm --filter ${filter} exec pwd`).toString().trim();

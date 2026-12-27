@@ -12,7 +12,7 @@ azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./w
 DT_PACK_DIR=$(mktemp -d)
 pnpm --filter dso-toolkit pack --pack-destination "$DT_PACK_DIR"
 tar -xzmf "$DT_PACK_DIR"/dso-toolkit-*.tgz -C "$DT_PACK_DIR"
-pnpm exec tsx scripts/create-hashes.ts dso-toolkit "$DT_PACK_DIR/package"
+pnpm exec tsx scripts/create-hashes.mts dso-toolkit "$DT_PACK_DIR/package"
 
 azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true "$DT_PACK_DIR/package/" "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/cdn.dso-toolkit.nl/www/dso-toolkit/${DT_REF}/?${SAS_TOKEN}"
 rm -rf "$DT_PACK_DIR"
