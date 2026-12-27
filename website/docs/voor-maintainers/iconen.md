@@ -25,9 +25,7 @@ De DSO Toolkit biedt een iconenset aan. Deze set is op een aantal manieren te ge
   - schrijft de geoptimaliseerde svg-bestanden weg naar `/packages/dso-toolkit/src/icons`
   - werkt het Web Component `/packages/dso-toolkit/src/components/icon/icon.tsx` bij. Dit betekent dat de import-statements
     van alle svg-bestanden worden vervangen en dat de const `icons` opnieuw gevuld wordt met de nieuwe alias-objecten.
-  - genereert het type IconAlias in 2 bestanden:
-    - packages/dso-toolkit/src/components/icon/icon.interfaces.ts
-    - storybook/src/components/icon/icon.models.ts
+  - genereert het type IconAlias in `packages/dso-toolkit/src/components/icon/icon.interfaces.ts`
   - genereert een json-file `storybook/assets/icons.json`: dit bestand wordt gebruikt tbv van icon-selectie in Storybook
 - Daarna is het nog wel zaak om de ontstane diff te beoordelen en eventueel handmatig bij te werken.
 

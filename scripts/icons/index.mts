@@ -109,23 +109,8 @@ async function generateTypeIconAlias(icons: string[]) {
 
   const contents = `export type IconAlias = "${aliases.join('"|"')}"`;
 
-  // Start: Core icon.interfaces.ts
-  let filepath = "packages/dso-toolkit/src/components/icon/icon.interfaces.ts";
+  const filepath = "packages/dso-toolkit/src/components/icon/icon.interfaces.ts";
   await writeFile(filepath, await format(contents, filepath));
-  // End: Core icon.interfaces.ts
-
-  // Start: Storybook icon.models.ts
-  filepath = "storybook/src/components/icon/icon.models.ts";
-
-  const iconModels = await readFile(filepath, "utf-8");
-
-  const iconModelsLines = iconModels.split("\r\n");
-  const start = iconModelsLines.indexOf("// Start: type IconAlias") + 1;
-  const deleteCount = iconModelsLines.indexOf("// End: type IconAlias") - start;
-  iconModelsLines.splice(start, deleteCount, contents);
-
-  await writeFile(filepath, await format(iconModelsLines.join("\r\n"), filepath));
-  // End: Storybook icon.models.ts
 }
 
 async function updateIconTsx(icons: string[]) {
@@ -142,7 +127,7 @@ async function updateIconTsx(icons: string[]) {
     iconTsxLines.splice(
       iconTsxLines.indexOf("// Start: import svg") + 1 + index,
       0,
-      `import ${camelize(alias)} from "dso-toolkit/src/icons/${alias}.svg";`,
+      `import ${camelize(alias)} from "../../icons/${alias}.svg";`,
     );
   });
 
