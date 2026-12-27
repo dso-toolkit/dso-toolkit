@@ -17,12 +17,20 @@ In het epic "Platform versimpelen" [#3928](https://github.com/dso-toolkit/dso-to
 
 ## Migratiepad
 
-### 1. Verwijder `@dso-toolkit/core`
+### 1. Vervang `@dso-toolkit/core` door `dso-toolkit`
 
-De Web Components zitten nu in `dso-toolkit`. Verwijder `@dso-toolkit/core` uit je project:
+De Web Components zitten nu in `dso-toolkit`. Verwijder `@dso-toolkit/core` en installeer `dso-toolkit`:
 
 ```sh
 npm uninstall @dso-toolkit/core
+npm install dso-toolkit@107.0.0
+```
+
+Gebruik je `@dso-toolkit/angular` of `@dso-toolkit/react`? Installeer die dan in hetzelfde commando, bijvoorbeeld:
+
+```sh
+npm uninstall @dso-toolkit/core
+npm install dso-toolkit@107.0.0 @dso-toolkit/angular@107.0.0
 ```
 
 ### 2. Vervang imports
