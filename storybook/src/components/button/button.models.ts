@@ -17,12 +17,6 @@ export type ButtonMode = "download" | "extern";
 
 export type ButtonType = "button" | "submit";
 
-/**
- * - `primary`: Primary button
- * - `secondary`: Secondary button
- * - `tertiary`: Tertiary button
- * - `map`: Map button
- */
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "map";
 
 export interface Button extends ButtonBase {
