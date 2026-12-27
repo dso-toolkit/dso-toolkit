@@ -2,6 +2,8 @@
   "include": ["scripts/**/*", "stylelint-rules/**/*"],
   "compilerOptions": {
     "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,

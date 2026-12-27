@@ -7,7 +7,7 @@
 @use "../../styles/shared/mixins/set-colors.mixins";
 
 @use "../button";
-@use "../grid/grid.variables.scss" as grid-variables;
+@use "../grid/grid.variables" as grid-variables;
 
 @use "document-header.variables" as document-header-variables;
 

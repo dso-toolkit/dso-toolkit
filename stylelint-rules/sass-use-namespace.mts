@@ -1,6 +1,6 @@
-import { dirname, resolve } from "node:path";
-
 import stylelint from "stylelint";
+
+import { parseComponentPath, parseTarget, parseUse } from "./utils/sass-use.mts";
 
 const ruleName = "local/sass-use-namespace";
 const messages = stylelint.utils.ruleMessages(ruleName, {
@@ -10,28 +10,7 @@ const messages = stylelint.utils.ruleMessages(ruleName, {
 });
 
 const USE_AT_RULE = /^use$/i;
-const USE_PARAMS = /^["'](?<url>[^"']+)["'](?:\s+as\s+(?<alias>\*|[\w-]+))?/;
-const COMPONENT_PATH = /\/(?:functional-)?components\/(?<component>[^/]+)(?:\/(?<file>.+))?$/;
 const COMPONENT_PART_KINDS = ["variables", "mixins", "functions"];
-
-/** Geeft het component (de map onder `components`) en het bestand daarbinnen, of `undefined` buiten een component. */
-function parseComponentPath(path: string) {
-  return COMPONENT_PATH.exec(path.replaceAll("\\", "/"))?.groups;
-}
-
-/**
- * Splitst de bestandsnaam: "../grid/grid.variables.scss" heeft name "grid" en kind "variables".
- * De name is ook de namespace die Sass zelf kiest, want Sass negeert alles vanaf de eerste punt.
- */
-function parseUrl(url: string) {
-  const fileName = url.split(/[/:]/).at(-1) ?? url;
-  const [name = "", kind = ""] = fileName
-    .replace(/^_/, "")
-    .replace(/\.scss$/, "")
-    .split(".");
-
-  return { name, kind };
-}
 
 /**
  * Voor variables, mixins en functions van een component is de namespace `<naam>-<soort>`, bijvoorbeeld
@@ -54,14 +33,14 @@ const ruleFunction: stylelint.Rule<"always"> = (primary) => (root, result) => {
 
   root.walkAtRules(USE_AT_RULE, (atRule) => {
     const report = (message: string) => stylelint.utils.report({ message, node: atRule, result, ruleName });
-    const { url, alias } = USE_PARAMS.exec(atRule.params)?.groups ?? {};
+    const use = parseUse(atRule.params);
 
-    if (!url) {
+    if (!use) {
       return;
     }
 
-    const { name, kind } = parseUrl(url);
-    const target = url.startsWith("sass:") ? undefined : parseComponentPath(resolve(dirname(file), url));
+    const { alias, name, kind } = use;
+    const target = parseTarget(use.url, file);
 
     if (target?.file && target.component !== ownComponent && name !== target.component) {
       report(messages.subcomponent(target.component));
@@ -69,7 +48,7 @@ const ruleFunction: stylelint.Rule<"always"> = (primary) => (root, result) => {
       return;
     }
 
-    const expected = target?.file && COMPONENT_PART_KINDS.includes(kind) ? `${name}-${kind}` : name;
+    const expected = target?.file && kind && COMPONENT_PART_KINDS.includes(kind) ? `${name}-${kind}` : name;
 
     if ((alias ?? name) !== expected) {
       report(messages.namespace(alias ?? name, expected));
