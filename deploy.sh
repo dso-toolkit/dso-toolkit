@@ -9,6 +9,8 @@ echo "::add-mask::$SAS_TOKEN"
 azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./storybook/www/ "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/storybook.dso-toolkit.nl/www/${DT_REF}/?${SAS_TOKEN}"
 azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./website/www/ "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/dso-toolkit.nl/www/${DT_REF}/?${SAS_TOKEN}"
 
+# Publish exactly the contents of the npm package to the CDN, not the whole package folder.
+# `tar -m` sets the current time on the files: `pnpm pack` uses a fixed date, which makes `azcopy sync` skip changed files.
 DT_PACK_DIR=$(mktemp -d)
 pnpm --filter dso-toolkit pack --pack-destination "$DT_PACK_DIR"
 tar -xzmf "$DT_PACK_DIR"/dso-toolkit-*.tgz -C "$DT_PACK_DIR"
