@@ -1,7 +1,7 @@
 import { Component, Element, Event, EventEmitter, Method, Prop, State, h } from "@stencil/core";
 import { clsx } from "clsx";
 
-import { ScrollPosition, ScrollableScrollEndEvent } from "./scrollable.interfaces";
+import { ScrollableScrollEndEvent, ScrollableScrollPosition } from "./scrollable.interfaces";
 
 // Accumulate resized targets in a Set and flush once per animation frame.
 const pendingTargets = new Set<HTMLDsoScrollableElement>();
@@ -84,7 +84,7 @@ export class Scrollable {
   dsoScrollEnd!: EventEmitter<ScrollableScrollEndEvent>;
 
   @State()
-  scrollPosition: ScrollPosition = "noScroll";
+  scrollPosition: ScrollableScrollPosition = "noScroll";
 
   /**
    * @internal
@@ -109,7 +109,7 @@ export class Scrollable {
     return Array.from(this.host.children);
   }
 
-  private getScrollPosition(): ScrollPosition {
+  private getScrollPosition(): ScrollableScrollPosition {
     if (!this.scrollContainerDiv) {
       return "noScroll";
     }
