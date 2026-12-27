@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+## 🔗 Release 106.1.0 - 2026-12-27
+
 ### Changed
 * Link: Visuele aanpassingen + state toegevoegd ([#3858](https://github.com/dso-toolkit/dso-toolkit/issues/3858))
 * Link List: Aanpassingen + state toegevoegd ([#3859](https://github.com/dso-toolkit/dso-toolkit/issues/3859))
