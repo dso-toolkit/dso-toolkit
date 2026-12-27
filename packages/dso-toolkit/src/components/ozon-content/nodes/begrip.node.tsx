@@ -1,18 +1,16 @@
 import { FunctionalComponent, JSX, h } from "@stencil/core";
 
-import {
-  Wijzigactie,
-  WrapWijzigactie,
-} from "../../../functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
+import { WrapWijzigactie } from "../../../functional-components/wrap-wijzigactie/wrap-wijzigactie.functional-component";
 import { getEIdFromNode } from "../functions/get-eid-from-node.function";
 import { parseWijzigactieFromNode } from "../functions/parse-wijzigactie-from-node.function";
 import { wijzigactieToClassName } from "../functions/wijzigactie-to-class-name.function";
 import { getNodeName } from "../get-node-name.function";
 import { OzonContentNodeContext } from "../ozon-content-node-context.interface";
 import { OzonContentNode } from "../ozon-content-node.interface";
+import { OzonContentWijzigactie } from "../ozon-content.interfaces";
 
 interface BegripProps {
-  begripWijzigactie: Wijzigactie | undefined;
+  begripWijzigactie: OzonContentWijzigactie | undefined;
   node: ChildNode;
   mapNodeToJsx: (node: Node | NodeList | Node[]) => JSX.Element;
 }

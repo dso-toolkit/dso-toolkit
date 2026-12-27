@@ -1,9 +1,7 @@
 import { FunctionalComponent, h } from "@stencil/core";
 
-export type Wijzigactie = "voegtoe" | "verwijder";
-
 export interface WrapWijzigactieProps {
-  wijzigactie: Wijzigactie | undefined;
+  wijzigactie: "voegtoe" | "verwijder" | undefined;
   class?: string;
 }
 
