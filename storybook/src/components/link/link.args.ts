@@ -1,13 +1,13 @@
 import { ArgTypes } from "@storybook/web-components-vite";
 import { IconAlias } from "dso-toolkit";
 
-import { Link } from "./link.models.js";
+import { Link, LinkMode } from "./link.models.js";
 
 export interface LinkArgs {
   icon?: IconAlias;
   iconMode?: "after";
   label: string;
-  mode?: Link["mode"];
+  mode?: LinkMode;
   modifier?: string;
   url: string;
   ariaCurrent?: string;

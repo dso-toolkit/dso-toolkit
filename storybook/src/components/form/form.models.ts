@@ -1,9 +1,11 @@
 import { FormButtons } from "../form-buttons/form-buttons.models.js";
 import { FormGroup } from "../form-group/form-group.models.js";
 
+export type FormMode = "vertical" | "horizontal";
+
 export interface Form {
   asteriskExplanation?: FormAsteriskExplanationPosition;
-  mode?: "vertical" | "horizontal";
+  mode?: FormMode;
   formModifier?: string;
   content: FormContent;
   formButtons?: FormButtons;

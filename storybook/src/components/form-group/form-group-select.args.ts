@@ -6,12 +6,13 @@ import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { selectOptionGroupContent, selectOptionsContent } from "./form-group-select.content.js";
 import { FormGroupSelect } from "./form-group-select.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupSelectArgs {
   metOptGroup: boolean;
   id: string;
   label: string;
-  state?: FormGroupSelect["state"];
+  state?: FormGroupState;
   required: boolean;
   disabled: boolean;
   multiple: boolean;

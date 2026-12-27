@@ -5,12 +5,13 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { FormGroupInput, FormGroupInputDate } from "./form-group-input.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupInputArgs {
   id: string;
   type: "text" | "email" | "date" | "password" | "url" | "tel";
   label: string;
-  state?: FormGroupInput["state"];
+  state?: FormGroupState;
   value: string;
   required: boolean;
   disabled: boolean;

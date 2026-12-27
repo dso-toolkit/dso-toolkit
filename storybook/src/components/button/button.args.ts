@@ -4,22 +4,22 @@ import { HandlerFunction } from "storybook/actions";
 
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
-import { Button, ButtonAnchor } from "./button.models.js";
+import { Button, ButtonAnchor, ButtonMode, ButtonType, ButtonVariant } from "./button.models.js";
 
 export interface ButtonArgs {
   element: "button" | "anchor";
   compact?: boolean;
   align?: boolean;
-  variant: ButtonAnchor["variant"];
+  variant: ButtonVariant;
   truncate?: boolean;
   click: HandlerFunction;
-  type?: Button["type"];
+  type?: ButtonType;
   label: string;
   id?: string;
   disabled?: boolean;
   icon?: IconAlias;
   iconAfter?: boolean;
-  mode?: Button["mode"];
+  mode?: ButtonMode;
 }
 
 export const buttonArgTypes: ArgTypes<ButtonArgs> = {

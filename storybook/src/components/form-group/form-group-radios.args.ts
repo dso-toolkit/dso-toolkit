@@ -6,11 +6,12 @@ import { v4 as uuidv4 } from "uuid";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { FormGroupRadios } from "./form-group-radios.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupRadiosArgs {
   id: string;
   label: string;
-  state?: FormGroupRadios["state"];
+  state?: FormGroupState;
   required: boolean;
   disabled: boolean;
   errorText?: string;

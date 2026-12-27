@@ -5,11 +5,12 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { FormGroupTextarea } from "./form-group-textarea.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupTextareaArgs {
   id: string;
   label: string;
-  state?: FormGroupTextarea["state"];
+  state?: FormGroupState;
   value: string;
   required: boolean;
   disabled: boolean;

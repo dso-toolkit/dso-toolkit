@@ -6,11 +6,12 @@ import { v4 as uuidv4 } from "uuid";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { FormGroupCheckboxes } from "./form-group-checkboxes.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupCheckboxesArgs {
   id: string;
   label: string;
-  state?: FormGroupCheckboxes["state"];
+  state?: FormGroupState;
   required: boolean;
   disabled: boolean;
   errorText?: string;

@@ -3,12 +3,12 @@ import { ArgTypes } from "@storybook/web-components-vite";
 import { noControl } from "../../shared/no-control.js";
 import { Button } from "../button/button.models.js";
 
-import { ButtonRow } from "./button-row.models.js";
+import { ButtonRow, ButtonRowAlign } from "./button-row.models.js";
 
 export interface ButtonRowArgs {
   buttons: Button[];
   emphasized?: boolean;
-  align: ButtonRow["align"];
+  align: ButtonRowAlign;
   noWrap?: boolean;
 }
 

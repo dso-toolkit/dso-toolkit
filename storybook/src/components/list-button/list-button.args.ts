@@ -13,8 +13,8 @@ export interface ListButtonArgs {
   subcontentPrefix?: string;
   checked?: boolean;
   count?: number;
-  min?: ListButton["min"];
-  max?: ListButton["max"];
+  min?: string | number;
+  max?: string | number;
   dsoCountChange: HandlerFunction;
   dsoSelectedChange: HandlerFunction;
 }

@@ -5,6 +5,7 @@ import { fn } from "storybook/test";
 import { argTypeAction } from "../../shared/arg-type-action.js";
 
 import { FormGroupSearchBar } from "./form-group-search-bar.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupSearchBarArgs {
   id: string;
@@ -17,7 +18,7 @@ export interface FormGroupSearchBarArgs {
   infoText: string;
   infoCloseHandler: HandlerFunction;
   infoFixed: boolean;
-  state?: FormGroupSearchBar["state"];
+  state?: FormGroupState;
   searchBarValue: string;
   searchBarButtonLabel: string;
 }

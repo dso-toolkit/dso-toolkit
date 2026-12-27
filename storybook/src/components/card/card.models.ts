@@ -6,7 +6,7 @@ import { Button } from "../button/button.models.js";
 import { IconButton } from "../icon-button/icon-button.models.js";
 import { InfoButton } from "../info-button/info-button.models.js";
 import { Label } from "../label/label.models.js";
-import { Link } from "../link/link.models.js";
+import { LinkMode } from "../link/link.models.js";
 import { Selectable } from "../selectable/selectable.models.js";
 import { SlideToggle } from "../slide-toggle/slide-toggle.models.js";
 
@@ -14,7 +14,7 @@ export interface Card {
   label: string;
   href: string;
   active?: boolean;
-  mode?: Link["mode"];
+  mode?: LinkMode;
   selectable?: Selectable;
   content?: TemplateResult | string;
   interactions?: Array<Button | IconButton | Label | InfoButton | SlideToggle>;

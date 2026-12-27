@@ -1,8 +1,10 @@
 import { FormGroupBase } from "./form-group.base-model.js";
 
+export type FormGroupFilesAddFileButtonVariant = "primary" | "secondary";
+
 export interface FormGroupFiles extends FormGroupBase {
   group: "files";
-  addFileButtonVariant: "primary" | "secondary";
+  addFileButtonVariant: FormGroupFilesAddFileButtonVariant;
   files: FormGroupFilesFile[];
   warning: string;
 }

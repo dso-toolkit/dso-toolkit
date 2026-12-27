@@ -1,11 +1,12 @@
 import { ArgTypes } from "@storybook/web-components-vite";
 
 import { FormGroupDatePicker } from "./form-group-date-picker.models.js";
+import { FormGroupState } from "./form-group.base-model.js";
 
 export interface FormGroupDatePickerArgs {
   id: string;
   label: string;
-  state?: FormGroupDatePicker["state"];
+  state?: FormGroupState;
   required: boolean;
   disabled: boolean;
   errorText?: string;
