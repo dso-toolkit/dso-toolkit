@@ -90,11 +90,15 @@ Per component staat de Storybook definitie in `storybook/src/components/<compone
 - `<component>.stories.ts`: de meta met titel, argTypes, args en render, en per story een named export met alleen wat afwijkt.
 - `<component>.mdx`: de documentatiepagina. Bij een Web Component toont die ook de API uit de `readme.md` die Stencil genereert.
 
+Een klik op een link mag de story niet vervangen. De template houdt zo'n klik tegen met `preventDefault()`, zodat dit ook werkt waar een ander component of een voorbeeldpagina de template gebruikt. Een klik die een nieuw tabblad opent, zoals Ctrl+klik of een externe link, houdt de template niet tegen. Een link die binnen de pagina springt, zoals Skiplink, ook niet.
+
 Een nieuw component genereer je met `npx plop new-stencil-component`.
 
 ### Storybook args
 
 Vanuit Storybook kan een component worden bediend en content worden aangeboden. Deze functie is het koppelvlak tussen demo/dummy content uit `<component>.content.ts` en Storybook Controls. De mapper `function componentArgsMapper(args: ComponentArgs)` kan voor simpele werkvormen soms overbodig voelen. Mochten de `ComponentModel` en `ComponentArgs` overeenkomen kan er gebruik gemaakt worden van de object spread shorthand `return { ...args };`. De signature wordt dan: `function componentArgsMapper(args: ComponentArgs): Required<ComponentModel>`.
+
+De template geeft het hele event door. De mapper haalt daar `e.detail` uit en geeft dat aan de Action, bijvoorbeeld `dsoClose: (e) => args.dsoClose(e.detail)`.
 
 ## Storybook
 

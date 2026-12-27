@@ -96,8 +96,15 @@ function demoTemplate(
   ozonContentBegripResolver?: OzonContentBegripResolver,
 ) {
   return html`<dsot-document-component-demo
-    @dsotOzonContentClick=${(e: DsotDocumentComponentDemoCustomEvent<DocumentComponentOzonContentClickEvent>) =>
-      ozonContentClick(e.detail)}
+    @dsotOzonContentClick=${(e: DsotDocumentComponentDemoCustomEvent<DocumentComponentOzonContentClickEvent>) => {
+      const { ozonContentClick: click } = e.detail;
+
+      if (click.type === "IntRef" && !click.isModifiedEvent) {
+        click.originalEvent.preventDefault();
+      }
+
+      ozonContentClick(e.detail);
+    }}
     .jsonFile=${jsonFile}
     ?open-default=${openDefault}
     ?show-canvas=${showCanvas}

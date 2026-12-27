@@ -1,3 +1,4 @@
+import { DsoPaginationCustomEvent, PaginationSelectPageEvent } from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -9,7 +10,13 @@ export function paginationTemplate({ totalPages, currentPage, dsoSelectPage, for
       total-pages=${ifDefined(totalPages)}
       current-page=${currentPage}
       .formatHref=${ifDefined(formatHref)}
-      @dsoSelectPage=${ifDefined(dsoSelectPage)}
+      @dsoSelectPage=${(e: DsoPaginationCustomEvent<PaginationSelectPageEvent>) => {
+        if (!e.detail.isModifiedEvent) {
+          e.detail.originalEvent.preventDefault();
+        }
+
+        dsoSelectPage?.(e);
+      }}
     ></dso-pagination>
   `;
 }

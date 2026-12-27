@@ -87,7 +87,10 @@ export function annotationTemplate(annotation: Annotation) {
       .wijzigactie=${wijzigactie}
       .href=${href}
       @dsoClick=${(e: DsoAnnotationKaartCustomEvent<AnnotationKaartClickEvent>) => {
-        e.detail.originalEvent.preventDefault();
+        if (!e.detail.isModifiedEvent) {
+          e.detail.originalEvent.preventDefault();
+        }
+
         dsoClick(e);
       }}
     ></dso-annotation-kaart>`;

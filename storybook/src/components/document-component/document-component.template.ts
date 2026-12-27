@@ -1,3 +1,8 @@
+import {
+  DocumentComponentOzonContentClickEvent,
+  DocumentComponentTableOfContentsClickEvent,
+  DsoDocumentComponentCustomEvent,
+} from "dso-toolkit";
 import { html } from "lit-html";
 import { ifDefined } from "lit-html/directives/if-defined.js";
 
@@ -64,11 +69,25 @@ export function documentComponentTemplate({
       .ozonContentBegripResolver=${ifDefined(ozonContentBegripResolver)}
       .mode=${ifDefined(mode)}
       .href=${ifDefined(href)}
-      @dsoOzonContentClick=${ifDefined(dsoOzonContentClick)}
+      @dsoOzonContentClick=${(e: DsoDocumentComponentCustomEvent<DocumentComponentOzonContentClickEvent>) => {
+        const { ozonContentClick } = e.detail;
+
+        if (ozonContentClick.type === "IntRef" && !ozonContentClick.isModifiedEvent) {
+          ozonContentClick.originalEvent.preventDefault();
+        }
+
+        dsoOzonContentClick?.(e);
+      }}
       @dsoMarkItemHighlight=${ifDefined(dsoMarkItemHighlight)}
       @dsoAnnotationToggle=${ifDefined(dsoAnnotationToggle)}
       @dsoOpenToggle=${ifDefined(dsoOpenToggle)}
-      @dsoTableOfContentsClick=${dsoTableOfContentsClick}
+      @dsoTableOfContentsClick=${(e: DsoDocumentComponentCustomEvent<DocumentComponentTableOfContentsClickEvent>) => {
+        if (!e.detail.isModifiedEvent) {
+          e.detail.originalEvent.preventDefault();
+        }
+
+        dsoTableOfContentsClick?.(e);
+      }}
       @dsoRecursiveToggle=${ifDefined(dsoRecursiveToggle)}
     >
       ${children}

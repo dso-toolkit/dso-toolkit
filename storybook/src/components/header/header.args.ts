@@ -102,9 +102,6 @@ export function headerArgsMapper(a: HeaderArgs): Required<Header> {
   return {
     ...a,
     mainMenu: a.noMainMenu ? [] : a.mainMenu,
-    dsoHeaderClick: (event) => {
-      event.detail.originalEvent.preventDefault();
-      a.dsoHeaderClick(event.detail);
-    },
+    dsoHeaderClick: (e) => a.dsoHeaderClick(e.detail),
   };
 }

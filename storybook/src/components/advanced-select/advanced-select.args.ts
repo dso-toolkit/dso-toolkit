@@ -50,12 +50,7 @@ export function advancedSelectArgsMapper(a: AdvancedSelectArgs): AdvancedSelect 
     active: selectExampleOption(a.activeIndex, a.optionsOrGroup),
     activeHint: a.activeHint,
     dsoChange: (e) => a.dsoChange(e.detail),
-    dsoRedirect: (e) => {
-      if (!e.detail.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-        a.dsoRedirect(e.detail);
-      }
-    },
+    dsoRedirect: (e) => a.dsoRedirect(e.detail),
   };
 }
 

@@ -69,13 +69,7 @@ export function ozonContentArgsMapper(a: OzonContentArgs): OzonContent {
             )
       : undefined,
     dsoOzonContentMarkItemHighlight: (e) => dsoOzonContentMarkItemHighlight(e.detail),
-    dsoClick: (e) => {
-      if (e.detail.type === "IntRef" && !e.detail.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-      }
-
-      dsoClick(e.detail);
-    },
+    dsoClick: (e) => dsoClick(e.detail),
     urlResolver: (name, attribute, value, element) => {
       if (!value) {
         return "";

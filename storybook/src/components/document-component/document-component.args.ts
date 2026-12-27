@@ -285,20 +285,8 @@ export function documentComponentMapper(
   return {
     ...a,
     href: a.mode === "table-of-contents" ? "/document/id" : undefined,
-    dsoTableOfContentsClick: (e) => {
-      if (!e.detail.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-      }
-
-      a.dsoTableOfContentsClick(e.detail);
-    },
-    dsoOzonContentClick: (e) => {
-      if (e.detail.ozonContentClick.type === "IntRef" && !e.detail.ozonContentClick.isModifiedEvent) {
-        e.detail.originalEvent.preventDefault();
-      }
-
-      a.dsoOzonContentClick(e.detail);
-    },
+    dsoTableOfContentsClick: (e) => a.dsoTableOfContentsClick(e.detail),
+    dsoOzonContentClick: (e) => a.dsoOzonContentClick(e.detail),
     dsoOpenToggle: (e) => a.dsoOpenToggle(e.detail),
     dsoRecursiveToggle: (e) => a.dsoRecursiveToggle(e.detail),
     children: a.open || a.openAnnotation ? children : undefined,
