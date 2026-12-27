@@ -1,6 +1,7 @@
 @use "sass:map";
 
 @use "../../styles/shared/di";
+
 @use "link.variables" as link-variables;
 
 @mixin hideIcons() {

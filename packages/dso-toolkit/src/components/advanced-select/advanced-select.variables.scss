@@ -1,7 +1,7 @@
-@use "../../variables/units";
 @use "../../variables/colors";
-@use "../../variables/typography";
 @use "../../variables/scaffolding";
+@use "../../variables/typography";
+@use "../../variables/units";
 
 $border-color: colors.$bosgroen;
 $border-radius: scaffolding.$border-radius-base;

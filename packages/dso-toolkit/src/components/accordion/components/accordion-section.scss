@@ -1,12 +1,11 @@
 @use "../../../styles/shared/mixins/utilities.mixins";
-@use "../../../variables/units";
 @use "../../../variables/colors";
 @use "../../../variables/typography";
+@use "../../../variables/units";
 
 @use "../../link";
 
 @use "../accordion.variables" as accordion-variables;
-
 @use "accordion-section-theme-compact";
 @use "accordion-section-theme-compact-black";
 @use "accordion-section-theme-conclusion";

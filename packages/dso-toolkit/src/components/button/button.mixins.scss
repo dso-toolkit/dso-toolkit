@@ -2,9 +2,9 @@
 @use "sass:string";
 
 @use "../../styles/shared/mixins/utilities.mixins";
-@use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/typography";
+@use "../../variables/units";
 
 @use "button.variables" as button-variables;
 

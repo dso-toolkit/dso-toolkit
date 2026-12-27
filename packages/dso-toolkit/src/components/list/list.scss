@@ -1,12 +1,12 @@
-@use "../../variables/units";
+@use "../../styles/shared/di";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
-@use "../../styles/shared/di";
+@use "../../variables/units";
 
 @use "../rich-content";
-@use "../list";
 @use "../step-counter";
 
+@use "../list";
 @use "list.variables" as list-variables;
 
 .list-group-item {

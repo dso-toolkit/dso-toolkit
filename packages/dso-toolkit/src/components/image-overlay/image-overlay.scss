@@ -4,8 +4,9 @@
 @use "../../variables/units";
 @use "../../variables/zindex";
 
-@use "../insert";
 @use "../delete";
+@use "../insert";
+
 @use "image-overlay.variables" as image-overlay-variables;
 
 :host {

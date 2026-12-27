@@ -4,8 +4,8 @@
 @use "../../variables/typography";
 @use "../../variables/units";
 
-@use "../button/button";
 @use "../button/button.variables" as button-variables;
+@use "../button/button";
 
 @use "map-controls.variables" as map-controls-variables;
 

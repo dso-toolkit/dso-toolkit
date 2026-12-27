@@ -1,8 +1,8 @@
-@use "../../variables/units";
+@use "../../styles/shared/di";
+@use "../../variables/icon";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/typography";
-@use "../../variables/icon";
-@use "../../styles/shared/di";
+@use "../../variables/units";
 
 @use "../form-control";
 

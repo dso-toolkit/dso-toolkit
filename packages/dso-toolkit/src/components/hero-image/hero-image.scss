@@ -1,8 +1,9 @@
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/units";
-@use "../grid/grid.variables" as grid-variables;
+
 @use "../grid/grid.mixins" as grid-mixins;
+@use "../grid/grid.variables" as grid-variables;
 
 :host {
   --dso-hero-image-background-color: #{colors.$grasgroen-10};

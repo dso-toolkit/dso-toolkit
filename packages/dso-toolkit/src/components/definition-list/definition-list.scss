@@ -1,8 +1,9 @@
 @use "../../styles/shared/mixins/utilities.mixins";
-@use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/typography";
+@use "../../variables/units";
+
 @use "../rich-content";
 
 @use "definition-list.variables" as definition-list-variables;

@@ -1,8 +1,7 @@
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
-@use "../../variables/units";
-
 @use "../../variables/media-query-breakpoints";
+@use "../../variables/units";
 
 @include utilities.box-sizing();
 

@@ -1,8 +1,10 @@
-@use "../../variables/units";
 @use "../../variables/colors";
-@use "../../variables/typography";
 @use "../../variables/media-query-breakpoints";
+@use "../../variables/typography";
+@use "../../variables/units";
+
 @use "../link";
+
 @use "navbar.variables" as navbar-variables;
 
 @mixin declarations-below-screen($max-width) {

@@ -1,12 +1,12 @@
-@use "sass:map";
 @use "sass:color";
+@use "sass:map";
 
 @use "../../../variables/colors";
 @use "../../../variables/states";
 @use "../di";
-@use "../../../components/link/link.variables" as link-variables;
-
 @use "../functions/contrast-color.functions";
+
+@use "../../../components/link/link.variables" as link-variables;
 
 @function _link-palette($background-color, $is-dark-contrast) {
   $preferred: link-variables.$link-on-light;

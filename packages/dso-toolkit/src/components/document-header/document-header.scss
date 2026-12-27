@@ -1,10 +1,10 @@
 @use "../../styles/shared/di";
-@use "../../variables/units";
-@use "../../variables/colors";
-@use "../../variables/typography";
-@use "../../variables/zindex";
-@use "../../variables/icon";
 @use "../../styles/shared/mixins/set-colors.mixins";
+@use "../../variables/colors";
+@use "../../variables/icon";
+@use "../../variables/typography";
+@use "../../variables/units";
+@use "../../variables/zindex";
 
 @use "../button";
 @use "../grid/grid.variables" as grid-variables;

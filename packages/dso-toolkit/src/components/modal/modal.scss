@@ -8,8 +8,8 @@
 @use "../button";
 @use "../rich-content";
 
-@use "modal.variables" as modal-variables;
 @use "modal.mixins" as modal-mixins;
+@use "modal.variables" as modal-variables;
 
 @keyframes ModalFadeIn {
   0% {

@@ -1,11 +1,11 @@
-@use "../../styles/shared/mixins/utilities.mixins";
-@use "../../variables/units";
-@use "../../variables/colors";
-@use "../../variables/zindex";
 @use "../../styles/shared/mixins/set-colors.mixins";
+@use "../../styles/shared/mixins/utilities.mixins";
+@use "../../variables/colors";
+@use "../../variables/units";
+@use "../../variables/zindex";
 
-@use "../list";
 @use "../form-control";
+@use "../list";
 
 @use "shopping-cart.variables" as shopping-cart-variables;
 

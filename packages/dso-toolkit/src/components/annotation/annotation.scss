@@ -2,9 +2,8 @@
 @use "../../variables/typography";
 @use "../../variables/units";
 
-@use "../insert";
 @use "../delete";
-
+@use "../insert";
 @use "../link/link";
 
 :host {

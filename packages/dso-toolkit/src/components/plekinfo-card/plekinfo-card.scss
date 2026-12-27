@@ -1,10 +1,12 @@
 @use "../../styles/shared/mixins/utilities.mixins";
-@use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/typography";
-@use "../plekinfo-card";
+@use "../../variables/units";
+
 @use "../insert/insert";
 @use "../delete/delete";
+
+@use "../plekinfo-card";
 
 @include utilities.box-sizing();
 

@@ -1,15 +1,15 @@
 @use "../../styles/shared/mixins/utilities.mixins";
-
 @use "../../variables/colors";
 @use "../../variables/typography";
 @use "../../variables/units";
 
+@use "../delete";
+@use "../insert";
 @use "../link";
 @use "../button/button";
 @use "../mark/mark";
+
 @use "../document-component";
-@use "../delete";
-@use "../insert";
 
 .sr-only {
   @include utilities.sr-only();

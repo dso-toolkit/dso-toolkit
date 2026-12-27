@@ -1,11 +1,10 @@
-@use "../../variables/units";
 @use "../../variables/colors";
+@use "../../variables/units";
 
-@use "../link";
-@use "../insert";
 @use "../delete";
+@use "../insert";
+@use "../link";
 @use "../rich-content";
-
 @use "../button/button";
 @use "../mark/mark";
 @use "../superscript/superscript";

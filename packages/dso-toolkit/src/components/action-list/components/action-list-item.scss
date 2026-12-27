@@ -1,9 +1,11 @@
 @use "../../../styles/shared/mixins/utilities.mixins";
 @use "../../../variables/colors";
-@use "../../../variables/units";
 @use "../../../variables/media-query-breakpoints";
+@use "../../../variables/units";
+
 @use "../../heading";
 @use "../../step-counter";
+
 @use "../action-list.variables" as action-list-variables;
 @use "action-list-item.variables" as action-list-item-variables;
 

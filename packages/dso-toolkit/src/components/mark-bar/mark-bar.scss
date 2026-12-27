@@ -1,8 +1,9 @@
-@use "../../variables/units";
-@use "../../variables/colors";
 @use "../../styles/shared/mixins/utilities.mixins";
+@use "../../variables/colors";
 @use "../../variables/scaffolding";
 @use "../../variables/typography";
+@use "../../variables/units";
+
 @use "../form-control";
 
 @include utilities.box-sizing();

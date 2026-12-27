@@ -1,6 +1,6 @@
-@use "../../variables/units";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
+@use "../../variables/units";
 
 $gutter: units.$u2;
 $block-space: units.$u1;

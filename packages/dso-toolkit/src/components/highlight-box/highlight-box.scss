@@ -1,8 +1,7 @@
+@use "../../styles/shared/mixins/set-colors.mixins";
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
 @use "../../variables/units";
-
-@use "../../styles/shared/mixins/set-colors.mixins";
 
 @use "../step-counter";
 

@@ -1,7 +1,8 @@
 // TODO #4084 Globale styling van de inhoud naar het component
 
-@use "../../variables/units";
 @use "../../variables/media-query-breakpoints";
+@use "../../variables/units";
+
 @use "../heading";
 
 dso-action-list {

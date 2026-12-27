@@ -1,8 +1,8 @@
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/units";
 
-@use "../insert";
 @use "../delete";
+@use "../insert";
 
 @use "map-layer.variables" as map-layer-variables;
 

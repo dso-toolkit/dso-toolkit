@@ -1,7 +1,8 @@
 @use "../../styles/shared/mixins/utilities.mixins";
-@use "../../variables/units";
-@use "../../variables/typography";
 @use "../../variables/media-query-breakpoints";
+@use "../../variables/typography";
+@use "../../variables/units";
+
 @use "../link";
 
 :host {

@@ -1,5 +1,5 @@
-@use "../../variables/units";
 @use "../../variables/colors";
+@use "../../variables/units";
 
 $block-size: units.$ru5;
 $invalid-input-border-color: colors.$danger-color;

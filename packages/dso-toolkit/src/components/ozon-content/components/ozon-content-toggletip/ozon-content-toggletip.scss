@@ -1,8 +1,8 @@
 @use "../../../../styles/shared/mixins/utilities.mixins";
 @use "../../../../variables/colors";
 @use "../../../../variables/units";
-@use "../../../../functional-components/tooltip";
 
+@use "../../../../functional-components/tooltip";
 @use "../../../button";
 
 @include utilities.box-sizing();

@@ -1,10 +1,10 @@
+@use "../../styles/shared/mixins/set-colors.mixins";
 @use "../../styles/shared/mixins/utilities.mixins";
 @use "../../variables/colors";
 @use "../../variables/media-query-breakpoints";
 @use "../../variables/typography";
 @use "../../variables/units";
 @use "../../variables/zindex";
-@use "../../styles/shared/mixins/set-colors.mixins";
 
 @use "onboarding-tip.variables" as onboarding-tip-variables;
 

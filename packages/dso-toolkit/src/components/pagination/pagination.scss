@@ -1,6 +1,7 @@
 @use "../../styles/shared/mixins/utilities.mixins";
-@use "../../variables/units";
 @use "../../variables/colors";
+@use "../../variables/units";
+
 @use "pagination.variables" as pagination-variables;
 
 :host {
