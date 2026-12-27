@@ -50,6 +50,10 @@ Als de conversatie is afgerond is het uiteindelijk de reviewer die de conversati
 
 - Een type is voor afnemers als de root van `dso-toolkit` het exporteert. Zit een type alleen in een ander type, exporteer het dan zelf in `src/index.ts`.
 - De naam van een type begint met de naam van het component waar het bij hoort. Bij een subcomponent is dat de naam van het subcomponent: `AccordionSectionStatus`. Delen meerdere subcomponenten een type, dan is het de naam van het hoofdcomponent: `AnnotationWijzigactie`.
+- Componenten delen geen type, ook niet als de waarden gelijk zijn. `MapLayerWijzigactie` en `PlekinfoCardWijzigactie` zijn dus twee types.
+  - Een afnemer ziet aan de import bij welk component een type hoort.
+  - Een component kan een waarde krijgen zonder dat andere componenten veranderen. `DocumentComponentWijzigactie` heeft bijvoorbeeld ook `nieuweContainer`.
+- Geeft een component een waarde door aan een ander component, of krijgt het er een van, dan gebruikt het wel het type van dat component. Accordion Section gebruikt `RenvooiValue`, omdat het de titel doorgeeft aan Renvooi.
 
 ## HTML/CSS componenten
 
