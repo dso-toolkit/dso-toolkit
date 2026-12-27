@@ -5,7 +5,7 @@ date: 2026-12-18
 
 # DSO Toolkit v107.0.0
 
-Deze release bevat **BREAKING** changes: `@dso-toolkit/core` is samengevoegd in `dso-toolkit`, en twee types van de Web Components zijn gewijzigd.
+Deze release bevat **BREAKING** changes: `@dso-toolkit/core` is samengevoegd in `dso-toolkit`, en drie types van de Web Components zijn gewijzigd.
 
 <!-- truncate -->
 
@@ -46,7 +46,10 @@ Types die je eerder uit `@dso-toolkit/core` importeerde, importeer je nu op deze
 + import { AccordionSectionStatus } from "dso-toolkit";
 ```
 
-De prop `dialogRole` van Modal heeft nu het type `ModalRole` (`"dialog" | "alert" | "alertdialog"`) in plaats van `string`. Geef je een andere waarde mee, dan geeft TypeScript een fout.
+Twee props hebben nu een eigen type in plaats van `string`. Geef je een andere waarde mee, dan geeft TypeScript een fout:
+
+- `dialogRole` van Modal heeft het type `ModalRole` (`"dialog" | "alert" | "alertdialog"`).
+- `wijzigactie` van Image Overlay heeft het type `ImageOverlayWijzigactie` (`"voegtoe" | "verwijder"`).
 
 ### 4. CSS
 

@@ -13,7 +13,7 @@ import {
 } from "@stencil/core";
 import debounce from "debounce";
 
-type ImageOverlayWijzigactie = "voegtoe" | "verwijder";
+import { ImageOverlayWijzigactie } from "./image-overlay.interfaces";
 
 const wijzigactieLabels: { [wijzigactie in ImageOverlayWijzigactie]: string } = {
   verwijder: "Verwijderd",
@@ -74,7 +74,7 @@ export class ImageOverlay implements ComponentInterface {
    * The wijzigactie.
    */
   @Prop()
-  wijzigactie?: string;
+  wijzigactie?: ImageOverlayWijzigactie;
 
   @State()
   active = false;
@@ -223,10 +223,6 @@ export class ImageOverlay implements ComponentInterface {
     this.scheduleZoomableUpdate(imageElement);
   }
 
-  private isWijzigactie(wijzigactie: string): wijzigactie is ImageOverlayWijzigactie {
-    return wijzigactie === "voegtoe" || wijzigactie === "verwijder";
-  }
-
   private dialogCloseEventListener = (e: Event) => {
     if (e.target instanceof HTMLDialogElement) {
       this.closeZoomedImage();
@@ -242,8 +238,7 @@ export class ImageOverlay implements ComponentInterface {
     const { src, alt } = this.getImage() ?? {};
     const titelIsLabel = this.hasAccessibleTitel();
 
-    const editActionLabel: string | undefined =
-      (this.wijzigactie && this.isWijzigactie(this.wijzigactie) && wijzigactieLabels[this.wijzigactie]) || undefined;
+    const editActionLabel = this.wijzigactie && wijzigactieLabels[this.wijzigactie];
 
     const titel = this.titelSlot ? (
       <div class="title" id="titel">

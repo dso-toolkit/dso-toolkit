@@ -2,6 +2,7 @@ import { Fragment, FunctionalComponent, JSX, h } from "@stencil/core";
 
 import { getEIdFromNode } from "../functions/get-eid-from-node.function";
 import { hasContent } from "../functions/has-content.function";
+import { parseWijzigactieFromNode } from "../functions/parse-wijzigactie-from-node.function";
 import { getNodeName } from "../get-node-name.function";
 import { OzonContentNodeContext } from "../ozon-content-node-context.interface";
 import { OzonContentNode } from "../ozon-content-node.interface";
@@ -85,7 +86,7 @@ export class OzonContentFiguurNode implements OzonContentNode {
     const illustratieNode = childNodes.find((n) => getNodeName(n) === "Illustratie");
     const bijschriftNode = childNodes.find((n) => getNodeName(n) === "Bijschrift");
 
-    const wijzigactie = node.getAttribute("wijzigactie") || undefined;
+    const wijzigactie = parseWijzigactieFromNode(node);
 
     if (illustratieNode instanceof Element) {
       const illustratie = this.mapIllustratieNode(illustratieNode);

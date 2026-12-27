@@ -5,9 +5,9 @@
 
 ## Properties
 
-| Property      | Attribute     | Description      | Type                  | Default     |
-| ------------- | ------------- | ---------------- | --------------------- | ----------- |
-| `wijzigactie` | `wijzigactie` | The wijzigactie. | `string \| undefined` | `undefined` |
+| Property      | Attribute     | Description      | Type                                    | Default     |
+| ------------- | ------------- | ---------------- | --------------------------------------- | ----------- |
+| `wijzigactie` | `wijzigactie` | The wijzigactie. | `"verwijder" \| "voegtoe" \| undefined` | `undefined` |
 
 
 ## Slots

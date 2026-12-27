@@ -31,6 +31,7 @@ import { GridColumnCloseEvent } from "./components/grid-column/grid-column.inter
 import { HeaderAuthStatus, HeaderCompactMode, HeaderEvent, HeaderMenuItem } from "./components/header/header.interfaces";
 import { HistoryItemClickEvent, HistoryItemType } from "./components/history-item/history-item.interfaces";
 import { IconButtonClickEvent, IconButtonVariant } from "./components/icon-button/icon-button.interfaces";
+import { ImageOverlayWijzigactie } from "./components/image-overlay/image-overlay.interfaces";
 import { InfoCloseEvent } from "./components/info/info.interfaces";
 import { InfoButtonToggleEvent } from "./components/info-button/info-button.interfaces";
 import { InputRangeChangeEvent } from "./components/input-range/input-range.interfaces";
@@ -91,6 +92,7 @@ export { GridColumnCloseEvent } from "./components/grid-column/grid-column.inter
 export { HeaderAuthStatus, HeaderCompactMode, HeaderEvent, HeaderMenuItem } from "./components/header/header.interfaces";
 export { HistoryItemClickEvent, HistoryItemType } from "./components/history-item/history-item.interfaces";
 export { IconButtonClickEvent, IconButtonVariant } from "./components/icon-button/icon-button.interfaces";
+export { ImageOverlayWijzigactie } from "./components/image-overlay/image-overlay.interfaces";
 export { InfoCloseEvent } from "./components/info/info.interfaces";
 export { InfoButtonToggleEvent } from "./components/info-button/info-button.interfaces";
 export { InputRangeChangeEvent } from "./components/input-range/input-range.interfaces";
@@ -850,7 +852,7 @@ export namespace Components {
         /**
           * The wijzigactie.
          */
-        "wijzigactie"?: string;
+        "wijzigactie"?: ImageOverlayWijzigactie;
     }
     interface DsoInfo {
         /**
@@ -3829,7 +3831,7 @@ declare namespace LocalJSX {
         /**
           * The wijzigactie.
          */
-        "wijzigactie"?: string;
+        "wijzigactie"?: ImageOverlayWijzigactie;
     }
     interface DsoInfo {
         /**
@@ -4957,7 +4959,7 @@ declare namespace LocalJSX {
         "toggled": boolean;
     }
     interface DsoImageOverlayAttributes {
-        "wijzigactie": string;
+        "wijzigactie": ImageOverlayWijzigactie;
     }
     interface DsoInfoAttributes {
         "fixed": boolean;
