@@ -8,13 +8,13 @@
     "url": "https://github.com/dso-toolkit/dso-toolkit.git"
   },
   "homepage": "https://www.dso-toolkit.nl/",
-  "main": "dist/index.cjs.js",
-  "module": "dist/components/index.js",
-  "es2015": "dist/esm/index.mjs",
-  "es2017": "dist/esm/index.mjs",
-  "types": "dist/types/index.d.ts",
   "collection": "dist/collection/collection-manifest.json",
   "collection:main": "dist/collection/index.js",
+  "es2015": "dist/esm/index.mjs",
+  "es2017": "dist/esm/index.mjs",
+  "main": "dist/index.cjs.js",
+  "module": "dist/components/index.js",
+  "types": "dist/types/index.d.ts",
   "unpkg": "dist/dso-toolkit/dso-toolkit.js",
   "exports": {
     ".": {
@@ -22,55 +22,55 @@
       "import": "./dist/components/index.js",
       "require": "./dist/index.cjs.js"
     },
-    "./loader": {
-      "types": "./loader/index.d.ts",
-      "import": "./loader/index.js",
-      "require": "./loader/index.cjs.js"
-    },
-    "./dist/components": {
-      "types": "./dist/components/custom-elements.d.ts",
-      "default": "./dist/components/index.js"
-    },
-    "./dist/components/*.js": {
-      "types": "./dist/components/*.d.ts",
-      "default": "./dist/components/*.js"
-    },
-    "./dist/components/*": {
-      "types": "./dist/components/*.d.ts",
-      "default": "./dist/components/*.js"
-    },
+    "./assets/*": "./assets/*",
     "./dist/bundle": {
       "types": "./dist/bundle/index.d.ts",
       "default": "./dist/bundle/index.js"
-    },
-    "./dist/bundle/*.js": {
-      "types": "./dist/bundle/*.d.ts",
-      "default": "./dist/bundle/*.js"
     },
     "./dist/bundle/*": {
       "types": "./dist/bundle/*.d.ts",
       "default": "./dist/bundle/*.js"
     },
+    "./dist/bundle/*.js": {
+      "types": "./dist/bundle/*.d.ts",
+      "default": "./dist/bundle/*.js"
+    },
+    "./dist/components": {
+      "types": "./dist/components/custom-elements.d.ts",
+      "default": "./dist/components/index.js"
+    },
+    "./dist/components/*": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./dist/components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
     "./dist/dso.css": "./dist/dso.css",
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js"
+    },
+    "./package.json": "./package.json",
     "./src/*": "./src/*",
     "./variables/*": {
       "sass": "./src/variables/*.scss",
       "default": "./src/variables/*.scss"
-    },
-    "./assets/*": "./assets/*",
-    "./package.json": "./package.json"
+    }
   },
   "files": [
+    "assets/",
+    "CHANGELOG.md",
+    "DISCLAIMER.txt",
     "dist/",
     "loader/",
-    "assets/",
-    "src/**/*.scss",
     "README.md",
-    "CHANGELOG.md",
-    "DISCLAIMER.txt"
+    "src/**/*.scss"
   ],
   "scripts": {
-    "clear": "rimraf dist && rimraf loader",
+    "clear": "rimraf dist loader",
     "watch": "pnpm clear && stencil build --prod --watch --serve --no-open"
   },
   "dependencies": {
