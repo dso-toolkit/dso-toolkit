@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Task
+* Website: toon alle blogposts in de zijbalk ([#4180](https://github.com/dso-toolkit/dso-toolkit/issues/4180))
+
 ## 🔗 Release 106.1.0 - 2026-12-27
 
 ### Changed

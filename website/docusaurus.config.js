@@ -60,6 +60,8 @@ const config = {
         },
         blog: {
           showReadingTime: true,
+          blogSidebarCount: "ALL",
+          blogSidebarTitle: "Alle blogposts",
           feedOptions: {
             type: "all",
           },
