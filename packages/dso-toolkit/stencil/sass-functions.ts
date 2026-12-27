@@ -3,22 +3,25 @@ import { join } from "path";
 
 import { SassString, types } from "sass-embedded";
 
-/*
- * @stencil/sass (3.3.3) compiles with sass-embedded's LEGACY `render()` API: custom
- * functions receive one positional JS argument per declared Sass parameter, each
- * wrapped in a `sass.types.*` legacy value (`.getValue()` to read a string/number).
- * A Sass default value of `null` arrives as the real modern `SassNull`/`SassString`
- * instance instead (hence the `instanceof types.Null` check below).
- *
- * To stay compatible if `@stencil/sass` ever moves to the modern `compileString()`
- * API (where all arguments are passed as a single array of modern `Value`s with
- * `.assertString().text` / `.realNull`), both calling conventions are handled here.
- *
- * Returning a modern `SassString` works for both APIs, so construction doesn't need
- * to branch.
- */
-
 const iconsDir = join(__dirname, "../src/icons");
+
+/**
+ * `@stencil/sass` gebruikt de oude `render()`-API van Sass. Elk argument komt los binnen, en de waarde lees je met
+ * `getValue()`. Is `$color` niet meegegeven, dan is het argument een `types.Null`.
+ */
+export function inlineIcon(name: types.String, color: types.String | types.Null): SassString {
+  let svg = readFileSync(join(iconsDir, `${name.getValue()}.svg`), "utf8");
+
+  if (!(color instanceof types.Null)) {
+    svg = svg.replaceAll("currentColor", color.getValue());
+  }
+
+  return new SassString(`url("data:image/svg+xml,${encodeSvg(svg)}")`, { quotes: false });
+}
+
+export function dsoToolkitVersion(): SassString {
+  return new SassString(`"${getVersion()}"`, { quotes: false });
+}
 
 function encodeSvg(svg: string): string {
   return svg
@@ -34,45 +37,6 @@ function encodeSvg(svg: string): string {
     .replace(/>/g, "%3E");
 }
 
-interface LegacySassValue {
-  getValue(): string;
-}
-
-interface ModernSassValue {
-  assertString(name?: string): { text: string };
-  realNull: ModernSassValue | null;
-}
-
-export function inlineIcon(...args: unknown[]): unknown {
-  const first = args[0];
-
-  let name: string;
-  let color: string | undefined;
-
-  if (Array.isArray(first)) {
-    // Modern `compileString()` API: a single array of Values.
-    const values = first as ModernSassValue[];
-
-    name = values[0]!.assertString("name").text;
-    color = values[1]?.realNull?.assertString("color").text;
-  } else {
-    // Legacy `render()` API: one positional argument per Sass parameter.
-    name = (first as LegacySassValue).getValue();
-
-    const colorArg = args[1];
-
-    color = colorArg instanceof types.Null ? undefined : (colorArg as LegacySassValue | undefined)?.getValue();
-  }
-
-  let svg = readFileSync(join(iconsDir, `${name}.svg`), "utf8");
-
-  if (color) {
-    svg = svg.replaceAll("currentColor", color);
-  }
-
-  return new SassString(`url("data:image/svg+xml,${encodeSvg(svg)}")`, { quotes: false });
-}
-
 function getVersion(): string | undefined {
   if (process.env.DT_VERSION) {
     return process.env.DT_VERSION;
@@ -83,10 +47,4 @@ function getVersion(): string | undefined {
   }
 
   return undefined;
-}
-
-export function dsoToolkitVersion(): unknown {
-  const version = getVersion();
-
-  return new SassString(`"${version}"`, { quotes: false });
 }
