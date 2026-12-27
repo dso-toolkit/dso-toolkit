@@ -13,7 +13,7 @@ De DSO Toolkit biedt een iconenset aan. Deze set is op een aantal manieren te ge
   commando uit: `pnpm icons --newIconsDir <folder naar keuze>`.
 - Indien de nieuwe iconen in de folder `packages/dso-toolkit/src/icons-new` in de repository geplaatst, dan
   is het commando simpelweg `pnpm icons`. Het commando beschouwt die locatie als de default locatie.
-- Het commando `pnpm icons` voert het script `scripts/icons` uit.
+- Het commando `pnpm icons` voert het script `scripts/icons.mts` uit.
   Dit script:
   - transformeert de naam van de uit Figma gedownloade svg-bestanden naar de gewenste naam
   - optimaliseert de svg-bestanden met de node.js library [SVG Optimizer](https://github.com/svg/svgo). De custom plugin `setFillCurrentColor`

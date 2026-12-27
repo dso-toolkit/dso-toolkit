@@ -3,9 +3,7 @@ import path from "node:path";
 
 import minimist from "minimist";
 import * as prettier from "prettier";
-import { optimize } from "svgo";
-
-import { setFillCurrentColor } from "./set-fill-current-color.mjs";
+import { XastElement, optimize } from "svgo";
 
 interface Args {
   newIconsDir: string | undefined;
@@ -95,7 +93,7 @@ async function optimizeSVGs(icons: string[], newIconsDir: string) {
               preserveCurrentColor: true,
             },
           },
-          setFillCurrentColor,
+          setFillCurrentColor(),
         ],
       });
 
@@ -152,4 +150,45 @@ async function generateIconsJson(icons: string[]) {
   const filepath = "storybook/assets/icons.json";
 
   await writeFile(filepath, await format(JSON.stringify(aliases), filepath));
+}
+
+function setFillCurrentColor() {
+  const multiColorIcons = [
+    "status-success",
+    "status-error",
+    "status-info-solid",
+    "status-warning",
+    "status-warning-red-solid",
+    "status-forbidden",
+    "pin-outline",
+    "location-orange",
+    "status-warning-red-outline",
+  ];
+
+  const grasgroen = "#39870c";
+
+  return {
+    name: "setFillCurrentColor",
+    description: "Set the fill attribute on the path-element of all Single Color icons to currentColor.",
+    fn: () => {
+      let currentSVG: string;
+      return {
+        element: {
+          enter: (node: XastElement) => {
+            if (node.name === "svg") {
+              currentSVG = node.attributes.id;
+            }
+
+            if (
+              !multiColorIcons.includes(currentSVG) &&
+              node.attributes.fill &&
+              node.attributes.fill.toLowerCase() === grasgroen
+            ) {
+              node.attributes.fill = "currentColor";
+            }
+          },
+        },
+      };
+    },
+  };
 }

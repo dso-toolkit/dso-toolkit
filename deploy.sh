@@ -12,7 +12,7 @@ azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./w
 DT_PACK_DIR=$(mktemp -d)
 pnpm --filter dso-toolkit pack --pack-destination "$DT_PACK_DIR"
 tar -xzmf "$DT_PACK_DIR"/dso-toolkit-*.tgz -C "$DT_PACK_DIR"
-pnpm exec tsx scripts/create-hashes dso-toolkit "$DT_PACK_DIR/package"
+pnpm exec tsx scripts/create-hashes.ts dso-toolkit "$DT_PACK_DIR/package"
 
 azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true "$DT_PACK_DIR/package/" "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/cdn.dso-toolkit.nl/www/dso-toolkit/${DT_REF}/?${SAS_TOKEN}"
 rm -rf "$DT_PACK_DIR"
@@ -31,4 +31,4 @@ then
   pnpm publish angular-workspace/dist/component-library --no-git-checks
 fi
 
-pnpm exec tsx ./scripts/update-azure-blob-storage/main.mts --azureStorageAccountName "$DT_AZURE_STORAGE_ACCOUNT_NAME" --azureStorageAccountKey "$DT_AZURE_STORAGE_ACCOUNT_KEY" --azureStorageHostDfs "$DT_AZURE_STORAGE_HOST_DFS" --azureStorageContainer "$DT_AZURE_STORAGE_CONTAINER"  --githubToken "$GITHUB_TOKEN"
+pnpm exec tsx ./scripts/update-azure-blob-storage.mts --azureStorageAccountName "$DT_AZURE_STORAGE_ACCOUNT_NAME" --azureStorageAccountKey "$DT_AZURE_STORAGE_ACCOUNT_KEY" --azureStorageHostDfs "$DT_AZURE_STORAGE_HOST_DFS" --azureStorageContainer "$DT_AZURE_STORAGE_CONTAINER"  --githubToken "$GITHUB_TOKEN"

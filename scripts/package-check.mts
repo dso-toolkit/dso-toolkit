@@ -40,7 +40,7 @@ import { fileURLToPath } from "node:url";
 import { NodePackageImporter, compileString } from "sass-embedded";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const repoRoot = join(__dirname, "../..");
+const repoRoot = join(__dirname, "..");
 const pkgDir = join(repoRoot, "packages/dso-toolkit");
 
 interface CheckResult {

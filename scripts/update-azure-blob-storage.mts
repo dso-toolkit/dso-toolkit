@@ -6,13 +6,11 @@
  */
 
 import { DataLakeServiceClient, StorageSharedKeyCredential } from "@azure/storage-file-datalake";
-import { render } from "@lit-labs/ssr";
+import { html, render } from "@lit-labs/ssr";
 import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
+import { Octokit } from "@octokit/rest";
 import minimist from "minimist";
 import { rsort, sort, valid } from "semver";
-
-import { getGithubBranches } from "./get-github-branches.function.mjs";
-import { indexHtml } from "./index-html.template.mjs";
 
 interface Args {
   azureStorageHost: string | undefined;
@@ -166,4 +164,31 @@ async function main(
   await client.getFileClient(`${versionPrefix}/index.html`).upload(Buffer.from(document));
 
   console.info("Done updating index.html");
+}
+
+async function getGithubBranches(githubToken: string) {
+  const octokit = new Octokit({ auth: githubToken });
+
+  const results = await octokit.paginate(octokit.repos.listBranches, {
+    owner: "dso-toolkit",
+    repo: "dso-toolkit",
+    per_page: 100,
+  });
+
+  return results
+    .filter((branch) => branch.name.lastIndexOf("#") === 0)
+    .map((branch) => ({
+      name: branch.name.replace("#", "_"),
+    }));
+}
+
+function indexHtml(version: string) {
+  return html`<!doctype html>
+    <html>
+      <head>
+        <title>dso-toolkit.nl</title>
+        <meta http-equiv="refresh" content="0; url=/${version}/" />
+      </head>
+      <body></body>
+    </html>`;
 }
