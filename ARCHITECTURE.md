@@ -48,7 +48,7 @@ De styling van de toolkit wordt in SCSS geschreven. Vanuit `dso-toolkit` bieden 
   - `<component>.global.scss`: de globale styling die een Web Component daarnaast nodig heeft.
   - `<component>.variables.scss` en `<component>.mixins.scss`: de variables en mixins van het component.
   - `_index.scss`: geeft door wat andere componenten mogen gebruiken.
-  - `<component>.interfaces.ts`: de types van het Web Component.
+  - `<component>.interfaces.ts`: de types van het Web Component, ook de interne. Of een type voor afnemers is, bepaalt de export uit de root, niet het bestand.
 - `styles/global/`: bestanden die direct globale styling maken.
 - `styles/shared/`: hulpbestanden, zoals mixins, functions en `di`. Deze maken zelf geen styling.
 - `variables/`: de variables die ook voor afnemers zijn. De overige SCSS is intern. Deze map staat bewust niet in `styles/`: afnemers importeren `dso-toolkit/src/variables/...`, en met een ander pad breken hun imports.
@@ -75,7 +75,7 @@ export interface Alert {
 }
 ```
 
-De types van een HTML/CSS component staan in het model zelf.
+De types van een HTML/CSS component staan in het model zelf. Geef een set waarden een eigen naam, zoals `ButtonVariant`. Andere bestanden importeren die naam, en gebruiken niet `Button["variant"]`.
 
 Componenten waarvan een web component aanwezig is hanteren de `dso` prefix voor events. Bijvoorbeeld `dsoRemove` of `dsoChange`.
 
