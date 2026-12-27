@@ -56,7 +56,7 @@ Sass hanteert geen SemVer. Aan de versienummers is niet te zien of een release b
 
 Vergelijk daarom altijd de gegenereerde `dso.css` van master met die van de topic branch en controleer of de verschillen kloppen.
 
-`sass` en `sass-embedded` moeten altijd samen en op exact dezelfde versie worden opgehoogd in de catalog (`pnpm-workspace.yaml`, `catalog.sass` en `catalog.sass-embedded`). `@stencil/sass` gebruikt zelf een oudere `sass-embedded`; die wordt via de override `"@stencil/sass>sass-embedded": "catalog:"` gedwongen om dezelfde catalog-versie te gebruiken als de rest van de monorepo.
+`sass` en `sass-embedded` moeten altijd samen en op exact dezelfde versie worden opgehoogd in de catalog (`pnpm-workspace.yaml`, `catalog.sass` en `catalog.sass-embedded`). De override `"@stencil/sass>sass-embedded": "catalog:"` zorgt dat `@stencil/sass` dezelfde versie gebruikt. Zonder de override blijft `@stencil/sass` bij een update op de oude versie staan. De Sass-functies in `packages/dso-toolkit/stencil/sass-functions.ts` geven dan een fout, want die werken alleen met dezelfde `sass-embedded` als `@stencil/sass`.
 
 ## Stencil
 

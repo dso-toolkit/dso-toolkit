@@ -58,6 +58,7 @@ catalogs:
     vite: ^8.4.3
 
 overrides:
+  # The functions in stencil/sass-functions.ts only work with the same copy of sass-embedded as @stencil/sass.
   "@stencil/sass>sass-embedded": "catalog:"
   "@angular-devkit/core>ajv": ">=8.18.0"
   "@azure/core-xml>fast-xml-parser": "^5.12.1"

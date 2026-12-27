@@ -5,10 +5,6 @@ import { SassString, types } from "sass-embedded";
 
 const iconsDir = join(__dirname, "../src/icons");
 
-/**
- * `@stencil/sass` gebruikt de oude `render()`-API van Sass. Elk argument komt los binnen, en de waarde lees je met
- * `getValue()`. Is `$color` niet meegegeven, dan is het argument een `types.Null`.
- */
 export function inlineIcon(name: types.String, color: types.String | types.Null): SassString {
   let svg = readFileSync(join(iconsDir, `${name.getValue()}.svg`), "utf8");
 
