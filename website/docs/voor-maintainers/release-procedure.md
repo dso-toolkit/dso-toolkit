@@ -26,8 +26,8 @@ Dit is de release procedure:
    - In de `package.json` van `angular-workspace/projects/component-library`, `packages/react` en `packages/dso-toolkit` wordt het versienummer bijgewerkt.
    - In de `package.json` van `angular-workspace/projects/component-library` en `packages/react` wordt het versienummer van de peerDependency `dso-toolkit` bijgewerkt.
 
-4. Controleer of de filenaam van de blogpost de juiste datum en naam bevat (datum/versie). Bijv.:
-   2024-11-14-dso-toolkit-67.0.0.mdx. Controleer ook in de blogpost of de versie en emoji correct zijn.
+4. Controleer of de map en de filenaam van de blogpost de juiste datum en naam bevatten (jaar/maand-dag-versie). Bijv.:
+   `2024/11-14-dso-toolkit-67.0.0.mdx`. Controleer ook in de blogpost of de versie en emoji correct zijn.
 5. De 4 of 5 resulterende gewijzigde bestanden (3x `package.json` en `CHANGELOG.md`, eventueel aangevuld met de gecorrigeerde naam van de blogpost) moeten gecommit worden op de `master`-branch met de volgende commit-message: `😍 Release 67.0.0`.
    Vervolgens pushen we deze release-commit naar origin. Dit triggert een build van de `master`-branch.
 6. Wanneer de build van de `master`-branch gereed is, voorzien we de release-commit van de tag `v67.0.0`. Dit
