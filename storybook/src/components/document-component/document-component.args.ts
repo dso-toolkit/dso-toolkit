@@ -103,10 +103,7 @@ export interface DocumentComponentArgs {
   ozonContentBegripResolver?: OzonContentBegripResolver;
 }
 
-export const documentComponentArgs: Omit<
-  DocumentComponentArgs,
-  "dsoOpenToggle" | "dsoMarkItemHighlight" | "dsoTableOfContentsClick" | "dsoOzonContentClick"
-> = {
+export const documentComponentArgs: DocumentComponentArgs = {
   annotated: true,
   badge: undefined,
   badgeStatus: undefined,
@@ -128,7 +125,11 @@ export const documentComponentArgs: Omit<
   mode: "document",
   kop: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Kop xmlns='https://standaarden.overheid.nl/stop/imop/tekst/'><Label>Artikel</Label><Nummer>13.12c</Nummer><Opschrift>NootInKop III <Noot type='voet' id='N8'><NootNummer>8</NootNummer><Al>Thomas en Eric test 3.</Al></Noot>Opschrift</Opschrift></Kop>",
   dsoAnnotationToggle: fn(),
+  dsoMarkItemHighlight: fn(),
+  dsoOpenToggle: fn(),
+  dsoOzonContentClick: fn(),
   dsoRecursiveToggle: fn(),
+  dsoTableOfContentsClick: fn(),
 };
 
 export const documentComponentArgTypes: ArgTypes<DocumentComponentArgs> = {
@@ -287,6 +288,7 @@ export function documentComponentMapper(
     href: a.mode === "table-of-contents" ? "/document/id" : undefined,
     dsoTableOfContentsClick: (e) => a.dsoTableOfContentsClick(e.detail),
     dsoOzonContentClick: (e) => a.dsoOzonContentClick(e.detail),
+    dsoMarkItemHighlight: (e) => a.dsoMarkItemHighlight(e.detail),
     dsoOpenToggle: (e) => a.dsoOpenToggle(e.detail),
     dsoRecursiveToggle: (e) => a.dsoRecursiveToggle(e.detail),
     children: a.open || a.openAnnotation ? children : undefined,
