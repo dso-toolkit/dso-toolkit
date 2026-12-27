@@ -41,9 +41,41 @@ De documentatie van een component staat in een MDX-pagina in Storybook, zie Stor
 
 De styling van de toolkit wordt in SCSS geschreven. Vanuit `dso-toolkit` bieden we de globale (basis) en component styling aan.
 
+### Mappen in `packages/dso-toolkit/src`
+
+- `components/<component>/`: alles van één component, dus de `.tsx` van het Web Component en alle SCSS.
+  - `<component>.scss`: de styling. Bij een Web Component is dat de styling in de shadow DOM.
+  - `<component>.global.scss`: de globale styling die een Web Component daarnaast nodig heeft.
+  - `<component>.variables.scss` en `<component>.mixins.scss`: de variables en mixins van het component.
+  - `_index.scss`: geeft door wat andere componenten mogen gebruiken.
+  - `<component>.interfaces.ts`: de types van het Web Component.
+- `styles/global/`: bestanden die direct globale styling maken.
+- `styles/shared/`: hulpbestanden, zoals mixins, functions en `di`. Deze maken zelf geen styling.
+- `variables/`: de variables die ook voor afnemers zijn. De overige SCSS is intern. Deze map staat bewust niet in `styles/`: afnemers importeren `dso-toolkit/src/variables/...`, en met een ander pad breken hun imports.
+- `index.ts`: de types en functies die afnemers uit `dso-toolkit` importeren.
+
+Shopping Cart heeft een HTML/CSS component en een Web Component. De styling van het HTML/CSS component staat in `shopping-cart.html-css.scss`. Het Web Component `dso-table` staat in `components/responsive-table/`, omdat `components/table/` van het HTML/CSS component Table is.
+
+### Controle van het package
+
+`pnpm package-check` pakt `dso-toolkit` in en controleert het zoals een afnemer het gebruikt: de bestanden, de importpaden uit `exports`, Sass en de types. De controle draait in de CI bij elke push. Lokaal is eerst `pnpm build` nodig.
+
 ### Component model
 
 Per component is er een model (TypeScript interface) waar de functionaliteit in code wordt vastgelegd. Dit model is het contract waar implementaties aan moeten voldoen. Dit is een implementatie- en Storybook agnostisch model.
+
+Is er een Web Component, dan komen de types van de props en events uit `dso-toolkit`. Het model importeert ze en schrijft ze niet opnieuw uit:
+
+```ts
+import { AlertCloseEvent, AlertStatus, DsoAlertCustomEvent } from "dso-toolkit";
+
+export interface Alert {
+  status: AlertStatus;
+  dsoClose?: (e: DsoAlertCustomEvent<AlertCloseEvent>) => void;
+}
+```
+
+De types van een HTML/CSS component staan in het model zelf.
 
 Componenten waarvan een web component aanwezig is hanteren de `dso` prefix voor events. Bijvoorbeeld `dsoRemove` of `dsoChange`.
 
