@@ -416,7 +416,8 @@ export class AccordionSection implements ComponentInterface {
 
   render() {
     const { variant, reverseAlign } = this.accordionState ?? {};
-    const hasAddons = !!this.statusDescription || !!this.status || !!this.icon || !!this.attachmentCount;
+    const visibleAttachmentCount = variant === "segmentation" ? undefined : this.attachmentCount;
+    const hasAddons = !!this.statusDescription || !!this.status || !!this.icon || !!visibleAttachmentCount;
     const showSlideToggle = this.activatable && variant === "compact-black" && !reverseAlign;
 
     return (
@@ -483,7 +484,7 @@ export class AccordionSection implements ComponentInterface {
                 {hasAddons && (
                   <div class="dso-section-handle-addons">
                     {this.statusDescription && <span class="dso-status">{this.statusDescription}</span>}
-                    <HandleIcon status={this.status} icon={this.icon} attachmentCount={this.attachmentCount} />
+                    <HandleIcon status={this.status} icon={this.icon} attachmentCount={visibleAttachmentCount} />
                   </div>
                 )}
               </Fragment>

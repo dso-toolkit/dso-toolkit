@@ -581,6 +581,25 @@ describe("Accordion", () => {
 });
 
 describe("Accordion - Segmentation", () => {
+  it("omits the attachment counter only while using segmentation", () => {
+    cy.visit("http://localhost:45000/iframe.html?id=core-accordion--segmentation");
+    cy.get("dso-accordion.hydrated").first().as("accordion").invoke("prop", "variant", "default");
+    cy.get("@accordion").children("dso-accordion-section").first().as("section").invoke("prop", "attachmentCount", 2);
+    cy.get("@section").shadow().find("dso-attachments-counter").should("be.visible");
+
+    cy.get("@accordion").invoke("prop", "variant", "segmentation");
+    cy.get("@section").should("have.class", "dso-accordion-segmentation");
+    cy.get("@section").shadow().find(".dso-section-handle-addons").should("not.exist");
+    cy.get("@section").shadow().find("button").realHover().should("have.css", "background-color", "rgb(204, 204, 204)");
+    cy.get("@section").shadow().find("dso-attachments-counter").should("not.exist");
+    cy.get("@section").invoke("prop", "open", true);
+    cy.get("@section").shadow().find("button").should("have.attr", "aria-expanded", "true");
+    cy.get("@section").shadow().find("dso-attachments-counter").should("not.exist");
+
+    cy.get("@accordion").invoke("prop", "variant", "default");
+    cy.get("@section").shadow().find("dso-attachments-counter").should("be.visible").and("have.prop", "count", 2);
+  });
+
   it("shows the divider only when open and opens content at full width", () => {
     function checkClosedTheme() {
       cy.get("@section").should("have.css", "border-bottom-style", "none");
