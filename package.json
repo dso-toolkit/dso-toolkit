@@ -17,7 +17,8 @@
     "clear-node-modules": "rimraf node_modules angular-workspace/node_modules angular-workspace/projects/component-library/node_modules packages/dso-toolkit/node_modules packages/react/node_modules storybook/node_modules",
     "website": "pnpm --filter website start",
     "start": "tsx scripts/start.mts",
-    "package-check": "tsx scripts/package-check.mts"
+    "package-check": "tsx scripts/package-check.mts",
+    "test-ci": "node --test \"ci/**/*.test.mts\""
   },
   "dependencies": {
     "@azure/storage-file-datalake": "^12.31.0",

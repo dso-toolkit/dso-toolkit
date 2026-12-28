@@ -20,7 +20,7 @@ import styles from "./styles.module.scss";
 
 function mapVersion(version: Version) {
   return {
-    label: version.version[0] === "_" ? `#${version.version.substring(1)}` : version.version,
+    label: isTopicVersion(version) ? version.label : version.version,
     className: clsx({ "dropdown__link--active": isSelectedVersion(version) }, styles.navItem),
     href: `https://www.dso-toolkit.nl/${version.version}`,
     target: "_self",
@@ -30,10 +30,8 @@ function mapVersion(version: Version) {
 function getVersionLabel(): string {
   const version = getVersion();
 
-  if (version?.startsWith("_")) {
-    const issueId = parseInt(version.substring(1, version.indexOf("-")));
-
-    return `#${isNaN(issueId) ? version.substring(1) : issueId}`;
+  if (version?.startsWith("ghi-")) {
+    return version.replace(/^ghi-(\d+).*/, "#$1");
   }
 
   if (version === "master") {

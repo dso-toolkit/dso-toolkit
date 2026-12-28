@@ -14,10 +14,7 @@
         "^assets",
         "default",
         {
-          "env": "DT_VERSION"
-        },
-        {
-          "env": "DT_REF"
+          "env": "DT_DEPLOY_PATH"
         }
       ],
       "outputs": ["{projectRoot}/www"]

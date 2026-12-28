@@ -67,8 +67,26 @@ RUN pnpm dedupe --check
 RUN (pnpm audit || true)
 RUN pnpm lint
 RUN pnpm knip
+RUN pnpm test-ci
 
-ARG DT_REF
+ARG DT_VERSION
+ARG DT_DEPLOY_PATH
+
+# A branch release has no release commit, so set the version here. After `pnpm install`, because the lockfile is frozen.
+ARG DT_BRANCH_RELEASE
+RUN if [ "$DT_BRANCH_RELEASE" = "true" ]; then \
+      pnpm release --version "$DT_VERSION" --no-changelog; \
+    fi
+
+# The packages must have the version of the release. Without this check, a git tag on the wrong commit passes the build:
+# `pnpm --filter publish` silently skips a version that is already published.
+RUN if [ -n "$DT_VERSION" ]; then \
+      jq --exit-status --slurp --arg version "$DT_VERSION" 'all(.version == $version)' \
+        packages/dso-toolkit/package.json \
+        packages/react/package.json \
+        angular-workspace/projects/component-library/package.json \
+      || { echo "The version in the package.json files is not $DT_VERSION"; exit 1; }; \
+    fi
 
 RUN pnpm build
 

@@ -6,30 +6,24 @@ const { dirname, resolve } = require("path");
 const lightCodeTheme = require("prism-react-renderer").themes.github;
 const darkCodeTheme = require("prism-react-renderer").themes.dracula;
 
-function getVersion() {
-  if (process.env.DT_VERSION) {
-    console.warn(`Using DT_VERSION "${process.env.DT_VERSION}".`);
+function getDeployPath() {
+  if (process.env.DT_DEPLOY_PATH) {
+    console.warn(`Using DT_DEPLOY_PATH "${process.env.DT_DEPLOY_PATH}".`);
 
-    return process.env.DT_VERSION;
-  }
-
-  if (process.env.CI && process.env.DT_REF) {
-    console.warn(`Using DT_REF "${process.env.DT_REF}".`);
-
-    return process.env.DT_REF;
+    return process.env.DT_DEPLOY_PATH;
   }
 
   return undefined;
 }
 
-const VERSION = getVersion();
+const DEPLOY_PATH = getDeployPath();
 
 function getBaseUrl() {
-  if (!VERSION) {
+  if (!DEPLOY_PATH) {
     return "/";
   }
 
-  return VERSION ? `/${VERSION}/` : undefined;
+  return DEPLOY_PATH ? `/${DEPLOY_PATH}/` : undefined;
 }
 
 /** @type {import('@docusaurus/types').Config} */
@@ -81,7 +75,7 @@ const config = {
         logo: {
           alt: "",
           src: "img/logo.png",
-          href: `${VERSION ? "/" + VERSION : ""}/intro`,
+          href: `${DEPLOY_PATH ? "/" + DEPLOY_PATH : ""}/intro`,
         },
         items: [
           {
@@ -92,7 +86,7 @@ const config = {
           },
           { to: "/blog", label: "Blog", position: "left" },
           {
-            href: `https://storybook.dso-toolkit.nl/${VERSION ?? "master"}`,
+            href: `https://storybook.dso-toolkit.nl/${DEPLOY_PATH ?? "master"}`,
             label: "Storybook",
             position: "left",
           },

@@ -33,14 +33,7 @@ function encodeSvg(svg: string): string {
     .replace(/>/g, "%3E");
 }
 
+/** A build that is not published, like `master` or a branch, has no version. Then use the path of the deploy. */
 function getVersion(): string | undefined {
-  if (process.env.DT_VERSION) {
-    return process.env.DT_VERSION;
-  }
-
-  if (process.env.CI && process.env.DT_REF) {
-    return process.env.DT_REF;
-  }
-
-  return undefined;
+  return process.env.DT_VERSION || process.env.DT_DEPLOY_PATH || undefined;
 }

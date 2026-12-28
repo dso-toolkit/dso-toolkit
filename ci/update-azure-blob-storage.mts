@@ -12,6 +12,8 @@ import { Octokit } from "@octokit/rest";
 import minimist from "minimist";
 import { rsort, sort, valid } from "semver";
 
+import { normalizeBranchName } from "./lib/branch-name.mts";
+
 interface Args {
   azureStorageHost: string | undefined;
   azureStorageContainer: string | undefined;
@@ -91,7 +93,7 @@ async function main(
     { path: "storybook.dso-toolkit.nl/www" },
   ];
 
-  const branches = [];
+  const branches: Version[] = [];
   const tags = [];
 
   for (const siteRoot of siteRoots) {
@@ -105,16 +107,21 @@ async function main(
         // dso-toolkit.nl/www/<NAME>
         const name = path.name.slice(sitePrefix.length, path.name.length);
 
-        // Only directies starting with _ are considered branch deploys. The __bak directory was used for backups.
-        if (name[0] === "_" && name[1] !== "_") {
+        // Only directories starting with ghi- are considered branch deploys. Before #2565 they started with _. The __bak
+        // directory was used for backups.
+        if (name.startsWith("ghi-") || (name[0] === "_" && name[1] !== "_")) {
+          const branch = gitBranches.find(
+            (branch) => normalizeBranchName(branch) === name || branch.replace("#", "_") === name,
+          );
+
           // if the branch does not exist on github, delete the branch deploy
-          if (!gitBranches.find((branch) => branch.name === name)) {
+          if (!branch) {
             console.info(`Deleting branch deploy ${path.name}`);
             await client.getDirectoryClient(path.name).delete(true);
 
             // if the branch does exist on github and if the current siteRoot is used for versions, add it to the list of branches
           } else if (siteRoot.main) {
-            branches.push(name);
+            branches.push({ version: name, branch: "topic", label: branch });
           }
           // if the directory is not a branch deploy, it is a tag deploy. only add if the siteRoot is used for versions
         } else if (valid(name) && siteRoot.main) {
@@ -139,7 +146,7 @@ async function main(
         version: "next",
         branch: "next",
       },
-      ...branches.map((branch) => ({ version: branch, branch: "topic", label: `#${branch.substring(1)}` })),
+      ...branches,
     ],
   };
 
@@ -175,11 +182,7 @@ async function getGithubBranches(githubToken: string) {
     per_page: 100,
   });
 
-  return results
-    .filter((branch) => branch.name.lastIndexOf("#") === 0)
-    .map((branch) => ({
-      name: branch.name.replace("#", "_"),
-    }));
+  return results.map((branch) => branch.name).filter((name) => name.startsWith("#"));
 }
 
 function indexHtml(version: string) {

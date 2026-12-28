@@ -1,5 +1,5 @@
 {
-  "include": ["scripts/**/*", "stylelint-rules/**/*"],
+  "include": ["ci/**/*", "scripts/**/*", "stylelint-rules/**/*"],
   "compilerOptions": {
     "strict": true,
     "noEmit": true,

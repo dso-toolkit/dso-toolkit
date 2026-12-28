@@ -4,8 +4,8 @@
   "ignoreWorkspaces": ["packages/react"],
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mts"],
-      "project": ["scripts/*.mts", "stylelint-rules/**/*.mts", "*.{mjs,js}"],
+      "entry": ["{ci,scripts}/*.mts"],
+      "project": ["{ci,scripts}/**/*.mts", "stylelint-rules/**/*.mts", "*.{mjs,js}"],
       "ignoreDependencies": ["axe-core", "eslint-config-prettier", "wait-on"]
     },
     "packages/dso-toolkit": {

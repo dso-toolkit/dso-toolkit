@@ -6,23 +6,31 @@ import * as prettier from "prettier";
 interface Args {
   version: string | undefined;
   emoji: string | undefined;
+  changelog: boolean | undefined;
 }
 
 const args = minimist<Args>(process.argv.slice(2));
 
-main(args.version, args.emoji).catch((error) => {
+main(args.version, args.emoji, args.changelog).catch((error) => {
   console.error(error);
 
   process.exit(1);
 });
 
-async function main(version: string | undefined, emoji: string | undefined) {
+async function main(version: string | undefined, emoji: string | undefined, changelog = true) {
   if (!version) {
     throw new Error("No version provided");
   }
 
+  if (changelog && !emoji) {
+    throw new Error("No emoji provided");
+  }
+
   await updatePackageJsons(version);
-  await updateChangelog(version, emoji);
+
+  if (changelog && emoji) {
+    await updateChangelog(version, emoji);
+  }
 }
 
 async function updatePackageJsons(version: string) {
@@ -44,11 +52,7 @@ async function updatePackageJsons(version: string) {
   }
 }
 
-async function updateChangelog(version: string, emoji: string | undefined) {
-  if (!emoji) {
-    throw new Error("No emoji provided");
-  }
-
+async function updateChangelog(version: string, emoji: string) {
   const changelog = await readFile("CHANGELOG.md", "utf-8");
 
   const lines = changelog.split("\n");

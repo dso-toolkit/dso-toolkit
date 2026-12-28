@@ -1,4 +1,4 @@
-name: CICD
+name: Build and deploy
 on: [push]
 
 concurrency:
@@ -18,124 +18,79 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
-        name: Log in to GitHub Container Registry
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/github-script@v9
-        name: Set DT_REF
-        with:
-          script: |
-            if (context.eventName === 'push') {
-              const [ref, type] = context.ref.split('/').reverse();
-
-              if (type === 'heads' && ref.lastIndexOf('#') === 0) {
-                core.exportVariable('DT_REF', ref.replace(/#/, '_'));
-              }
-              else if (type === 'heads' && (ref === 'master' || ref === 'test')) {
-                core.exportVariable('DT_REF', ref);
-              }
-              else if (type === 'tags' && ref[0] === 'v') {
-                core.exportVariable('DT_REF', ref.substring(1));
-                core.exportVariable('DT_DIST_TAG', 'latest');
-              }
-
-              core.exportVariable('DT_CYPRESS_SNAPSHOT_MODE', type === 'heads' && ref === 'master' ? 'CYPRESS_updateSnapshots=true' : 'CYPRESS_requireSnapshots=true');
-            }
-      - name: Output DT_REF
-        run: echo $DT_REF;
-      - uses: docker/build-push-action@v7
-        name: Build and push Docker image
+      - name: Set CI variables
+        run: node ci/set-ci-variables.mts >> "$GITHUB_ENV"
+      - name: Output DT_DEPLOY_PATH
+        run: echo $DT_DEPLOY_PATH;
+      - name: Build and push Docker image
         id: build-image
-        with:
-          push: true
-          tags: ghcr.io/dso-toolkit/dso-toolkit:${{ env.DT_REF }}
-          context: .
-          cache-from: ghcr.io/dso-toolkit/dso-toolkit:master
-          cache-to: type=inline
-          build-args: |
-            CI
-            DT_REF
+        uses: ./.github/actions/build-image
       - name: Get merge-base with master
         id: merge-base
         run: echo "DT_MERGE_BASE=$(git merge-base origin/master HEAD)" >> $GITHUB_ENV
       - name: "Cache: Cypress snapshots"
-        if: ${{ env.DT_DIST_TAG != 'latest' }}
+        if: ${{ github.ref_type == 'branch' }}
         id: cypress-snapshots-cache
         uses: actions/cache@v6
         with:
           key: cypress-snapshots-${{ env.DT_MERGE_BASE }}
           path: ${{ github.workspace }}/storybook/cypress/snapshot-baseline
-      - if: ${{ steps.cypress-snapshots-cache.outputs.cache-hit == 'true' && env.DT_DIST_TAG != 'latest' }}
-        name: List snapshots
+      - name: List snapshots
+        if: ${{ steps.cypress-snapshots-cache.outputs.cache-hit == 'true' }}
         continue-on-error: true
         run: ls -al ${{ github.workspace }}/storybook/cypress/snapshot-baseline
-      - if: ${{ env.DT_REF == 'master' }}
-        name: "Clean Cypress snapshots"
+      - name: "Clean Cypress snapshots"
+        if: ${{ env.DT_DEPLOY_PATH == 'master' }}
         run: rm -rf ${{ github.workspace }}/storybook/cypress/snapshot-baseline
       - name: e2e tests
-        if: ${{ env.DT_DIST_TAG != 'latest' }}
-        id: e2e
+        if: ${{ github.ref_type == 'branch' }}
         run: |
           docker run --rm \
             --env CI \
-            --env DT_REF \
             --env ${{ env.DT_CYPRESS_SNAPSHOT_MODE }} \
             --volume ${{ github.workspace }}/storybook/cypress/screenshots:/usr/src/app/storybook/cypress/screenshots \
             --volume ${{ github.workspace }}/storybook/cypress/snapshot-baseline:/usr/src/app/storybook/cypress/snapshot-baseline \
             --volume ${{ github.workspace }}/storybook/cypress/snapshot-diff:/usr/src/app/storybook/cypress/snapshot-diff \
-            ghcr.io/dso-toolkit/dso-toolkit:${{ env.DT_REF }} \
+            ${{ env.DT_IMAGE }} \
             "pnpm e2e"
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() && env.DT_DIST_TAG != 'latest'}}
+        if: ${{ !cancelled() && github.ref_type == 'branch' }}
         with:
-          name: cypress-snapshots-${{ env.DT_REF }}
+          name: cypress-snapshots-${{ env.DT_DEPLOY_PATH }}
           path: |
             ${{ github.workspace }}/storybook/cypress/screenshots
             ${{ github.workspace }}/storybook/cypress/snapshot-baseline
             ${{ github.workspace }}/storybook/cypress/snapshot-diff
       - name: Deploy
-        if: ${{ !cancelled() && steps.build-image.outcome == 'success' && ((env.DT_DIST_TAG != 'latest' || steps.e2e.conclusion == 'success') || (env.DT_DIST_TAG == 'latest' && steps.e2e.conclusion == 'skipped')) }}
+        if: ${{ !cancelled() && steps.build-image.outcome == 'success' }}
         run: |
           docker run --rm \
-            --env CI \
-            --env DT_REF \
-            --env DT_DIST_TAG \
+            --env-file npm.env \
+            --env DT_DEPLOY_PATH \
             --env DT_AZURE_STORAGE_ACCOUNT_NAME \
             --env DT_AZURE_STORAGE_ACCOUNT_KEY \
             --env DT_AZURE_STORAGE_HOST \
             --env DT_AZURE_STORAGE_HOST_DFS \
             --env DT_AZURE_STORAGE_CONTAINER \
             --env GITHUB_TOKEN \
-            --env GITHUB_ACTIONS \
-            --env ACTIONS_ID_TOKEN_REQUEST_URL \
-            --env ACTIONS_ID_TOKEN_REQUEST_TOKEN \
-            --env GITHUB_EVENT_NAME \
-            --env GITHUB_REF \
-            --env GITHUB_REPOSITORY \
-            --env GITHUB_REPOSITORY_ID \
-            --env GITHUB_REPOSITORY_OWNER_ID \
-            --env GITHUB_RUN_ATTEMPT \
-            --env GITHUB_RUN_ID \
-            --env GITHUB_SERVER_URL \
-            --env GITHUB_SHA \
-            --env GITHUB_WORKFLOW_REF \
-            --env RUNNER_ENVIRONMENT \
-            ghcr.io/dso-toolkit/dso-toolkit:${{ env.DT_REF }} \
+            ${{ env.DT_IMAGE }} \
             "bash deploy.sh"
         env:
-          DT_AZURE_STORAGE_ACCOUNT_NAME: ${{ env.DT_REF == 'test' && secrets.DT_AZURE_STORAGE_ACCOUNT_NAME_ACC || secrets.DT_AZURE_STORAGE_ACCOUNT_NAME }}
-          DT_AZURE_STORAGE_ACCOUNT_KEY: ${{ env.DT_REF == 'test' && secrets.DT_AZURE_STORAGE_ACCOUNT_KEY_ACC || secrets.DT_AZURE_STORAGE_ACCOUNT_KEY }}
-          DT_AZURE_STORAGE_HOST: ${{ env.DT_REF == 'test' && secrets.DT_AZURE_STORAGE_HOST_ACC || secrets.DT_AZURE_STORAGE_HOST }}
-          DT_AZURE_STORAGE_HOST_DFS: ${{ env.DT_REF == 'test' && secrets.DT_AZURE_STORAGE_HOST_DFS_ACC || secrets.DT_AZURE_STORAGE_HOST_DFS }}
-          DT_AZURE_STORAGE_CONTAINER: ${{ env.DT_REF == 'test' && vars.DT_AZURE_STORAGE_CONTAINER_ACC || vars.DT_AZURE_STORAGE_CONTAINER }}
+          DT_AZURE_STORAGE_ACCOUNT_NAME: ${{ env.DT_DEPLOY_PATH == 'test' && secrets.DT_AZURE_STORAGE_ACCOUNT_NAME_ACC || secrets.DT_AZURE_STORAGE_ACCOUNT_NAME }}
+          DT_AZURE_STORAGE_ACCOUNT_KEY: ${{ env.DT_DEPLOY_PATH == 'test' && secrets.DT_AZURE_STORAGE_ACCOUNT_KEY_ACC || secrets.DT_AZURE_STORAGE_ACCOUNT_KEY }}
+          DT_AZURE_STORAGE_HOST: ${{ env.DT_DEPLOY_PATH == 'test' && secrets.DT_AZURE_STORAGE_HOST_ACC || secrets.DT_AZURE_STORAGE_HOST }}
+          DT_AZURE_STORAGE_HOST_DFS: ${{ env.DT_DEPLOY_PATH == 'test' && secrets.DT_AZURE_STORAGE_HOST_DFS_ACC || secrets.DT_AZURE_STORAGE_HOST_DFS }}
+          DT_AZURE_STORAGE_CONTAINER: ${{ env.DT_DEPLOY_PATH == 'test' && vars.DT_AZURE_STORAGE_CONTAINER_ACC || vars.DT_AZURE_STORAGE_CONTAINER }}
           GITHUB_TOKEN: ${{ github.token }}
-      - run: gh release create v${DT_REF} --generate-notes --verify-tag
+      - name: Publish
+        if: ${{ env.DT_DIST_TAG }}
+        run: |
+          docker run --rm \
+            --env-file npm.env \
+            ${{ env.DT_IMAGE }} \
+            "bash publish.sh"
+      - name: Create GitHub release
         if: ${{ env.DT_DIST_TAG == 'latest' }}
-        name: Create GitHub release
+        run: gh release create v${DT_VERSION} --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
