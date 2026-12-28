@@ -90,7 +90,7 @@ jobs:
             ${{ env.DT_IMAGE }} \
             "bash publish.sh"
       - name: Create GitHub release
-        if: ${{ env.DT_DIST_TAG == 'latest' }}
-        run: gh release create v${DT_VERSION} --generate-notes --verify-tag
+        if: ${{ github.ref_type == 'tag' }}
+        run: gh release view v${DT_VERSION} || gh release create v${DT_VERSION} --generate-notes --verify-tag --latest=${{ env.DT_DIST_TAG == 'latest' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

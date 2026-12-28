@@ -47,6 +47,54 @@ Dit is de release procedure:
    https://github.com/dso-toolkit/dso-toolkit/milestones van milestone `67.0.0` eerst op "edit" te klikken,
    de Due date in te vullen en vervolgens op "Close milestone" te klikken.
 
+## Een tussenrelease uitbrengen
+
+Een tussenrelease is een officiële release op een oudere versie, bijvoorbeeld `67.0.1` terwijl `68.0.0` al uit is. Zo
+krijgt een afnemer een bugfix zonder eerst naar de nieuwste versie te gaan.
+
+:::warning
+
+Voor versie 107 en ouder zijn extra handelingen nodig, zie [Versie 107 en ouder](#versie-107-en-ouder).
+
+:::
+
+1. Maak een branch vanaf de tag van de versie die je wilt herstellen: `git switch -c "#2345-korte-omschrijving" v67.0.0`.
+   Draai daarna `pnpm install`, want de dependencies kunnen anders zijn.
+2. Zet de bugfix op de branch, met een aantekening in `CHANGELOG.md` onder `## Next`.
+3. Voer `pnpm release --version 67.0.1 --emoji <emoji>` uit, en commit de wijzigingen met als message
+   `<emoji> Release 67.0.1`.
+4. Push de branch en wacht tot de build klaar is. De e2e-tests kunnen falen, omdat de screenshots van een oude versie
+   niet bewaard blijven.
+5. Voorzie de release-commit van de tag `v67.0.1` en push de tag.
+6. Merge de branch na de release in `master` met een merge commit. Houd bij conflicten in de `package.json` bestanden de
+   versie van `master` aan. Zet de release in `CHANGELOG.md` op volgorde van datum, onder `## Next`.
+
+Vanaf de eerste release na 107 ziet de buildstraat zelf dat de versie lager is dan `latest` op npm. De dist-tag `latest`
+en de "Latest" release in GitHub veranderen dan niet. Omdat npm een dist-tag vereist, publiceert de buildstraat onder de
+dist-tag `maintenance-release`. Die is tijdelijk: de eerstvolgende build van `master` of een andere branch ruimt de
+dist-tag op. Een afnemer installeert een tussenrelease dus met het versienummer: `npm install dso-toolkit@67.0.1`.
+
+### Versie 107 en ouder
+
+Een tag gebruikt de buildstraat uit de getagde commit. Tot en met versie 107 publiceert die altijd onder `latest`. Wie
+daarna `dso-toolkit` installeert, krijgt de oude versie. Zet `latest` daarom direct na de build terug op de nieuwste
+release, bijvoorbeeld `108.0.0`:
+
+```bash
+npm login
+npm dist-tag add dso-toolkit@108.0.0 latest
+npm dist-tag add @dso-toolkit/angular@108.0.0 latest
+npm dist-tag add @dso-toolkit/react@108.0.0 latest
+```
+
+Tot en met versie 106 publiceert de buildstraat ook `@dso-toolkit/core`. Zet `latest` van dat package terug op
+`106.1.0`, of op een nieuwere `106` als die er is.
+
+Controleer ook of de nieuwste release in GitHub nog "Latest" is.
+
+Versie 105.0.0 en ouder kan de buildstraat niet publiceren, want die gebruikt een npm-token dat niet meer bestaat. Publiceer
+zo'n tussenrelease daarom lokaal, met je eigen npm-account.
+
 ## Een branch release uitbrengen
 
 Een branch release gebruiken we als we een afnemer een sneak preview willen geven of als we willen verifiëren of een

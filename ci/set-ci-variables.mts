@@ -6,12 +6,13 @@
  */
 
 import { getBranchDeployPath } from "./lib/branch-name.mts";
+import { getLatestVersion, getOfficialDistTag } from "./lib/dist-tags.mts";
 import { getImage } from "./lib/docker-image.mts";
 import { getOfficialVersion } from "./lib/version.mts";
 
-main(process.env.GITHUB_REF_TYPE, process.env.GITHUB_REF_NAME);
+await main(process.env.GITHUB_REF_TYPE, process.env.GITHUB_REF_NAME);
 
-function main(refType: string | undefined, refName: string | undefined) {
+async function main(refType: string | undefined, refName: string | undefined) {
   if (!refType || !refName) {
     throw new Error("No branch or tag provided.");
   }
@@ -21,7 +22,7 @@ function main(refType: string | undefined, refName: string | undefined) {
 
   if (version) {
     console.info(`DT_VERSION=${version}`);
-    console.info("DT_DIST_TAG=latest");
+    console.info(`DT_DIST_TAG=${getOfficialDistTag(version, await getLatestVersion())}`);
   }
 
   console.info(`DT_DEPLOY_PATH=${deployPath}`);

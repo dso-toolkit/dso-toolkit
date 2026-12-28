@@ -1,5 +1,6 @@
 /**
- * Removes the npm dist-tags of branch releases whose git branch is deleted. The versions stay available on npm.
+ * Removes the npm dist-tags of branch releases whose git branch is deleted, and of maintenance releases. The versions stay
+ * available on npm.
  */
 
 import { execFileSync } from "node:child_process";
