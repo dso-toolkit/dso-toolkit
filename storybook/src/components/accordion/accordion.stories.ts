@@ -10,12 +10,16 @@ import {
   anchorSections,
   animatedFormGroupSections,
   basicSections,
+  cmsContent,
   compactSections,
   nestedCompactSections,
   nestedSections,
   renvooiSections,
 } from "./accordion.content.js";
 import { accordionTemplate } from "./accordion.template.js";
+import { manageAccordionState } from "./manage-accordion-state.js";
+import { manageSingleOpenPerAccordion } from "./manage-single-open-per-accordion.js";
+import { manageSingleOpenPerContainer } from "./manage-single-open-per-container.js";
 
 type AccordionStory = StoryObj<AccordionArgs>;
 
@@ -114,4 +118,39 @@ export const AnimatedFormGroupSections: AccordionStory = {
     open: true,
   },
   render: (args) => accordionTemplate(accordionArgsMapper(args, animatedFormGroupSections(), badgeChildren)),
+};
+
+function renderCmsContent(manageState: (container: HTMLElement) => void) {
+  const container = document.createElement("div");
+  container.className = "dso-rich-content";
+
+  manageState(container);
+
+  container.innerHTML = cmsContent();
+
+  return container;
+}
+
+export const ReceptStateBeherenOpEenHogerNiveau: AccordionStory = {
+  name: "Recept: State beheren op een hoger niveau",
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => renderCmsContent(manageAccordionState),
+};
+
+export const ReceptEenSectieOpenPerAccordion: AccordionStory = {
+  name: "Recept: Eén sectie open per Accordion",
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => renderCmsContent(manageSingleOpenPerAccordion),
+};
+
+export const ReceptEenSectieOpenPerContainer: AccordionStory = {
+  name: "Recept: Eén sectie open per container",
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => renderCmsContent(manageSingleOpenPerContainer),
 };

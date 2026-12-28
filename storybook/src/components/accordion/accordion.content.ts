@@ -358,3 +358,32 @@ export function animatedFormGroupSections(): AccordionSection[] {
     section4(),
   ];
 }
+
+export function cmsContent(): string {
+  return `
+    <h2>Vergunningcheck</h2>
+    <p>Met de Vergunningcheck ziet u of u een vergunning nodig heeft of een melding moet doen.</p>
+    <dso-accordion>
+      <dso-accordion-section handle-title="Is de Vergunningcheck verplicht?" heading="h3">
+        <p>Nee, de Vergunningcheck is niet verplicht.</p>
+      </dso-accordion-section>
+      <dso-accordion-section handle-title="Wat heb ik nodig?" heading="h3">
+        <p>Dat hangt af van wat u gaat doen.</p>
+        <dso-accordion>
+          <dso-accordion-section handle-title="Voor een dakkapel" heading="h4">
+            <p>De maten van de dakkapel en de plek op het dak.</p>
+          </dso-accordion-section>
+          <dso-accordion-section handle-title="Voor een schutting" heading="h4">
+            <p>De hoogte van de schutting en de plek op het perceel.</p>
+          </dso-accordion-section>
+        </dso-accordion>
+      </dso-accordion-section>
+    </dso-accordion>
+    <p>Na de check kunt u meteen een aanvraag of melding starten.</p>
+    <dso-accordion>
+      <dso-accordion-section handle-title="Hoe lang duurt een aanvraag?" heading="h3" open>
+        <p>U krijgt meestal binnen acht weken antwoord.</p>
+      </dso-accordion-section>
+    </dso-accordion>
+  `;
+}

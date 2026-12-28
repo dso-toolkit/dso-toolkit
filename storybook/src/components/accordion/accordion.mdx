@@ -1,5 +1,8 @@
-import { Canvas, Markdown, Meta } from "@storybook/addon-docs/blocks";
+import { Canvas, Markdown, Meta, Source } from "@storybook/addon-docs/blocks";
 import * as Stories from "./accordion.stories";
+import manageAccordionStateSource from "./manage-accordion-state.ts?raw";
+import manageSingleOpenPerAccordionSource from "./manage-single-open-per-accordion.ts?raw";
+import manageSingleOpenPerContainerSource from "./manage-single-open-per-container.ts?raw";
 import componentsReadme from "dso-toolkit/src/components/accordion/components/readme.md?raw";
 import readme from "dso-toolkit/src/components/accordion/readme.md?raw";
 import { generatedReadme } from "../../shared/generated-readme";
@@ -75,6 +78,96 @@ Zorg dat de gebruiker meerdere delen tegelijk kan openen. De delen van een accor
 ### Animated Form Group Sections
 
 <Canvas of={Stories.AnimatedFormGroupSections} />
+
+## Recept: State beheren op een hoger niveau
+
+Accordion is stateless: het component houdt niet zelf bij welke secties open zijn. Dat doet de applicatie. Accordion krijgt de state via properties en meldt met een event wat de gebruiker doet. Zo is er één plek waar de state klopt, en kan de applicatie die bijvoorbeeld ook in de URL verwerken. Deze verdeling volgt uit de architectuur van de DSO Toolkit: de toolkit levert de visuele componenten, en state management is werk voor de applicatie.
+
+Soms kan de applicatie niet bij de losse Accordions, bijvoorbeeld als ze in een tekst uit een CMS staan. Beheer de state dan op een hoger niveau: op het element waar de tekst in komt.
+
+Deze functie doet dat voor alle Accordions in een container, ook voor geneste:
+
+<Source code={manageAccordionStateSource} language="ts" />
+
+Roep de functie één keer aan met het element waar de tekst in komt. Wisselt de tekst daarna, dan blijft het werken.
+
+<Canvas of={Stories.ReceptStateBeherenOpEenHogerNiveau} />
+
+### In Angular
+
+Dit component toont de tekst en roept de functie aan:
+
+```ts
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input } from "@angular/core";
+import { DomSanitizer } from "@angular/platform-browser";
+import { defineCustomElementDsoAccordion, defineCustomElementDsoAccordionSection } from "dso-toolkit";
+
+import { manageAccordionState } from "./manage-accordion-state";
+
+// Render en beheer de state van Accordions in een string HTML
+@Component({
+  selector: "app-accordion-state",
+  template: `<div [innerHTML]="safeHtml()"></div>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AccordionStateComponent {
+  // Zet `open` op een sectie om die open te laten beginnen.
+  readonly html = input.required<string>();
+
+  private readonly sanitizer = inject(DomSanitizer);
+
+  // Zonder bypassSecurityTrustHtml verwijdert Angular de Web Components uit de HTML. Dit zet de bescherming tegen
+  // schadelijke HTML uit, dus gebruik het alleen voor HTML die in het CMS of de backend is opgeschoond.
+  //
+  // Gebruik een computed en geen methode. Een methode geeft bij elke render een nieuw object terug. Angular zet de
+  // HTML dan opnieuw in de pagina, en alle secties gaan terug naar hun beginstand.
+  protected readonly safeHtml = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.html()));
+
+  constructor() {
+    // Accordion staat niet in een template, dus de Angular bindings registreren de Web Components hier niet.
+    // Deze functies zijn idempotent.
+    defineCustomElementDsoAccordion();
+    defineCustomElementDsoAccordionSection();
+
+    // Eén keer is genoeg: de listener zit op dit component en blijft werken als de HTML wisselt.
+    manageAccordionState(inject<ElementRef<HTMLElement>>(ElementRef).nativeElement);
+  }
+}
+```
+
+Gebruik het in een template:
+
+```html
+<app-accordion-state [html]="tekst" />
+```
+
+### Aandachtspunten
+
+- Zet in de container alleen string HTML en geen Accordions die door het framework worden gemaakt en beheerd.
+- Staan er op dezelfde pagina ook Accordions die het framework beheert? Dan is er meer werk nodig als ze op elkaar moeten reageren, bijvoorbeeld om op de hele pagina één sectie open te houden. De functies kennen alleen de container, en het framework weet niet welke secties daarin open zijn. Dat moet de applicatie zelf op elkaar afstemmen.
+- Zet `open` op een sectie in de HTML om die open te laten beginnen.
+- Kent TypeScript `HTMLDsoAccordionSectionElement` niet? Zet dan `import type {} from "dso-toolkit";` bovenaan het bestand met de functie.
+- Gebruik geen `ViewEncapsulation.ShadowDom`: de listener ziet dan niet welke sectie het event verstuurt.
+
+## Recept: Eén sectie open per Accordion
+
+Dit is een variant op [State beheren op een hoger niveau](#recept-state-beheren-op-een-hoger-niveau). Opent de gebruiker een sectie, dan sluiten de andere secties van dezelfde Accordion. Andere Accordions in de container blijven zoals ze zijn:
+
+<Source code={manageSingleOpenPerAccordionSource} language="ts" />
+
+<Canvas of={Stories.ReceptEenSectieOpenPerAccordion} />
+
+Gebruik deze functie in plaats van `manageAccordionState`, ook in het Angular-component. De aandachtspunten zijn hetzelfde. Zet in de HTML `open` op hoogstens één sectie per Accordion.
+
+## Recept: Eén sectie open per container
+
+Dit is een variant op [State beheren op een hoger niveau](#recept-state-beheren-op-een-hoger-niveau). Opent de gebruiker een sectie, dan sluiten alle andere secties in de container, ook die van andere Accordions. Alleen de secties waar de geopende sectie in zit, blijven open:
+
+<Source code={manageSingleOpenPerContainerSource} language="ts" />
+
+<Canvas of={Stories.ReceptEenSectieOpenPerContainer} />
+
+Gebruik deze functie in plaats van `manageAccordionState`, ook in het Angular-component. De aandachtspunten zijn hetzelfde. Zet in de HTML `open` op hoogstens één sectie.
 
 ## Bronvermelding
 
