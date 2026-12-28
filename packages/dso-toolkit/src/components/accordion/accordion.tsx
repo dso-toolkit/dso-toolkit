@@ -1,6 +1,7 @@
-import { Component, ComponentInterface, Element, Host, Method, Prop, h } from "@stencil/core";
+import { Component, ComponentInterface, Element, Host, Prop, h } from "@stencil/core";
 import { createStore } from "@stencil/store";
 
+import { setAccordionState } from "./accordion-state";
 import { AccordionInternalState, AccordionVariant } from "./accordion.interfaces";
 
 /**
@@ -24,6 +25,7 @@ export class Accordion implements ComponentInterface {
     });
 
     this.accordionState = state;
+    setAccordionState(this.host, state);
   }
 
   /**
@@ -48,14 +50,6 @@ export class Accordion implements ComponentInterface {
   }
   set reverseAlign(value: boolean) {
     this.accordionState.reverseAlign = value || false;
-  }
-
-  /**
-   * @internal
-   */
-  @Method()
-  async _getState(): Promise<AccordionInternalState> {
-    return this.accordionState;
   }
 
   render() {

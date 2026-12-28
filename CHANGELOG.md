@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * Accordion: Recepten voor state beheren op een hoger niveau ([#4186](https://github.com/dso-toolkit/dso-toolkit/issues/4186))
 
 ### Fixed
+* Accordion: Onzichtbaar bij het laden vanaf de CDN ([#4187](https://github.com/dso-toolkit/dso-toolkit/issues/4187))
 * Packages: Registerfuncties hebben geen types bij een import uit `dso-toolkit` ([#4185](https://github.com/dso-toolkit/dso-toolkit/issues/4185))
 
 ### Task
