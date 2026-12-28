@@ -221,7 +221,7 @@ export function columnDefinitions(): Definition[] {
   ];
 }
 
-export function smallContentDefinitions(): Definition[] {
+export function singleLineDefinitions(): Definition[] {
   return [
     {
       term: html`Organisator:`,

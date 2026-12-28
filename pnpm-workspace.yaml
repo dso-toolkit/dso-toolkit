@@ -7,7 +7,6 @@ packages:
 catalog:
   "@stencil/core": 4.45.6
   "@stencil/react-output-target": ^1.9.0
-  "@types/lodash.startcase": "^4.4.9"
   "@types/node": ^24.19.4
   "@types/react": ^19.3.3
   "@types/react-dom": "^19.3.0"
@@ -17,7 +16,6 @@ catalog:
   escape-string-regexp: "^5.0.0"
   eslint: ^9.39.5
   http-proxy-middleware: ^4.2.2
-  lodash.startcase: "^4.4.0"
   lit-html: "^3.3.3"
   postcss: ^8.5.31
   prettier: ^3.10.3

@@ -59,12 +59,14 @@ export default meta;
 export const Default: HeaderStory = {};
 
 export const WithLabel: HeaderStory = {
+  name: "With label",
   args: {
     label: "Maatregelen op maat",
   },
 };
 
 export const WithLabelAndLabelUrl: HeaderStory = {
+  name: "With label and label URL",
   args: {
     label: "Maatregelen op maat",
     labelUrl: "maatregelen-op-maat",
@@ -72,6 +74,7 @@ export const WithLabelAndLabelUrl: HeaderStory = {
 };
 
 export const WithLogoUrlAndLabelAndLabelUrl: HeaderStory = {
+  name: "With logo URL, label and label URL",
   args: {
     label: "Maatregelen op maat",
     labelUrl: "maatregelen-op-maat",
@@ -80,12 +83,14 @@ export const WithLogoUrlAndLabelAndLabelUrl: HeaderStory = {
 };
 
 export const WithRibbon: HeaderStory = {
+  name: "With ribbon",
   args: {
     ribbon: "beta",
   },
 };
 
 export const WithLabelAndRibbon: HeaderStory = {
+  name: "With label and ribbon",
   args: {
     label: "Maatregelen op maat",
     ribbon: "beta",
@@ -93,6 +98,7 @@ export const WithLabelAndRibbon: HeaderStory = {
 };
 
 export const UserHomeActive: HeaderStory = {
+  name: "User home active",
   args: {
     mainMenu: [
       {
@@ -125,6 +131,7 @@ export const UserHomeActive: HeaderStory = {
 };
 
 export const WithLinkToHelp: HeaderStory = {
+  name: "With link to help",
   args: {
     showHelp: true,
     helpUrl: "#help",
@@ -133,6 +140,7 @@ export const WithLinkToHelp: HeaderStory = {
 };
 
 export const WithButtonToHelp: HeaderStory = {
+  name: "With button to help",
   args: {
     showHelp: true,
     authStatus: "loggedOut",

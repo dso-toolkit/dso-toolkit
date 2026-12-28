@@ -20,27 +20,32 @@ export default meta;
 
 export const Default: LogoStory = {};
 export const WithName: LogoStory = {
+  name: "With name",
   args: {
     name: "Environment & Planning| Portal",
   },
 };
 export const WithLabel: LogoStory = {
+  name: "With label",
   args: {
     label: "Regels op de kaart",
   },
 };
 export const WithLabelAndLabelUrl: LogoStory = {
+  name: "With label and label URL",
   args: {
     label: "Regels op de kaart",
     labelUrl: "regels-op-de-kaart",
   },
 };
 export const WithLogoUrl: LogoStory = {
+  name: "With logo URL",
   args: {
     logoUrl: "/",
   },
 };
 export const WithLogoUrlAndLabelAndLabelUrl: LogoStory = {
+  name: "With logo URL, label and label URL",
   args: {
     label: "Regels op de kaart",
     labelUrl: "regels-op-de-kaart",
@@ -48,11 +53,13 @@ export const WithLogoUrlAndLabelAndLabelUrl: LogoStory = {
   },
 };
 export const WithRibbon: LogoStory = {
+  name: "With ribbon",
   args: {
     ribbon: "beta",
   },
 };
 export const WithLabelAndRibbon: LogoStory = {
+  name: "With label and ribbon",
   args: {
     ribbon: "beta",
     label: "Regels op de kaart",

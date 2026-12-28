@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Task
+* Storybook: Leesbare namen voor stories in de zijbalk ([#4183](https://github.com/dso-toolkit/dso-toolkit/issues/4183))
+
 ## 👋 Release 107.0.0 - 2026-12-27
 
 ### Changed

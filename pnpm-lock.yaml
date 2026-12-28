@@ -226,9 +226,6 @@ catalogs:
     '@stencil/react-output-target':
       specifier: ^1.9.0
       version: 1.9.0
-    '@types/lodash.startcase':
-      specifier: ^4.4.9
-      version: 4.4.9
     '@types/node':
       specifier: ^24.19.4
       version: 24.19.4
@@ -256,9 +253,6 @@ catalogs:
     lit-html:
       specifier: ^3.3.3
       version: 3.3.3
-    lodash.startcase:
-      specifier: ^4.4.0
-      version: 4.4.0
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
@@ -678,9 +672,6 @@ importers:
       '@storybook/web-components-vite':
         specifier: catalog:storybook
         version: 11.0.5(lit@3.3.3)(storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.3)(react@19.3.1))(typescript@5.9.3)(vite@8.4.3(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-      '@types/lodash.startcase':
-        specifier: 'catalog:'
-        version: 4.4.9
       axe-core:
         specifier: 4.14.1
         version: 4.14.1
@@ -714,9 +705,6 @@ importers:
       lit-html:
         specifier: 'catalog:'
         version: 3.3.3
-      lodash.startcase:
-        specifier: 'catalog:'
-        version: 4.4.0
       start-server-and-test:
         specifier: ^3.0.13
         version: 3.0.13(supports-color@8.1.1)
@@ -4836,9 +4824,6 @@ packages:
   '@types/lodash.samplesize@4.2.9':
     resolution: {integrity: sha512-z193XZXQsZ7nUlj6hai6kCDulX9/XDNdCC6XJvGI1cgWcdyo7iNGPxZjSaH/fDG273uo8xjP+c/tMslQvyu8Sg==}
 
-  '@types/lodash.startcase@4.4.9':
-    resolution: {integrity: sha512-C0M4DlN1pnn2vEEhLHkTHxiRZ+3GlTegpoAEHHGXnuJkSOXyJMHGiSc+SLRzBlFZWHsBkixe6FqvEAEU04g14g==}
-
   '@types/lodash@4.17.26':
     resolution: {integrity: sha512-48NWfiY6oNcKOh47Z4h+sIvwcQR91h6KPhaYKgeMIrkT2jV82Gy90SErj60vW8jQbeMSOSbhIv3bZ7JoqPPVhA==}
 
@@ -8079,9 +8064,6 @@ packages:
 
   lodash.samplesize@4.2.0:
     resolution: {integrity: sha512-1ZhKV7/nuISuaQdxfCqrs4HHxXIYN+0Z4f7NMQn2PHkxFZJGavJQ1j/paxyJnLJmN2ZamNN6SMepneV+dCgQTA==}
-
-  lodash.startcase@4.4.0:
-    resolution: {integrity: sha512-+WKqsK294HMSc2jEbNgpHpd0JfIBhp7rEV4aqXWqFr6AlXov+SlcgB1Fv01y2kGe3Gc8nMW7VA0SrGuSkRfIEg==}
 
   lodash.uniq@4.5.0:
     resolution: {integrity: sha512-xfBaXQd9ryd9dlSDvnvI0lvxfLJlYAZzXomUYzLKtUeOQvOP5piqAWuGtrhWeqaXK9hhoM/iyJc5AV+XfsX3HQ==}
@@ -16320,10 +16302,6 @@ snapshots:
     dependencies:
       '@types/lodash': 4.17.26
 
-  '@types/lodash.startcase@4.4.9':
-    dependencies:
-      '@types/lodash': 4.17.26
-
   '@types/lodash@4.17.26': {}
 
   '@types/mdast@4.0.4':
@@ -20304,8 +20282,6 @@ snapshots:
   lodash.random@3.2.0: {}
 
   lodash.samplesize@4.2.0: {}
-
-  lodash.startcase@4.4.0: {}
 
   lodash.uniq@4.5.0: {}
 

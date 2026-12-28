@@ -6,7 +6,7 @@ import {
   definitions,
   definitionsSrOnlyColon,
   listDefinitions,
-  smallContentDefinitions,
+  singleLineDefinitions,
 } from "./definition-list.content.js";
 import { definitionListTemplate } from "./definition-list.template.js";
 
@@ -29,31 +29,36 @@ export const Bordered: DefinitionListStory = {
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, definitionsSrOnlyColon())),
 };
-export const ColumnVariantOneThree: DefinitionListStory = {
+export const ColumnVariant1_3: DefinitionListStory = {
+  name: "Column variant 1-3",
   args: {
     modifier: "dso-columns-1-3 dso-with-header",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, columnDefinitions())),
 };
-export const ColumnVariantThreeOne: DefinitionListStory = {
+export const ColumnVariant3_1: DefinitionListStory = {
+  name: "Column variant 3-1",
   args: {
     modifier: "dso-columns-3-1",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, columnDefinitions())),
 };
-export const ColumnVariantTwoTwo: DefinitionListStory = {
+export const ColumnVariant2_2: DefinitionListStory = {
+  name: "Column variant 2-2",
   args: {
     modifier: "dso-columns-2-2 dso-with-header",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, columnDefinitions())),
 };
 export const ColumnsList: DefinitionListStory = {
+  name: "Columns list",
   args: {
     modifier: "dso-columns-list",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, listDefinitions())),
 };
 export const EmphasizeDescription: DefinitionListStory = {
+  name: "Emphasize description",
   args: {
     modifier: "dso-emphasize-description",
   },
@@ -66,34 +71,39 @@ export const Inline: DefinitionListStory = {
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, definitionsSrOnlyColon())),
 };
 export const InlineEnd: DefinitionListStory = {
+  name: "Inline end",
   args: {
     modifier: "dso-inline-end",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, definitionsSrOnlyColon())),
 };
 export const ThreeColumns: DefinitionListStory = {
+  name: "Three columns",
   args: {
     modifier: "dso-columns dso-3-columns",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, definitions())),
 };
-export const ThreeColumnsSmall: DefinitionListStory = {
+export const ThreeColumnsSingleLine: DefinitionListStory = {
+  name: "Three columns (single line)",
   args: {
     modifier: "dso-columns dso-3-columns",
   },
-  render: (args) => definitionListTemplate(definitionListArgsMapper(args, smallContentDefinitions())),
+  render: (args) => definitionListTemplate(definitionListArgsMapper(args, singleLineDefinitions())),
 };
 export const TwoColumns: DefinitionListStory = {
+  name: "Two columns",
   args: {
     modifier: "dso-columns dso-2-columns",
   },
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, definitions())),
 };
-export const TwoColumnsSmall: DefinitionListStory = {
+export const TwoColumnsSingleLine: DefinitionListStory = {
+  name: "Two columns (single line)",
   args: {
     modifier: "dso-columns dso-2-columns",
   },
-  render: (args) => definitionListTemplate(definitionListArgsMapper(args, smallContentDefinitions())),
+  render: (args) => definitionListTemplate(definitionListArgsMapper(args, singleLineDefinitions())),
 };
 export const Vertical: DefinitionListStory = {
   args: {
@@ -102,6 +112,7 @@ export const Vertical: DefinitionListStory = {
   render: (args) => definitionListTemplate(definitionListArgsMapper(args, definitions())),
 };
 export const VerticalWithEmphasizeDescription: DefinitionListStory = {
+  name: "Vertical with emphasize description",
   args: {
     modifier: "dso-vertical dso-emphasize-description",
   },

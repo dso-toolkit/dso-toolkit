@@ -36,25 +36,30 @@ export const Abbr: OzonContentStory = { args: storyArgs("Abbr") };
 export const Al: OzonContentStory = { args: storyArgs("Al") };
 export const Begrippenlijst: OzonContentStory = { args: storyArgs("Begrippenlijst") };
 export const ComplexeTableZonderColsepEnMetRowsep: OzonContentStory = {
+  name: "Complexe table zonder colsep en met rowsep",
   args: storyArgs("ComplexeTableZonderColsepEnMetRowsep"),
 };
-export const ExtIoRef: OzonContentStory = { args: storyArgs("ExtIoRef") };
-export const ExtRef: OzonContentStory = { args: storyArgs("ExtRef") };
+export const ExtIoRef: OzonContentStory = { name: "ExtIoRef", args: storyArgs("ExtIoRef") };
+export const ExtRef: OzonContentStory = { name: "ExtRef", args: storyArgs("ExtRef") };
 export const Figuur: OzonContentStory = { args: storyArgs("Figuur") };
 export const Inhoud: OzonContentStory = { args: storyArgs("Inhoud") };
 export const InhoudAlNoot: OzonContentStory = { args: storyArgs("InhoudAlNoot") };
-export const IntIoRef: OzonContentStory = { args: storyArgs("IntIoRef") };
-export const IntIoRefNotAnnotated: OzonContentStory = { args: storyArgs("IntIoRefNotAnnotated") };
-export const IntRef: OzonContentStory = { args: storyArgs("IntRef") };
-export const IntRefBegrip: OzonContentStory = { args: storyArgs("IntRefBegrip") };
+export const IntIoRef: OzonContentStory = { name: "IntIoRef", args: storyArgs("IntIoRef") };
+export const IntIoRefNotAnnotated: OzonContentStory = {
+  name: "IntIoRef not annotated",
+  args: storyArgs("IntIoRefNotAnnotated"),
+};
+export const IntRef: OzonContentStory = { name: "IntRef", args: storyArgs("IntRef") };
+export const IntRefBegrip: OzonContentStory = { name: "IntRef begrip", args: storyArgs("IntRefBegrip") };
 export const Kop: OzonContentStory = { args: storyArgs("Kop") };
-export const KopMetRenvooi: OzonContentStory = { args: storyArgs("KopMetRenvooi") };
+export const KopMetRenvooi: OzonContentStory = { name: "Kop met renvooi", args: storyArgs("KopMetRenvooi") };
 export const Lijst: OzonContentStory = { args: storyArgs("Lijst") };
-export const RenvooiWeergave: OzonContentStory = { args: storyArgs("RenvooiWeergave") };
+export const RenvooiWeergave: OzonContentStory = { name: "Renvooi weergave", args: storyArgs("RenvooiWeergave") };
 export const Table: OzonContentStory = { args: storyArgs("Table") };
-export const TableMetBron: OzonContentStory = { args: storyArgs("TableMetBron") };
-export const TableMetNoot: OzonContentStory = { args: storyArgs("TableMetNoot") };
-export const TableMetThead: OzonContentStory = { args: storyArgs("TableMetThead") };
+export const TableMetBron: OzonContentStory = { name: "Table met bron", args: storyArgs("TableMetBron") };
+export const TableMetNoot: OzonContentStory = { name: "Table met noot", args: storyArgs("TableMetNoot") };
+export const TableMetThead: OzonContentStory = { name: "Table met thead", args: storyArgs("TableMetThead") };
 export const TableZonderColsepEnMetRowsep: OzonContentStory = {
+  name: "Table zonder colsep en met rowsep",
   args: storyArgs("TableZonderColsepEnMetRowsep"),
 };

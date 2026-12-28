@@ -18,6 +18,7 @@ const meta: Meta<TabsArgs> = {
 export default meta;
 
 export const AsAnchors: TabsStory = {
+  name: "As anchors",
   args: {
     items: [
       {
@@ -43,6 +44,7 @@ export const AsAnchors: TabsStory = {
 };
 
 export const AsAnchorsDisabled: TabsStory = {
+  name: "As anchors (disabled)",
   args: {
     items: [
       {
@@ -69,6 +71,7 @@ export const AsAnchorsDisabled: TabsStory = {
 };
 
 export const AsButtons: TabsStory = {
+  name: "As buttons",
   args: {
     items: [
       {
@@ -90,6 +93,7 @@ export const AsButtons: TabsStory = {
 };
 
 export const AsButtonsDisabled: TabsStory = {
+  name: "As buttons (disabled)",
   args: {
     items: [
       {

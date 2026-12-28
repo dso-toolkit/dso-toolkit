@@ -32,6 +32,7 @@ export const Default: CardStory = {
 };
 
 export const WithSelectableAndButton: CardStory = {
+  name: "With selectable and button",
   args: {
     ...cardContentButton,
     selectable: true,
@@ -40,11 +41,13 @@ export const WithSelectableAndButton: CardStory = {
 };
 
 export const WithButton: CardStory = {
+  name: "With button",
   args: cardContentButton,
   render: (args) => cardTemplate(cardArgsMapper(args, content())),
 };
 
 export const WithLabel: CardStory = {
+  name: "With label",
   args: {
     ...cardContentLabel,
   },
@@ -52,11 +55,13 @@ export const WithLabel: CardStory = {
 };
 
 export const WithSlideToggle: CardStory = {
+  name: "With slide toggle",
   args: cardContentSlideToggle,
   render: (args) => cardTemplate(cardArgsMapper(args, content())),
 };
 
 export const WithInfoButtonWithToggletip: CardStory = {
+  name: "With info button (with toggletip)",
   args: cardContent,
   render: (args) => cardTemplate(cardArgsMapper(args, content(), infoButton())),
 };
