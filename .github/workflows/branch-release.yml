@@ -1,0 +1,35 @@
+# Publishes the selected branch to npm, see "Een branch release uitbrengen" in the release procedure.
+# npm only accepts this workflow because its filename is configured as trusted publisher of every package.
+name: Branch release
+run-name: Branch release ${{ github.ref_name }}
+on: workflow_dispatch
+
+# Branch releases of the same branch wait for each other, so the dist-tag ends up on the last one.
+concurrency:
+  group: branch-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  branch-release:
+    name: build, publish
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set branch release variables
+        run: node ci/set-branch-release-variables.mts >> "$GITHUB_ENV"
+      - name: Build and push Docker image
+        uses: ./.github/actions/build-image
+      - name: Publish
+        run: |
+          docker run --rm \
+            --env-file npm.env \
+            ${{ env.DT_IMAGE }} \
+            "bash publish.sh"
+      - name: Show version
+        run: |
+          echo "Version \`$DT_VERSION\` is published. It can take a few minutes before npm shows the version. Install it with \`npm install --save-exact dso-toolkit@$DT_DIST_TAG\`." >> "$GITHUB_STEP_SUMMARY"

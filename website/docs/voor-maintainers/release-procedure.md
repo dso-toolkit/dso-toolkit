@@ -50,72 +50,57 @@ Dit is de release procedure:
 ## Een branch release uitbrengen
 
 Een branch release gebruiken we als we een afnemer een sneak preview willen geven of als we willen verifiëren of een
-wijziging in een component veilig gereleased kan worden.
+wijziging in een component veilig gereleased kan worden. Een branch release komt alleen op npm. De website en Storybook
+van de branch staan er al, want die worden bij elke push op de branch bijgewerkt.
 
-- Een branch release wordt gemaakt vanuit de branch van het GitHub issue of vanuit de branch van de pre-release.
-- Zorg dat de branch direct aftakt van de laatste officiële release commit.
-- Voorbeeld: `67.0.0`.
-- Als het GitHub issue nummer `2345` is, dan wordt de eerste branch-releaseversie `67.0.0-ghi-2345.0`.
-- Elke volgende branch release voor hetzelfde issue verhoogt alleen het nummer achter de laatste punt: `67.0.0-ghi-2345.1`,
-  `67.0.0-ghi-2345.2`, enzovoort.
-- Loopt de doorlooptijd over meerdere reguliere releases heen, dan moet de branch release of pre-release worden
-  aangepast naar de meest recente officiële release.
-- Voorbeeld: als `67.1.0` inmiddels is uitgekomen, dan wordt `67.0.0-ghi-2345.0` aangepast naar
-  `67.1.0-ghi-2345.1`.
+Een branch release krijgt geen tag in Git en geen release in GitHub. Die zijn er alleen voor officiële releases.
+
+1. Zorg dat de branch aftakt van de laatste officiële release, en dat de naam begint met het nummer van het GitHub
+   issue: `#2345-korte-omschrijving`.
+2. Push de branch en wacht tot de build klaar is. De branch release draait de e2e-tests niet opnieuw.
+3. Ga naar de workflow
+   [Branch release](https://github.com/dso-toolkit/dso-toolkit/actions/workflows/branch-release.yml), klik op "Run
+   workflow", kies de branch en start de workflow.
+4. Als de workflow klaar is, staan de 3 npm-packages op npm. De versie staat in de samenvatting van de run.
+5. Stuur een bericht naar de afnemer waarvoor de branch release is gemaakt.
+
+De buildstraat bepaalt de versie, bijvoorbeeld `67.0.0-ghi-2345.12`:
+
+- `67.0.0` is de versie in de `package.json` van de branch, dus van de officiële release waar de branch van aftakt.
+- `ghi-2345` is het nummer van het GitHub issue.
+- `12` is het nummer van de run in de workflow
+  [Branch release](https://github.com/dso-toolkit/dso-toolkit/actions/workflows/branch-release.yml). Zo zie je welke run de
+  versie heeft gepubliceerd. De nummers zijn van alle branches samen, dus per issue slaan ze soms een nummer over.
+
+De packages krijgen de naam van de branch als dist-tag. Een afnemer installeert de laatste branch release van de branch
+`#2345-korte-omschrijving` dus met `npm install --save-exact dso-toolkit@ghi-2345-korte-omschrijving`. De dist-tag
+`latest` verandert niet.
+
+Een afnemer moet de versie exact vastzetten, daarom `--save-exact`. Zonder die optie komt `^67.0.0-ghi-2345.12` in de
+`package.json`. Dan kan npm bij een update `67.0.0` kiezen, zonder de wijziging uit de branch.
+
+De website van de branch gebruikt dezelfde naam: `https://www.dso-toolkit.nl/ghi-2345-korte-omschrijving/`. In beide wordt
+`#` vervangen door `ghi-`, worden hoofdletters kleine letters, en wordt elk ander teken dan een letter of cijfer een `-`.
+Een lange naam wordt afgekapt op 100 tekens.
+
+Verwijder de branch als het werk klaar is. Bij de eerstvolgende build verwijdert de buildstraat dan ook de dist-tag. De
+versie zelf blijft op npm staan.
 
 ### Meerdere issues in één branch release
 
-- Soms willen we meerdere GitHub issues tegelijk releasen in één branch release.
-- Gebruik daarvoor een pre-release als meerdere issues door een afnemer geverifieerd moeten worden.
-- Voorbeeld branch: `79.0.0-pre`.
-- Voorbeelden van tags: `v79.0.0-pre.0`, `v79.0.0-pre.1`, enzovoort.
-- De resulterende versies zijn dan `79.0.0-pre.0`, `79.0.0-pre.1`, enzovoort.
-- De eerste versie van zo'n pre-release begint op de eerstvolgende officiële release, bijvoorbeeld `79.0.0-pre.0`.
-- Let op dat een tag zoals `79.0.0-pre` niet gebruikt moet worden als npm-tag, omdat die als een geldige SemVer-range
-  wordt gezien.
+Moet een afnemer meerdere issues tegelijk verifiëren, voeg die dan samen op de branch van één van de issues, bijvoorbeeld
+de epic. Maak vanaf die branch de branch release.
 
-### Branch release uitvoeren
+## Instellingen op npm
 
-- Voordat je begint aan de onderstaande stappen is het zaak dat je een npm-account hebt met toegang tot alle DSO packages: dso-toolkit, @dso-toolkit/angular, @dso-toolkit/react.
-- Tak de branch af van de laatste release
-- Kies een emoji.
-- Voer `pnpm release --version 67.0.0-ghi-2345.0 --emoji <emoji>` uit, of voor een pre-release:
-  `pnpm release --version 67.0.0-pre.0 --emoji <emoji>`.
-- Voer daarna nogmaals `pnpm install` uit, zodat ook `pnpm-lock.yaml` wordt aangepast.
-- Breng eventuele blogposts in lijn met de nieuwe versie.
-- Commit en push de resulterende bestanden met als commit message bijvoorbeeld `Release 67.0.0-ghi-2345.0`.
-- Wacht tot de CI/CD action klaar is.
-- Push daarna de tag `v67.0.0-ghi-2345.0`, of de tag voor de pre-release.
+De buildstraat publiceert zonder token, met trusted publishing. Daarvoor heeft elk package (`dso-toolkit`,
+`@dso-toolkit/react` en `@dso-toolkit/angular`) op npmjs.com twee trusted publishers, voor de repository
+`dso-toolkit/dso-toolkit`:
 
-### Tagging corrigeren na branch release
+| Workflow             | Publiceren | Allow npm dist-tag |
+| -------------------- | ---------- | ------------------ |
+| `ci.yml`             | aan        | aan                |
+| `branch-release.yml` | aan        | uit                |
 
-- Na afloop van de CI/CD action moet de tagging in GitHub en npm weer worden rechtgezet.
-- Voor GitHub betekent dit dat de `latest` tag teruggezet moet worden op de laatste reguliere release, of dat de
-  pre-release expliciet als pre-release wordt gemarkeerd.
-- Voor npm moeten de dist-tags worden gecorrigeerd voor de volgende packages:
-  - `dso-toolkit`
-  - `@dso-toolkit/angular`
-  - `@dso-toolkit/react`
-- Zet `latest` terug op de laatste reguliere release, bijvoorbeeld `67.0.0`:
-
-```bash
-  npm login
-  npm dist-tag add dso-toolkit@67.0.0 latest
-  npm dist-tag add @dso-toolkit/angular@67.0.0 latest
-  npm dist-tag add @dso-toolkit/react@67.0.0 latest
-```
-
-- Zet de branch-release-tag, bijvoorbeeld `ghi-2345`, op de branch release:
-
-  ```bash
-  npm dist-tag add dso-toolkit@67.0.0-ghi-2345.0 ghi-2345
-  npm dist-tag add @dso-toolkit/angular@67.0.0-ghi-2345.0 ghi-2345
-  npm dist-tag add @dso-toolkit/react@67.0.0-ghi-2345.0 ghi-2345
-  ```
-
-- Stuur daarna een bericht naar de afnemer waarvoor de branch release is gemaakt.
-
-### Branch release goed bevonden
-
-- Drop de release commit waarin de versie naar de betreffende GitHub issue is gezet. Bijv `67.0.0-ghi-2345`.
-- Bied de code via een PR aan zodat deze mee gaat in het reguliere release proces.
+"Allow npm dist-tag" staat standaard uit. Zonder die optie kan `ci.yml` geen dist-tags opruimen. Een trusted publisher
+hoort bij de bestandsnaam van de workflow. Hernoem je een workflow, pas dan ook deze instelling aan.

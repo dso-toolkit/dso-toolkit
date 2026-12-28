@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ### Task
 * Storybook: Leesbare namen voor stories in de zijbalk ([#4183](https://github.com/dso-toolkit/dso-toolkit/issues/4183))
+* Build: publiceren van branch-release voorzien van dist-tag `ghi-ISSUE_ID` ([#2565](https://github.com/dso-toolkit/dso-toolkit/issues/2565))
 
 ## 👋 Release 107.0.0 - 2026-12-27
 
