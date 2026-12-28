@@ -493,6 +493,7 @@ process.stdout.write(
 
 const TYPES_PROBE_SOURCE = `
 import type { AlertStatus, Components, DsoAlertCustomEvent, HeaderClickEvent, MarkTextText } from "dso-toolkit";
+import { defineCustomElementDsoBadge } from "dso-toolkit";
 import type { Components as ComponentsFromDist } from "dso-toolkit/dist/components";
 import { DsoBadge, defineCustomElement } from "dso-toolkit/dist/components/dso-badge.js";
 import { defineCustomElements } from "dso-toolkit/loader";
@@ -514,6 +515,7 @@ export type AlertEvent = DsoAlertCustomEvent<void>;
 
 export const alertElement: HTMLDsoAlertElement = document.createElement("dso-alert");
 
+defineCustomElementDsoBadge();
 defineCustomElement();
 void defineCustomElements();
 export const badge = new DsoBadge();

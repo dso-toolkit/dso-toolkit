@@ -14,11 +14,11 @@
   "es2017": "dist/esm/index.mjs",
   "main": "dist/index.cjs.js",
   "module": "dist/components/index.js",
-  "types": "dist/types/index.d.ts",
+  "types": "dist/components/index.d.ts",
   "unpkg": "dist/dso-toolkit/dso-toolkit.js",
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
+      "types": "./dist/components/index.d.ts",
       "import": "./dist/components/index.js",
       "require": "./dist/index.cjs.js"
     },

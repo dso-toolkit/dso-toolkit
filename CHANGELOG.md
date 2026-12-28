@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Fixed
+* Packages: Registerfuncties hebben geen types bij een import uit `dso-toolkit` ([#4185](https://github.com/dso-toolkit/dso-toolkit/issues/4185))
+
 ### Task
 * Storybook: Leesbare namen voor stories in de zijbalk ([#4183](https://github.com/dso-toolkit/dso-toolkit/issues/4183))
 
