@@ -19,6 +19,7 @@ import { IconAlias } from "../../icon/icon.interfaces";
 import { LabelStatus } from "../../label/label.interfaces";
 import { RenvooiValue } from "../../renvooi/renvooi.interfaces";
 import { SlideToggleActiveEvent } from "../../slide-toggle/slide-toggle.interfaces";
+import { getAccordionState } from "../accordion-state";
 import { AccordionInternalState } from "../accordion.interfaces";
 
 import {
@@ -274,8 +275,8 @@ export class AccordionSection implements ComponentInterface {
     return this.host.querySelector("dso-accordion") !== null;
   }
 
-  async componentWillLoad(): Promise<void> {
-    this.accordionState = await this.accordion?._getState();
+  componentWillLoad(): void {
+    this.accordionState = this.accordion ? getAccordionState(this.accordion) : undefined;
   }
 
   get isNeutral() {
