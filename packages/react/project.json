@@ -10,6 +10,21 @@
         "cwd": "packages/react"
       },
       "outputs": ["{projectRoot}/dist"]
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "tsc --project test/tsconfig.bundler.json",
+          "tsc --project test/tsconfig.nodenext.json",
+          "vitest run"
+        ],
+        "cwd": "packages/react"
+      },
+      "configurations": {
+        "ci": {}
+      }
     }
   }
 }

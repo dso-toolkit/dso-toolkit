@@ -17,6 +17,7 @@
     "dso-toolkit": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
+    "jsdom": "catalog:",
     "ng-packagr": "catalog:angular",
     "rimraf": "catalog:",
     "rxjs": "catalog:angular",

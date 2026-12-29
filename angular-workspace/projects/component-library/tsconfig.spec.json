@@ -1,9 +1,13 @@
 {
   "extends": "./tsconfig.lib.json",
   "compilerOptions": {
+    "rootDir": "../../..",
     "outDir": "../../out-tsc/spec",
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals"],
+    "paths": {
+      "@dso-toolkit/angular": ["../../dist/component-library"]
+    }
   },
   "exclude": [],
-  "include": ["src/**/*.spec.ts", "vitest-setup.ts", "vitest.config.mts"]
+  "include": ["src/**/*.spec.ts", "test/**/*.spec.ts", "vitest-setup.ts", "vitest.config.mts"]
 }

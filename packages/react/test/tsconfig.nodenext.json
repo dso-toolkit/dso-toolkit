@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    "paths": {
+      "@dso-toolkit/react": ["../dist/types/index.d.ts"]
+    }
+  },
+  "files": ["types.tsx"]
+}
