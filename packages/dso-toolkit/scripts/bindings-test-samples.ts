@@ -52,7 +52,9 @@ function createProps(tag: string, docsProps: DocsProp[]): Record<string, unknown
     if (value !== undefined) {
       props[prop.name] = value;
     } else if (prop.required) {
-      throw new Error(`Geef in ${import.meta.url} een voorbeeldwaarde voor de property "${prop.name}" van <${tag}>`);
+      throw new Error(
+        `Geef in packages/dso-toolkit/scripts/bindings-test-samples.ts een voorbeeldwaarde voor de property "${prop.name}" van <${tag}>`,
+      );
     }
   }
 
