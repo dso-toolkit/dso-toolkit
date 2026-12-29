@@ -10,6 +10,17 @@
         "cwd": "packages/react"
       },
       "outputs": ["{projectRoot}/dist"]
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": ["vitest run"],
+        "cwd": "packages/react"
+      },
+      "configurations": {
+        "ci": {}
+      }
     }
   }
 }

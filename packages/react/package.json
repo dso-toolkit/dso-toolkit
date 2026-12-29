@@ -20,10 +20,13 @@
     "dso-toolkit": "workspace:*",
     "@stencil/core": "catalog:",
     "@types/react": "catalog:",
+    "jsdom": "catalog:",
     "react": "catalog:",
+    "react-dom": "catalog:",
     "rimraf": "catalog:",
     "tslib": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "dso-toolkit": "107.0.0",

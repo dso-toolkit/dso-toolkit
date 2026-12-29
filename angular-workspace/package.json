@@ -17,12 +17,13 @@
     "dso-toolkit": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
+    "jsdom": "catalog:",
     "ng-packagr": "catalog:angular",
     "rimraf": "catalog:",
     "rxjs": "catalog:angular",
     "tslib": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:angular"
+    "vitest": "catalog:"
   },
   "nx": {
     "includedScripts": []
