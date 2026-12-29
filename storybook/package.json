@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "storybook dev --port 45000",
+    "build-www": "pnpm storybook:build",
     "storybook:build": "storybook build --output-dir ./www && tsx scripts/postbuild-transform.ts",
     "e2e": "start-server-and-test 'pnpm e2e:start' http-get://127.0.0.1:45000 'pnpm e2e:test'",
     "e2e:start": "http-server --silent --port 45000 www",
@@ -33,8 +34,5 @@
     "typescript": "catalog:",
     "uuid": "catalog:",
     "vite": "catalog:storybook"
-  },
-  "nx": {
-    "includedScripts": []
   }
 }

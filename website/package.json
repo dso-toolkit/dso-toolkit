@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "build-www": "docusaurus build --out-dir www",
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 43300 --host 0.0.0.0",
     "swizzle": "docusaurus swizzle",
@@ -47,8 +48,5 @@
   },
   "engines": {
     "node": ">=16.14"
-  },
-  "nx": {
-    "includedScripts": []
   }
 }

@@ -1,5 +1,4 @@
 *.hbs
-/.nx
 /pnpm-lock.yaml
 **/CHANGELOG.md
 /angular-workspace/.angular

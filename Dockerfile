@@ -88,14 +88,11 @@ RUN if [ -n "$DT_VERSION" ]; then \
       || { echo "The version in the package.json files is not $DT_VERSION"; exit 1; }; \
     fi
 
-RUN pnpm build
+# Runs the scripts `build`, `build-www` and `test` of all packages. In separate steps, pnpm would build the packages again in every step.
+RUN pnpm --recursive run "/^(build|build-www|test)$/"
 
 RUN pnpm exec tsc --noEmit --project tsconfig.json
 RUN pnpm exec tsc --noEmit --project storybook/tsconfig.json
 RUN pnpm package-check
-
-RUN pnpm test
-
-RUN pnpm build-www
 
 ENTRYPOINT ["/bin/bash", "-c"]

@@ -4,7 +4,6 @@ node_modules
 
 .eslintcache
 .stylelintcache
-/.nx
 .vs
 .idea
 .DS_Store

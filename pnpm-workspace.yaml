@@ -4,6 +4,14 @@ packages:
   - "storybook"
   - "website"
 
+tasks:
+  build:
+    dependsOn: ["^build"]
+  build-www:
+    dependsOn: ["^build"]
+  test:
+    dependsOn: ["build"]
+
 catalog:
   "@stencil/core": 4.45.6
   "@stencil/react-output-target": ^1.9.0
@@ -105,7 +113,6 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
-  nx: true
 
 patchedDependencies:
   # Remove when https://github.com/stenciljs/store/pull/761 is released.
