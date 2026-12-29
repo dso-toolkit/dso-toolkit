@@ -94,7 +94,7 @@ RUN pnpm exec tsc --noEmit --project tsconfig.json
 RUN pnpm exec tsc --noEmit --project storybook/tsconfig.json
 RUN pnpm package-check
 
-RUN pnpm exec nx test angular-workspace --configuration=ci
+RUN pnpm test
 
 RUN pnpm build-www
 
