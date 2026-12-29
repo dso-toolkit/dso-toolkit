@@ -13,8 +13,8 @@
       "project": ["src/**/*.{ts,tsx,sass,scss}", "{scripts,stencil}/*.{ts,mjs}"]
     },
     "angular-workspace": {
-      "entry": ["projects/component-library/src/public-api.ts"],
-      "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk"]
+      "entry": ["projects/component-library/src/public-api.ts", "projects/component-library/test/*.{ts,mts}"],
+      "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk", "@dso-toolkit/angular"]
     },
     "storybook": {
       "entry": [".storybook/middleware.js", "scripts/*.ts"],

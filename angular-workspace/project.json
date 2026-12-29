@@ -22,7 +22,7 @@
           "commands": ["ng test component-library --watch=false"]
         }
       },
-      "dependsOn": ["^build"]
+      "dependsOn": ["build"]
     }
   }
 }
