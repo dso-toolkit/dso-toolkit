@@ -15,7 +15,11 @@
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
-        "commands": ["vitest run"],
+        "commands": [
+          "tsc --project test/tsconfig.bundler.json",
+          "tsc --project test/tsconfig.nodenext.json",
+          "vitest run"
+        ],
         "cwd": "packages/react"
       },
       "configurations": {

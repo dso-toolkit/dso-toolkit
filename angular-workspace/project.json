@@ -14,12 +14,20 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "commands": ["ng test component-library"],
+        "commands": [
+          "ng test component-library",
+          "ngc --project projects/component-library/test/tsconfig.bundler.json",
+          "ngc --project projects/component-library/test/tsconfig.nodenext.json"
+        ],
         "cwd": "angular-workspace"
       },
       "configurations": {
         "ci": {
-          "commands": ["ng test component-library --watch=false"]
+          "commands": [
+            "ng test component-library --watch=false",
+            "ngc --project projects/component-library/test/tsconfig.bundler.json",
+            "ngc --project projects/component-library/test/tsconfig.nodenext.json"
+          ]
         }
       },
       "dependsOn": ["build"]

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "module": "NodeNext",
+    "moduleResolution": "nodenext",
+    // In een ES module vindt nodenext geen map, alleen een bestand.
+    "paths": {
+      "@dso-toolkit/react": ["../dist/types/index.d.ts"]
+    }
+  },
+  "files": ["types.tsx"]
+}
