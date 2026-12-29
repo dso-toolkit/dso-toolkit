@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 ### Fixed
 * Accordion: Onzichtbaar bij het laden vanaf de CDN ([#4187](https://github.com/dso-toolkit/dso-toolkit/issues/4187))
 * Packages: Registerfuncties hebben geen types bij een import uit `dso-toolkit` ([#4185](https://github.com/dso-toolkit/dso-toolkit/issues/4185))
+* Packages: `@dso-toolkit/react` is niet te bundelen met webpack ([#4192](https://github.com/dso-toolkit/dso-toolkit/issues/4192))
 
 ### Task
 * Storybook: Leesbare namen voor stories in de zijbalk ([#4183](https://github.com/dso-toolkit/dso-toolkit/issues/4183))
