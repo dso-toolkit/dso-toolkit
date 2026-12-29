@@ -23,7 +23,7 @@
     "rxjs": "catalog:angular",
     "tslib": "catalog:",
     "typescript": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:angular"
   },
   "nx": {
     "includedScripts": []

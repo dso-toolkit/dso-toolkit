@@ -46,6 +46,7 @@ catalogs:
     "@angular/platform-browser": ^21.2.25
     ng-packagr: "^21.2.7"
     rxjs: "~7.8.2"
+    vitest: ^4.1.12
 
   storybook:
     "@storybook/addon-a11y": 11.0.5
