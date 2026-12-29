@@ -9,7 +9,6 @@
     "module": "NodeNext",
     "moduleResolution": "nodenext",
     "experimentalDecorators": true,
-    // In een ES module vindt nodenext geen map, alleen een bestand.
     "paths": {
       "@dso-toolkit/angular": ["../../../dist/component-library/types/dso-toolkit-angular.d.ts"]
     }
