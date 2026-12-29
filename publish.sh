@@ -10,7 +10,7 @@ pnpm --filter @dso-toolkit/react publish --tag "$DT_DIST_TAG" --access public --
 # Because dist/ doesn't exist until after the build, it can't be added to pnpm-workspace.yaml
 # (pnpm reads that file during install, before any build has run).
 # So that's why we publish directly from the compiled dist/ folder here.
-# The build itself happens in the Dockerfile via `pnpm build` (nx run-many --target=build).
+# The build itself happens in the Dockerfile via `pnpm --recursive run`.
 #
 # `pnpm --filter` skips a version that is already published, but publishing a folder fails. So check it here, otherwise a
 # second run of a failed release cannot succeed.

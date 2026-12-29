@@ -3,7 +3,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "clear": "rimraf .angular"
+    "build": "pnpm clear && ng build component-library",
+    "clear": "rimraf .angular",
+    "test": "ng test component-library --watch=false && ngc --project projects/component-library/test/tsconfig.bundler.json && ngc --project projects/component-library/test/tsconfig.nodenext.json"
   },
   "dependencies": {
     "@angular-devkit/core": "catalog:angular",
@@ -24,9 +26,6 @@
     "tslib": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:angular"
-  },
-  "nx": {
-    "includedScripts": []
   },
   "devDependencies": {
     "@angular/compiler": "catalog:angular"

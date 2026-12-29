@@ -70,6 +70,7 @@
     "src/**/*.scss"
   ],
   "scripts": {
+    "build": "stencil build && tsx scripts/readme.ts",
     "clear": "rimraf dist loader",
     "watch": "pnpm clear && stencil build --prod --watch --serve --no-open"
   },
@@ -107,8 +108,5 @@
     "stencil-inline-svg": "^1.1.0",
     "tsx": "catalog:",
     "typescript": "catalog:"
-  },
-  "nx": {
-    "includedScripts": []
   }
 }

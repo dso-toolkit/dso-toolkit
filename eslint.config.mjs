@@ -26,7 +26,6 @@ const compat = new FlatCompat({
 export default [
   {
     ignores: [
-      ".nx",
       "angular-workspace/.angular",
       "angular-workspace/dist",
       "angular-workspace/projects/component-library/src/lib/stencil-generated",
