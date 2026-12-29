@@ -1,7 +1,6 @@
 {
   "include": ["dependencies", "devDependencies", "unlisted"],
   "ignoreDependencies": ["eslint"],
-  "ignoreWorkspaces": ["packages/react"],
   "workspaces": {
     ".": {
       "entry": ["{ci,scripts}/*.mts"],
@@ -11,6 +10,11 @@
     "packages/dso-toolkit": {
       "entry": ["src/index.ts", "scripts/*.{ts,mjs}"],
       "project": ["src/**/*.{ts,tsx,sass,scss}", "{scripts,stencil}/*.{ts,mjs}"]
+    },
+    "packages/react": {
+      "entry": ["test/types.tsx"],
+      "project": ["{src,test}/**/*.{ts,tsx}"],
+      "ignoreDependencies": ["@stencil/core", "@stencil/react-output-target", "dso-toolkit"]
     },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts", "projects/component-library/test/*.{ts,mts}"],
