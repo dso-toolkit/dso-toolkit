@@ -58,7 +58,7 @@ export class Selectable implements ComponentInterface {
   /**
    * Set to true of the current value is not valid.
    */
-  @Prop()
+  @Prop({ reflect: true })
   invalid?: boolean;
 
   /**
