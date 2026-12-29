@@ -60,6 +60,15 @@ Shopping Cart heeft een HTML/CSS component en een Web Component. De styling van 
 
 `pnpm package-check` pakt `dso-toolkit` in en controleert het zoals een afnemer het gebruikt: de bestanden, de importpaden uit `exports`, Sass en de types. De controle draait in de CI bij elke push. Lokaal is eerst `pnpm build` nodig.
 
+### Tests van de bindings
+
+`pnpm test` controleert of `@dso-toolkit/react` en `@dso-toolkit/angular` werken met de gebouwde bestanden in `dist/`. De tests draaien in de CI bij elke push.
+
+- De opstarttest rendert elk component uit `docs.json` en controleert het custom element, de properties en de events. Nieuwe componenten doen vanzelf mee. Hoe een component werkt, testen we in Storybook met Cypress.
+- De typetest compileert een klein voorbeeld met `moduleResolution` `bundler` en `nodenext`.
+
+Is een verplichte property een object of een array, zet dan een voorbeeldwaarde in `packages/dso-toolkit/scripts/bindings-test-samples.ts`.
+
 ### Component model
 
 Per component is er een model (TypeScript interface) waar de functionaliteit in code wordt vastgelegd. Dit model is het contract waar implementaties aan moeten voldoen. Dit is een implementatie- en Storybook agnostisch model.

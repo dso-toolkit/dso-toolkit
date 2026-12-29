@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * Storybook: Leesbare namen voor stories in de zijbalk ([#4183](https://github.com/dso-toolkit/dso-toolkit/issues/4183))
 * Build: publiceren van branch-release voorzien van dist-tag `ghi-ISSUE_ID` ([#2565](https://github.com/dso-toolkit/dso-toolkit/issues/2565))
 * CICD: Tussenreleases met de buildstraat ([#3613](https://github.com/dso-toolkit/dso-toolkit/issues/3613))
+* Bindings: Geautomatiseerd valideren dat de React en Angular bindings opstarten ([#3938](https://github.com/dso-toolkit/dso-toolkit/issues/3938))
 
 ## 👋 Release 107.0.0 - 2026-12-27
 

@@ -1,7 +1,6 @@
 {
   "include": ["dependencies", "devDependencies", "unlisted"],
   "ignoreDependencies": ["eslint"],
-  "ignoreWorkspaces": ["packages/react"],
   "workspaces": {
     ".": {
       "entry": ["{ci,scripts}/*.mts"],
@@ -12,9 +11,14 @@
       "entry": ["src/index.ts", "scripts/*.{ts,mjs}"],
       "project": ["src/**/*.{ts,tsx,sass,scss}", "{scripts,stencil}/*.{ts,mjs}"]
     },
+    "packages/react": {
+      "entry": ["test/types.tsx"],
+      "project": ["{src,test}/**/*.{ts,tsx}"],
+      "ignoreDependencies": ["@stencil/core", "@stencil/react-output-target", "dso-toolkit"]
+    },
     "angular-workspace": {
-      "entry": ["projects/component-library/src/public-api.ts"],
-      "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk"]
+      "entry": ["projects/component-library/src/public-api.ts", "projects/component-library/test/*.{ts,mts}"],
+      "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk", "@dso-toolkit/angular"]
     },
     "storybook": {
       "entry": [".storybook/middleware.js", "scripts/*.ts"],
