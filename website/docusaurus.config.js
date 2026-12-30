@@ -1,8 +1,6 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const { dirname, resolve } = require("path");
-
 const lightCodeTheme = require("prism-react-renderer").themes.github;
 const darkCodeTheme = require("prism-react-renderer").themes.dracula;
 
@@ -39,7 +37,6 @@ const config = {
     defaultLocale: "nl",
     locales: ["nl"],
   },
-  staticDirectories: [resolve(dirname(require.resolve("dso-toolkit/package.json")), "assets"), "static"],
   plugins: ["docusaurus-plugin-sass"],
   presets: [
     [

@@ -4,21 +4,45 @@ sidebar_position: 4
 
 # Voor developers
 
-🚧 Under construction 🚧
+De DSO Toolkit is het design system van het Omgevingsloket. Met de toolkit bouw je pagina's die eruitzien
+en werken zoals de rest van het loket, zonder dat je de styling en het gedrag zelf hoeft te maken.
 
-Als developer wil je voorkomen dat er dubbel werk uitgevoerd wordt. De toolkit geeft een css basis met alle _Do's and Dont's_ over het front-end ontwerp. Neem de documentatie pagina's over lay-out, kleur, en typography door.
+## Aan de slag
 
-Speciale aandacht is vereist voor de digitale toegankelijkheid, dit is een onderwerp met een grote invloed op de bouw van het beoogde platform.
+Installeer de toolkit (vanaf versie 107.0.0):
 
-Het DSO Toolkit ecosysteem levert een aantal NPM packages:
+```sh
+npm install dso-toolkit
+```
 
-- `dso-toolkit` - De basis package met styling (voor HTML/CSS componenten) en Web Components.
-- `@dso-toolkit/angular` - Angular bindings voor de Web Components uit `dso-toolkit`.
-- `@dso-toolkit/react` - React bindings voor de Web Components uit `dso-toolkit`.
+Laad de stylesheet en registreer de componenten die je gebruikt:
 
-## Links naar relevante pagina's:
+```ts
+import "dso-toolkit/dist/dso.css";
+import { defineCustomElementDsoAlert } from "dso-toolkit";
 
-- [README (English)](https://github.com/dso-toolkit/dso-toolkit/blob/master/README.md)
-- [Kleurgebruik](/fundament/kleuren)
-- [Lay-out](/fundament/layout)
-- [Meewerken aan de toolkit](https://github.com/dso-toolkit/dso-toolkit/blob/master/CONTRIBUTING.md)
+defineCustomElementDsoAlert();
+```
+
+Daarna werkt het component in je HTML:
+
+```html
+<dso-alert status="success">De toolkit werkt.</dso-alert>
+```
+
+Gebruik je Angular of React, dan zijn er bindings: `@dso-toolkit/angular` en `@dso-toolkit/react`.
+De uitleg daarover staat in de Storybook, onder "Voor developers".
+
+## Waar vind je wat?
+
+- **Storybook**: hier staat hoe je elk component gebruikt, en hoe je werkt met Angular en React. Kies bij [Alle versies](/all-versions) de versie die jouw applicatie gebruikt.
+- **CDN**: wil je de toolkit gebruiken zonder npm, lees dan welk adres je nodig hebt op [CDN](/voor-developers/cdn).
+- **Achtergrond**: waarom we Web Components het liefst stateless maken, lees je in
+  [Stateful vs. stateless](/voor-developers/stateful-vs-stateless).
+
+## Mis je iets?
+
+Mis je een component of vind je een bug, maak dan een
+[issue op GitHub](https://github.com/dso-toolkit/dso-toolkit/issues/new/choose). Wil je zelf iets bijdragen,
+lees dan [CONTRIBUTING](https://github.com/dso-toolkit/dso-toolkit/blob/master/CONTRIBUTING.md). Vragen stel je in
+[Slack](https://dso-toolkit.slack.com/).

@@ -1,0 +1,79 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Voorbeeldpagina's/Illustraties" />
+
+export const iconen = [
+  ["Schuur of aanbouw bouwen", "aanbouw_schuur_plaatsen.svg"],
+  ["Sloopwerkzaamheden", "slopen.svg"],
+  ["Dakkapel bouwen of veranderen", "dakkapel_plaatsen.svg"],
+  ["Raam of gevel veranderen", "raam_gevel_veranderen.svg"],
+  ["Boom kappen of snoeien", "boom_kappen.svg"],
+  ["Zonnepaneel plaatsen", "zonnepanelen_plaatsen.svg"],
+  ["Erfafscheiding plaatsen", "erfafscheiding_plaatsen.svg"],
+  ["Dakraam plaatsen", "dakraam_plaatsen.svg"],
+  ["Uitrit plaatsen", "uitrit_plaatsen.svg"],
+  ["Overige werkzaamheden", "overigen.svg"],
+  ["Bodem", "bodem.svg"],
+  ["Bouwwerken", "bouwwerken.svg"],
+  ["Cultureel erfgoed", "cultureel_erfgoed.svg"],
+  ["Infrastructuur", "infrastructuur.svg"],
+  ["Lucht", "lucht.svg"],
+  ["Landschappen", "landschappen.svg"],
+  ["Natuur", "natuur.svg"],
+  ["Water", "water.svg"],
+  ["Onderhoud", "onderhoud.svg"],
+  ["Technische storing", "technische_storing.svg"],
+  ["Browser", "browser.svg"],
+  ["Pen en papier", "pen_papier.svg"],
+];
+
+export const afbeeldingen = [["Foutmelding", "foutmelding.svg"]];
+
+export const Illustraties = ({ illustraties }) => (
+  <table>
+    <thead>
+      <tr>
+        <th>Omschrijving</th>
+        <th>Illustratie</th>
+        <th>SVG</th>
+      </tr>
+    </thead>
+    <tbody>
+      {illustraties.map(([omschrijving, bestand]) => (
+        <tr key={bestand}>
+          <td>{omschrijving}</td>
+          <td>
+            <img src={`graphics/${bestand}`} alt="" />
+          </td>
+          <td>
+            <a href={`graphics/${bestand}`} download>
+              {bestand}
+            </a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
+# Illustraties
+
+De illustraties zijn te downloaden uit de tabellen hieronder, of te importeren uit de NPM package: `dso-toolkit/assets/graphics/<bestand>`.
+
+## Illustratieve iconen
+
+- Pixelformaat: 80x80.
+- Format: Scalable Vector Graphics (SVG) 1.1 (Second Edition).
+- Kleurgebruik: wordt aangeleverd in 'Grasgroen' `#39870c` rgb(57, 135, 12).
+- Toepassing: op de homepage als aanvulling op veel gekozen werkzaamheden.
+
+<Illustraties illustraties={iconen} />
+
+## Illustratieve afbeeldingen
+
+- Pixelformaat: vrij.
+- Format: Scalable Vector Graphics (SVG) 1.1 (Second Edition).
+- Kleurgebruik: DSO Palet.
+- Toepassing: vrij.
+
+<Illustraties illustraties={afbeeldingen} />

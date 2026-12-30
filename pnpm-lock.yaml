@@ -774,9 +774,6 @@ importers:
       docusaurus-plugin-sass:
         specifier: ^0.2.7
         version: 0.2.7(@docusaurus/core@3.10.2(@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@5.9.3)(uglify-js@3.19.3))(sass-embedded@1.109.0)(sass@1.109.0)(webpack@5.105.2(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3))
-      dso-toolkit:
-        specifier: workspace:*
-        version: link:../packages/dso-toolkit
       prism-react-renderer:
         specifier: ^2.4.1
         version: 2.4.1(react@19.3.1)

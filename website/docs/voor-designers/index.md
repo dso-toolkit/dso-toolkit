@@ -3,14 +3,32 @@ label: Voor ontwerpers
 title: Documentatie voor ontwerpers
 ---
 
-Om te beginnen is er een Sketch library waar alle componenten staan die ook in de toolkit staan. Hoe deze componenten moeten worden toegepast is terug te vinden in de toolkit. Onzeker of het juiste component in de juiste context gebruikt wordt? Raadpleeg dan de toolkit. De templates zijn voorbeeld pagina's die al live staan op het Omgevingsloket. Dit kan helpen om meer over pagina structurering en indeling te leren van het Omgevingsloket.
+De DSO Toolkit is het design system van het Omgevingsloket. Met de toolkit ontwerp je pagina's die
+eruitzien en werken zoals de rest van het loket.
 
-Probeer te voorkomen dat er onderdelen gemaakt worden die al bestaan. Ontkom je er toch niet aan om een nieuw component te maken dat opgenomen zou moeten worden in de toolkit, bekijk dan de procespagina van de toolkit. Hier staat hoe je nieuwe componenten kunt toevoegen of updates op bestaande componenten kan doorvoeren.
+## Waar vind je wat?
 
-Als je nieuwe componenten wilt toe gaan voegen aan de toolkit, lees dan de sectie over Digitale toegankelijkheid door. Bekijk aan welke guidelines het nieuwe component moet voldoen.
+- **Fundament**: de uitgangspunten die voor elk ontwerp gelden, zoals de
+  [design principes](/fundament/design-principes), [kleuren](/fundament/kleuren) en de
+  [meldingenstrategie](/fundament/meldingenstrategie).
+- **Figma**: het ontwerp van de componenten en de iconen staat in de Figma-bibliotheek "DSO Toolkit".
+  Heb je geen toegang? Vraag ernaar in [Slack](https://dso-toolkit.slack.com/).
+- **Storybook**: hier zie je hoe een component werkt en wanneer je het gebruikt. Er staan ook
+  voorbeeldpagina's van het Omgevingsloket. Kies bij [Alle versies](/all-versions) de versie die jouw
+  team gebruikt.
 
-## Links naar relevante pagina's:
+## Mis je een component?
 
-- [Kleurgebruik](/fundament/kleuren)
-- [Lay-out](/fundament/layout)
-- [Meewerken aan de toolkit](https://github.com/dso-toolkit/dso-toolkit/blob/master/CONTRIBUTING.md)
+Kijk eerst of je het probleem kunt oplossen met een bestaand component of een variant daarvan. Lukt dat
+niet, maak dan een [issue op GitHub](https://github.com/dso-toolkit/dso-toolkit/issues/new/choose).
+Beschrijf wat de gebruiker nodig heeft, en verwijs naar je ontwerp in Figma.
+
+## Toegankelijkheid
+
+Het Omgevingsloket moet voldoen aan de
+[Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/TR/WCAG21/), niveau AA. Let in je
+ontwerp onder andere op:
+
+- voldoende contrast tussen tekst en achtergrond
+- informatie die je niet alleen met kleur overbrengt
+- een duidelijke focus, en bediening met het toetsenbord

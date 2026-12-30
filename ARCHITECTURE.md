@@ -23,7 +23,6 @@ flowchart BT
   react -- "peerDependency" --> dso-toolkit
   angular -- "peerDependency" --> dso-toolkit
   storybook -- "dependency" --> dso-toolkit
-  website -- "dependency" --> dso-toolkit
 ```
 
 ## Termen

@@ -2,26 +2,24 @@ import { AllVersions } from "../src/components/AllVersions";
 
 # Alle versies
 
-De DSO Toolkit wordt continu bijgewerkt met de laatste iteraties en nieuwste onderdelen. Bekijk de changelog voor de wijzigingen per release van de toolkit. We werken met [Semantic Versioning](https://semver.org/). Een duidelijke manier van het structureren van versienummers. Hierin maken we onderscheid in drie cijfers:
-
-`Breaking.Feature.Patch`
-
-- Breaking: Wanneer er een wijziging niet compatible is met de vorige release;
-- Feature: Wanneer er functionaliteit wordt toegevoegd;
-- Patch: Bugfixes en kleine toevoegingen;
-
-SemVer wordt alleen gehanteerd over het [koppelvlak](/voor-developers/api) van de DSO Toolkit.
-
-## Changelog
-
-[De `CHANGELOG.md` is beschikbaar in de GitHub repository.](https://github.com/dso-toolkit/dso-toolkit/blob/master/CHANGELOG.md)
-
-## Roadmap
-
-Zie op GitHub waar we de komende tijd aan werken in de [DSO Toolkit Milestones](https://github.com/dso-toolkit/dso-toolkit/milestones).
-
-## Alle releases
-
-Onderstaand overzicht toont alle releases van de DSO Toolkit. Branch releases zijn beschikbaar via de versie selector in de primaire navigatie.
+Elke versie van de DSO Toolkit heeft eigen documentatie. Kies hieronder de versie die je gebruikt.
 
 <AllVersions />
+
+## Wat betekent het versienummer?
+
+We gebruiken [Semantic Versioning](https://semver.org/lang/nl/). Aan het nummer zie je wat een update van je vraagt.
+Neem bijvoorbeeld versie `107.2.1`:
+
+- **107, breaking**: er verandert iets waardoor je je code misschien moet aanpassen. Wat je moet doen, staat in
+  de [blog](/blog).
+- **2, feature**: er is iets nieuws bij gekomen. Je bestaande code blijft werken.
+- **1, patch**: er is een bug opgelost. Je bestaande code blijft werken.
+
+Dit geldt alleen voor het koppelvlak van de toolkit: de onderdelen waar je als afnemer op mag bouwen. Welke dat
+zijn, staat per versie op de pagina API.
+
+## Wat is er veranderd, en wat komt er?
+
+- De [changelog](https://github.com/dso-toolkit/dso-toolkit/blob/master/CHANGELOG.md) noemt alle wijzigingen per release.
+- De [milestones](https://github.com/dso-toolkit/dso-toolkit/milestones) laten zien waar we de komende tijd aan werken.

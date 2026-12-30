@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * CICD: Tussenreleases met de buildstraat ([#3613](https://github.com/dso-toolkit/dso-toolkit/issues/3613))
 * Bindings: Geautomatiseerd valideren dat de React en Angular bindings opstarten ([#3938](https://github.com/dso-toolkit/dso-toolkit/issues/3938))
 * Platform: Nx verwijderen ([#4195](https://github.com/dso-toolkit/dso-toolkit/issues/4195))
+* Website: Herpositioneer Docusaurus als versieloos documentatieplatform ([#3934](https://github.com/dso-toolkit/dso-toolkit/issues/3934))
 
 ## 👋 Release 107.0.0 - 2026-12-27
 

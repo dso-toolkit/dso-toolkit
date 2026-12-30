@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Voor developers/HTML|CSS en SCSS" />
+
+# HTML/CSS en SCSS
+
+De HTML/CSS componenten en de SCSS variables zitten in de package `dso-toolkit`. Hoe je de package installeert of de stylesheet via de CDN laadt, staat op [Web Components](?path=/docs/voor-developers-web-components--docs).
+
+## HTML/CSS componenten
+
+Laad de stylesheet in je bundle:
+
+```ts
+import "dso-toolkit/dist/dso.css";
+```
+
+De markup van een HTML/CSS component maak je zelf. Volg daarbij de voorschriften op de pagina van het component.
+
+## SCSS variables
+
+De SCSS variables zijn beschikbaar via `pkg:dso-toolkit/variables/*`:
+
+```scss
+@use "pkg:dso-toolkit/variables/colors";
+
+span {
+  color: colors.$bosgroen;
+}
+```
+
+Voor `pkg:` heeft Sass de [`NodePackageImporter`](https://sass-lang.com/documentation/js-api/classes/nodepackageimporter/) nodig. Die zet je aan in de instellingen van Sass of van je bundler.
