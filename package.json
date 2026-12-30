@@ -13,7 +13,7 @@
     "e2e": "pnpm --filter dso-storybook e2e",
     "release": "tsx scripts/release.mts",
     "icons": "tsx scripts/icons.mts",
-    "clear-node-modules": "rimraf node_modules angular-workspace/node_modules angular-workspace/projects/component-library/node_modules packages/dso-toolkit/node_modules packages/react/node_modules storybook/node_modules",
+    "clear-node-modules": "rimraf node_modules angular-workspace/node_modules angular-workspace/projects/component-library/node_modules packages/dso-toolkit/node_modules packages/react/node_modules packages/storybook-version-switcher/node_modules storybook/node_modules",
     "website": "pnpm --filter website start",
     "start": "tsx scripts/start.mts",
     "test": "pnpm --recursive run test",

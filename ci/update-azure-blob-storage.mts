@@ -37,6 +37,8 @@ main(
 
 interface VersionsJson {
   versions: Version[];
+  /** The version switcher in Storybook links to this page. */
+  allVersions: { label: string; url: string };
 }
 
 interface Version {
@@ -145,6 +147,8 @@ async function main(
       },
       ...branches,
     ],
+    // Not a field per version: the version selector in existing releases ignores a version with an unknown field.
+    allVersions: { label: "Alle versies", url: "https://www.dso-toolkit.nl/all-versions" },
   };
 
   const versionsJson = JSON.stringify(versions, null, 2);

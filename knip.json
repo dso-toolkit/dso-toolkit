@@ -16,13 +16,18 @@
       "project": ["{src,test}/**/*.{ts,tsx}"],
       "ignoreDependencies": ["@stencil/core", "@stencil/react-output-target", "dso-toolkit"]
     },
+    "packages/storybook-version-switcher": {
+      "entry": ["src/manager.ts"],
+      "project": ["src/**/*.{ts,tsx}"]
+    },
     "angular-workspace": {
       "entry": ["projects/component-library/src/public-api.ts", "projects/component-library/test/*.{ts,mts}"],
       "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk", "@dso-toolkit/angular"]
     },
     "storybook": {
       "entry": [".storybook/middleware.js", "scripts/*.ts"],
-      "project": ["src/**/*.{ts,mdx}", "scripts/**/*.ts", "cypress/**/*.ts"]
+      "project": ["src/**/*.{ts,mdx}", "scripts/**/*.ts", "cypress/**/*.ts"],
+      "ignoreDependencies": ["@dso-toolkit/storybook-version-switcher"]
     },
     "website": {
       "entry": ["src/**/*.{ts,tsx}"],

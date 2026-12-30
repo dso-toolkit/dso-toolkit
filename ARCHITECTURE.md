@@ -11,6 +11,7 @@ De DSO Toolkit is een Design System en bestaat uit de volgende NPM packages:
 - `dso-toolkit` - HTML/CSS componenten, styling en Web Components, met Stencil als fundament.
 - `@dso-toolkit/react`
 - `@dso-toolkit/angular`
+- `@dso-toolkit/storybook-version-switcher` - Storybook-addon om van versie te wisselen, met een eigen versienummer.
 
 ```mermaid
 flowchart BT
@@ -18,11 +19,13 @@ flowchart BT
   react["<b>@dso-toolkit/react</b><br/>React bindings voor de Web Components"]
   angular["<b>@dso-toolkit/angular</b><br/>Angular bindings voor de Web Components"]
   storybook["<b>dso-storybook</b> (niet gepubliceerd)<br/>storybook.dso-toolkit.nl"]
+  version-switcher["<b>@dso-toolkit/storybook-version-switcher</b><br/>Storybook-addon om van versie te wisselen"]
   website["<b>website</b> (niet gepubliceerd)<br/>Docusaurus, www.dso-toolkit.nl"]
 
   react -- "peerDependency" --> dso-toolkit
   angular -- "peerDependency" --> dso-toolkit
   storybook -- "dependency" --> dso-toolkit
+  storybook -- "dependency" --> version-switcher
 ```
 
 ## Termen

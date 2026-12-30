@@ -52,6 +52,7 @@ COPY patches/ ./patches/
 COPY angular-workspace/package.json ./angular-workspace/package.json
 COPY packages/dso-toolkit/package.json ./packages/dso-toolkit/package.json
 COPY packages/react/package.json ./packages/react/package.json
+COPY packages/storybook-version-switcher/package.json ./packages/storybook-version-switcher/package.json
 COPY storybook/package.json ./storybook/package.json
 COPY website/package.json ./website/package.json
 
