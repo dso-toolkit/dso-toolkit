@@ -18,7 +18,7 @@ flowchart BT
   dso-toolkit["<b>dso-toolkit</b><br/>Basis package: SCSS, CSS, HTML/CSS componenten,<br/>Web Components, icons en assets"]
   react["<b>@dso-toolkit/react</b><br/>React bindings voor de Web Components"]
   angular["<b>@dso-toolkit/angular</b><br/>Angular bindings voor de Web Components"]
-  storybook["<b>dso-storybook</b> (niet gepubliceerd)<br/>storybook.dso-toolkit.nl"]
+  storybook["<b>dso-storybook</b> (niet gepubliceerd)<br/>www.dso-toolkit.nl/&lt;versie&gt;/"]
   version-switcher["<b>@dso-toolkit/storybook-version-switcher</b><br/>Storybook-addon om van versie te wisselen"]
   website["<b>website</b> (niet gepubliceerd)<br/>Docusaurus, www.dso-toolkit.nl"]
 

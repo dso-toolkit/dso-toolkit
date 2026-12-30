@@ -20,7 +20,7 @@ import { danger, fail } from "danger";
   const firstCommitMessage = parseFirstCommitMessage(firstCommitMessageLine);
   if (!firstCommitMessage) {
     fail(
-      `De eerste commit ('${firstCommitMessageLine}') volgt niet de vereiste formule. Lees de [Change management notatie](https://www.dso-toolkit.nl/master/voor-maintainers/change-management-notatie) voor voorbeelden van wat het moet zijn, en uitleg waarom.`,
+      `De eerste commit ('${firstCommitMessageLine}') volgt niet de vereiste formule. Lees de [Change management notatie](https://www.dso-toolkit.nl/voor-maintainers/change-management-notatie) voor voorbeelden van wat het moet zijn, en uitleg waarom.`,
     );
 
     return;
@@ -32,7 +32,7 @@ import { danger, fail } from "danger";
   const hasChangelog = danger.git.modified_files.includes("CHANGELOG.md");
   if (!hasChangelog) {
     fail(
-      `Het lijkt erop dat je geen aantekening hebt toegevoegd aan het CHANGELOG. Lees de [Change management notatie](https://www.dso-toolkit.nl/master/voor-maintainers/change-management-notatie) om te lezen wat dit inhoudt en hoe je dit op de juiste manier doet.`,
+      `Het lijkt erop dat je geen aantekening hebt toegevoegd aan het CHANGELOG. Lees de [Change management notatie](https://www.dso-toolkit.nl/voor-maintainers/change-management-notatie) om te lezen wat dit inhoudt en hoe je dit op de juiste manier doet.`,
     );
   }
 
@@ -81,7 +81,7 @@ import { danger, fail } from "danger";
       const changelogEntry = parseChangelogEntry(diff.after, firstCommitMessage.issueId);
       if (!changelogEntry) {
         fail(
-          `De CHANGELOG-aantekening volgt niet de juiste formule. Een CHANGELOG-aantekening moet de volgende formule volgen: "scope: samenvatting ([#issue](https://github.com/dso-toolkit/dso-toolkit/issues/issue))". Bijvoorbeeld: \`* Packages: Dependency updates ([#9999](https://github.com/dso-toolkit/dso-toolkit/issues/9999))\`. Raadpleeg voor meer informatie en probleemoplossing de documentatie: [Change management notatie](https://www.dso-toolkit.nl/master/voor-maintainers/change-management-notatie).`,
+          `De CHANGELOG-aantekening volgt niet de juiste formule. Een CHANGELOG-aantekening moet de volgende formule volgen: "scope: samenvatting ([#issue](https://github.com/dso-toolkit/dso-toolkit/issues/issue))". Bijvoorbeeld: \`* Packages: Dependency updates ([#9999](https://github.com/dso-toolkit/dso-toolkit/issues/9999))\`. Raadpleeg voor meer informatie en probleemoplossing de documentatie: [Change management notatie](https://www.dso-toolkit.nl/voor-maintainers/change-management-notatie).`,
         );
       } else {
         if (firstCommitMessage?.issueId !== changelogEntry.linkIssueId) {
@@ -98,7 +98,7 @@ import { danger, fail } from "danger";
 
         if (firstCommitMessage?.scope !== changelogEntry.scope) {
           fail(
-            `Het scopegedeelte van je eerste commit-bericht ('${firstCommitMessage.scope}') verschilt van de scope in het CHANGELOG ('${changelogEntry.scope}'). Het toevoegen van het juiste scopegedeelte maakt het gemakkelijker om later in het CHANGELOG te zien welke wijzigingen er zijn aangebracht aan een specifiek aspect van de codebase. Voor meer informatie, raadpleeg de [Change management-notatie](https://www.dso-toolkit.nl/master/voor-maintainers/change-management-notatie).`,
+            `Het scopegedeelte van je eerste commit-bericht ('${firstCommitMessage.scope}') verschilt van de scope in het CHANGELOG ('${changelogEntry.scope}'). Het toevoegen van het juiste scopegedeelte maakt het gemakkelijker om later in het CHANGELOG te zien welke wijzigingen er zijn aangebracht aan een specifiek aspect van de codebase. Voor meer informatie, raadpleeg de [Change management-notatie](https://www.dso-toolkit.nl/voor-maintainers/change-management-notatie).`,
           );
         }
 

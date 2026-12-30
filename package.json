@@ -24,7 +24,6 @@
     "@azure/storage-file-datalake": "^12.31.0",
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^9.39.5",
-    "@lit-labs/ssr": "^4.1.0",
     "@octokit/rest": "^22.0.1",
     "@stencil/eslint-plugin": "^1.4.2",
     "@types/minimist": "^1.2.5",

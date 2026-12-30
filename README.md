@@ -32,7 +32,7 @@ The toolkit and component library are distributed to dso-toolkit.nl. Use the tab
 | master      | stable     | `https://cdn.dso-toolkit.nl/master/`  |
 | _tags only_ | _releases_ | `https://cdn.dso-toolkit.nl/VERSION/` |
 
-The same goes for the component library:
+The same goes for the documentation of the components, in Storybook:
 
 | branch      | channel    | url                                   |
 | ----------- | ---------- | ------------------------------------- |

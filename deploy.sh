@@ -9,7 +9,7 @@ SAS_TOKEN=$(az storage container generate-sas --name "$DT_AZURE_STORAGE_CONTAINE
 # https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#masking-a-value-in-a-log
 echo "::add-mask::$SAS_TOKEN"
 
-azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./storybook/www/ "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/storybook.dso-toolkit.nl/www/${DT_DEPLOY_PATH}/?${SAS_TOKEN}"
+azcopy sync --from-to=LocalBlob --delete-destination=true --mirror-mode=true ./storybook/www/ "https://${DT_AZURE_STORAGE_HOST}/${DT_AZURE_STORAGE_CONTAINER}/dso-toolkit.nl/www/${DT_DEPLOY_PATH}/?${SAS_TOKEN}"
 
 # Publish exactly the contents of the npm package to the CDN, not the whole package folder.
 # `tar -m` sets the current time on the files: `pnpm pack` uses a fixed date, which makes `azcopy sync` skip changed files.

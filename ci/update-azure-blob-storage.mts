@@ -2,15 +2,12 @@
  * This file:
  * 1. Removes all branch deploys whose git branch is deleted.
  * 2. Updates dso-toolkit.nl/versions.json with all the deployed releases (tags and branches) in the Azure Blob Storage container.
- * 3. Updates dso-toolkit.nl/index.html with the latest version.
  */
 
 import { DataLakeServiceClient, StorageSharedKeyCredential } from "@azure/storage-file-datalake";
-import { html, render } from "@lit-labs/ssr";
-import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
 import { Octokit } from "@octokit/rest";
 import minimist from "minimist";
-import { rsort, sort, valid } from "semver";
+import { sort, valid } from "semver";
 
 import { normalizeBranchName } from "./lib/branch-name.mts";
 
@@ -92,6 +89,7 @@ async function main(
     // is ever deployed here again.
     { path: "cdn.dso-toolkit.nl/www/@dso-toolkit/core" },
     { path: "dso-toolkit.nl/www", main: true },
+    // Storybook moved to dso-toolkit.nl/www (#3934); a branch or tag from before that change still deploys here.
     { path: "storybook.dso-toolkit.nl/www" },
   ];
 
@@ -161,17 +159,6 @@ async function main(
   await client.getFileClient(`${versionPrefix}/versions.json`).upload(Buffer.from(versionsJson));
 
   console.info("Done updating versions");
-
-  console.info("Updating index.html");
-
-  const latestVersion = rsort(tags)[0];
-  const indexHtmlContent = indexHtml(latestVersion);
-
-  const document = collectResultSync(render(indexHtmlContent));
-
-  await client.getFileClient(`${versionPrefix}/index.html`).upload(Buffer.from(document));
-
-  console.info("Done updating index.html");
 }
 
 async function getGithubBranches(githubToken: string) {
@@ -184,15 +171,4 @@ async function getGithubBranches(githubToken: string) {
   });
 
   return results.map((branch) => branch.name).filter((name) => name.startsWith("#"));
-}
-
-function indexHtml(version: string) {
-  return html`<!doctype html>
-    <html>
-      <head>
-        <title>dso-toolkit.nl</title>
-        <meta http-equiv="refresh" content="0; url=/${version}/" />
-      </head>
-      <body></body>
-    </html>`;
 }
