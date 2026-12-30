@@ -128,7 +128,7 @@ Zie ook https://update.angular.io/
 
 Als de peer dependency range in `angular-workspace/projects/component-library/package.json` wordt aangepast zodat een Angular-versie wegvalt, is dit een **breaking change**.
 
-- Voeg twee regels toe aan de blogpost van de bijbehorende release:
+- Voeg twee regels toe aan de blogpost van de volgende release (`website/blog/next.mdx`):
   - _"Daarnaast is in deze release de ondersteuning voor Angular X komen te vervallen."_
   - _"Vanaf deze release ondersteunt DSO Toolkit Angular versies X, Y en Z."_
 

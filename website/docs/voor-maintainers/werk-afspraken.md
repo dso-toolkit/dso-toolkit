@@ -160,7 +160,23 @@ We nesten media queries altijd in de selector waarop ze van toepassing zijn en g
 
 Elk Core Web component heeft een dedicated Cypress test file in `storybook/cypress/e2e`. De test file bevat minimaal een visuele test (`matchImageSnapshot`) en een toegankelijkheidstest (`dsoCheckA11y`).
 
-## Deprecated/removed blog migratiepad
+## Blogposts
+
+De blogpost van de volgende release staat in `website/blog/next.mdx`. Voeg in je PR toe wat afnemers over je
+wijziging moeten weten, net als bij `## Next` in de `CHANGELOG.md`.
+
+- Zet je naam bij `authors`.
+- Laat `draft: true` staan. De post staat dan nog niet online, maar je ziet hem wel als je de website lokaal draait.
+- Vul geen versie, datum of emoji in. Dat doet `pnpm release`, en dat hernoemt ook het bestand.
+- Link niet naar `next.mdx`. De post staat nog niet online, dus de build faalt daarop.
+- Link naar een oudere post met het webadres, en niet met de bestandsnaam. Het bestand verhuist bij de release
+  naar de map van het jaar, en dan klopt een bestandsnaam niet meer.
+
+  ❌ `[v100.2.0](./2026/08-24-dso-toolkit-100.2.0.mdx)`
+
+  ✅ `[v100.2.0](/blog/2026/08/24/dso-toolkit-100.2.0)`
+
+### Migratiepad bij deprecated en removed
 
 In de blogpost van de deprecation én in de blogpost van de removed van één van de twee implementaties (HTML/CSS of Core) van dubbel geïmplementeerde componenten tonen we altijd het volledige migratiepad. Dit betekent dat binnen één HTML markup codeblock de deprecated/removed code én de voorgeschreven code worden getoond. Boven de deprecated/removed code staat binnen het codeblock een ❌ en boven de voorgeschreven code een ✅.
 
