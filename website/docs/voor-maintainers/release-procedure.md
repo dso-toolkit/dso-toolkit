@@ -35,7 +35,7 @@ Dit is de release procedure:
    Bouw daarna de website met `pnpm --filter website build-www`. Een kapotte link in de post valt nu pas op, want de
    build slaat een post met `draft: true` over.
 5. De gewijzigde bestanden (3x `package.json`, `CHANGELOG.md` en eventueel de blogpost en `next.mdx`) moeten gecommit worden op de `master`-branch met de volgende commit-message: `😍 Release 67.0.0`.
-   Vervolgens pushen we deze release-commit naar origin. Dit triggert een build van de `master`-branch.
+   Vervolgens pushen we deze release-commit naar origin. Dit triggert een build van de `master`-branch. Heeft de release een blogpost, dan staat die na een paar minuten online.
 6. Wanneer de build van de `master`-branch gereed is, voorzien we de release-commit van de tag `v67.0.0`. Dit
    triggert de release-build, die resulteert in het publiceren van versie `67.0.0` van de 3 npm-packages:
    `dso-toolkit`, `@dso-toolkit/angular` en `@dso-toolkit/react`.
@@ -43,7 +43,7 @@ Dit is de release procedure:
    #general van DSO Toolkit, #dso-obo-release van Kadaster-IT en #release_toolkit van DSO-LV. Dit is een voorbeeld
    van de aankondiging:
 
-   > 😍 Zojuist is DSO Toolkit 67.0.0 uitgekomen. Bekijk de [CHANGELOG](https://github.com/dso-toolkit/dso-toolkit/blob/master/CHANGELOG.md#-release-6700---2024-11-14) en de [blogpost](https://www.dso-toolkit.nl/67.0.0/blog).
+   > 😍 Zojuist is DSO Toolkit 67.0.0 uitgekomen. Bekijk de [CHANGELOG](https://github.com/dso-toolkit/dso-toolkit/blob/master/CHANGELOG.md#-release-6700---2024-11-14) en de [blogpost](https://www.dso-toolkit.nl/blog/2024/11/14/dso-toolkit-67.0.0).
 
    De verwijzing in het bericht naar de blogpost is optioneel.
 
@@ -104,8 +104,8 @@ zo'n tussenrelease daarom lokaal, met je eigen npm-account.
 ## Een branch release uitbrengen
 
 Een branch release gebruiken we als we een afnemer een sneak preview willen geven of als we willen verifiëren of een
-wijziging in een component veilig gereleased kan worden. Een branch release komt alleen op npm. De website en Storybook
-van de branch staan er al, want die worden bij elke push op de branch bijgewerkt.
+wijziging in een component veilig gereleased kan worden. Een branch release komt alleen op npm. De Storybook van
+de branch staat er al, want die wordt bij elke push op de branch bijgewerkt.
 
 Een branch release krijgt geen tag in Git en geen release in GitHub. Die zijn er alleen voor officiële releases.
 
@@ -133,7 +133,7 @@ De packages krijgen de naam van de branch als dist-tag. Een afnemer installeert 
 Een afnemer moet de versie exact vastzetten, daarom `--save-exact`. Zonder die optie komt `^67.0.0-ghi-2345.12` in de
 `package.json`. Dan kan npm bij een update `67.0.0` kiezen, zonder de wijziging uit de branch.
 
-De website van de branch gebruikt dezelfde naam: `https://www.dso-toolkit.nl/ghi-2345-korte-omschrijving/`. In beide wordt
+De Storybook van de branch gebruikt dezelfde naam: `https://www.dso-toolkit.nl/ghi-2345-korte-omschrijving/`. In beide wordt
 `#` vervangen door `ghi-`, worden hoofdletters kleine letters, en wordt elk ander teken dan een letter of cijfer een `-`.
 Een lange naam wordt afgekapt op 100 tekens.
 

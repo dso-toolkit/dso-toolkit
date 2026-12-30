@@ -4,32 +4,12 @@
 const lightCodeTheme = require("prism-react-renderer").themes.github;
 const darkCodeTheme = require("prism-react-renderer").themes.dracula;
 
-function getDeployPath() {
-  if (process.env.DT_DEPLOY_PATH) {
-    console.warn(`Using DT_DEPLOY_PATH "${process.env.DT_DEPLOY_PATH}".`);
-
-    return process.env.DT_DEPLOY_PATH;
-  }
-
-  return undefined;
-}
-
-const DEPLOY_PATH = getDeployPath();
-
-function getBaseUrl() {
-  if (!DEPLOY_PATH) {
-    return "/";
-  }
-
-  return DEPLOY_PATH ? `/${DEPLOY_PATH}/` : undefined;
-}
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "DSO Toolkit",
   tagline: "Design System",
   url: "https://www.dso-toolkit.nl",
-  baseUrl: getBaseUrl() ?? "/",
+  baseUrl: "/",
   onBrokenLinks: "throw",
   onBrokenMarkdownLinks: "throw",
   favicon: "favicon.ico",
@@ -72,28 +52,24 @@ const config = {
         logo: {
           alt: "",
           src: "img/logo.png",
-          href: `${DEPLOY_PATH ? "/" + DEPLOY_PATH : ""}/intro`,
+          href: "/",
         },
         items: [
           {
-            type: "doc",
-            docId: "intro",
-            position: "left",
+            to: "/",
             label: "Documentatie",
+            position: "left",
+            activeBaseRegex: "^/(?!blog|all-versions)",
           },
           { to: "/blog", label: "Blog", position: "left" },
+          { to: "/all-versions", label: "Alle versies", position: "left" },
           {
-            href: `https://storybook.dso-toolkit.nl/${DEPLOY_PATH ?? "master"}`,
-            label: "Storybook",
-            position: "left",
+            type: "custom-latestStorybook",
+            position: "right",
           },
           {
             href: "https://github.com/dso-toolkit/dso-toolkit",
             label: "GitHub",
-            position: "right",
-          },
-          {
-            type: "custom-dsoVersionSelector",
             position: "right",
           },
         ],

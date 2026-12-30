@@ -23,4 +23,4 @@ gebruiker nodig heeft. Wat we de komende tijd oppakken, staat in de
 
 Het Omgevingsloket moet toegankelijk zijn voor iedereen. De toolkit helpt daarbij, maar een pagina met onze
 componenten is niet vanzelf toegankelijk. Maak het daarom een vast onderdeel van het werk van je hele team.
-Meer hierover staat in de [introductie](/intro#digitale-toegankelijkheid).
+Meer hierover staat in de [introductie](../intro.mdx#digitale-toegankelijkheid).
