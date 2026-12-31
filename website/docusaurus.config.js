@@ -12,7 +12,8 @@ const config = {
   baseUrl: "/",
   onBrokenLinks: "throw",
   onBrokenMarkdownLinks: "throw",
-  favicon: "favicon.ico",
+  // The load balancer of www.dso-toolkit.nl has its own /favicon.ico.
+  favicon: "img/favicon.ico",
   i18n: {
     defaultLocale: "nl",
     locales: ["nl"],
