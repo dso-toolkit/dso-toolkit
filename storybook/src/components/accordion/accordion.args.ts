@@ -64,7 +64,7 @@ export const accordionArgs: Pick<
 
 export const accordionArgTypes: ArgTypes<AccordionArgs> = {
   variant: {
-    options: [undefined, "default", "compact", "conclusion", "neutral", "compact-black"],
+    options: [undefined, "default", "compact", "conclusion", "neutral", "compact-black", "segmentation"],
     control: {
       type: "select",
     },
