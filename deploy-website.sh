@@ -1,7 +1,7 @@
 set -euo pipefail
 
 # Without index.html, `azcopy sync` empties the website.
-test -f ./website/www/index.html
+ls ./website/www/index.html
 
 SAS_TOKEN=$(az storage container generate-sas --name "$DT_AZURE_STORAGE_CONTAINER" --permissions acdlrw --expiry "$(date --utc --date '+1 hour' +"%Y-%m-%dT%H:%M:%SZ")" --account-name "$DT_AZURE_STORAGE_ACCOUNT_NAME" --account-key "$DT_AZURE_STORAGE_ACCOUNT_KEY" | jq -r)
 
