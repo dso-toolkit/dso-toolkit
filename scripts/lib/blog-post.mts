@@ -26,7 +26,7 @@ export function hasBlogPost(nextBlogPost: string, template: string) {
 export function publishBlogPost(nextBlogPost: string, { version, emoji, date }: Release) {
   return [
     { pattern: /^date: .*$/m, replacement: `date: ${date}` },
-    { pattern: /^draft: true.*\r?\n/m, replacement: "" },
+    { pattern: /^draft: true\r?\n/m, replacement: "" },
     { pattern: /^# DSO Toolkit v0\.0\.0$/m, replacement: `# DSO Toolkit v${version} ${emoji}` },
   ].reduce((content, { pattern, replacement }) => {
     if (!pattern.test(content)) {

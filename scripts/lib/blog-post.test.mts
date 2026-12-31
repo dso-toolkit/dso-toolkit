@@ -9,7 +9,7 @@ const release = { version: "67.0.0", emoji: "😍", date: "2024-11-14" };
 const nextBlogPost = `---
 authors: [maintainer]
 date: 2099-01-01
-draft: true # Comment
+draft: true
 ---
 
 # DSO Toolkit v0.0.0
@@ -57,7 +57,7 @@ describe("publishBlogPost", () => {
   });
 
   it("rejects a blog post without a line to fill in", () => {
-    for (const line of ["date: 2099-01-01\n", "draft: true # Comment\n", "# DSO Toolkit v0.0.0\n"]) {
+    for (const line of ["date: 2099-01-01\n", "draft: true\n", "# DSO Toolkit v0.0.0\n"]) {
       assert.throws(() => publishBlogPost(nextBlogPost.replace(line, ""), release), /has no line that matches/);
     }
   });
