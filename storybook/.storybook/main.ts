@@ -14,6 +14,7 @@ const config: StorybookConfig = {
   stories: [
     "../src/components/**/*.stories.ts",
     "../src/components/**/*.mdx",
+    "../src/developers/**/*.mdx",
     "../src/example-pages/**/*.stories.ts",
     "../src/example-pages/**/*.mdx",
   ],
