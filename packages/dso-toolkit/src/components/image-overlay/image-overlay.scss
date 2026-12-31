@@ -32,8 +32,8 @@
 .open {
   opacity: 0;
   position: absolute;
-  inset-inline-end: units.$u2;
-  inset-block-start: units.$u2;
+  inset-inline-end: units.$u4;
+  inset-block-start: units.$u4;
 }
 
 .wrapper {
@@ -50,7 +50,7 @@
     display: grid;
     filter: drop-shadow(4px 0 4px rgba(0, 0, 0, 0.25));
     // Prevent the shadow blur from showing as a line on the left edge
-    clip-path: inset(-#{units.$u1} -#{units.$u2} -#{units.$u1} 0);
+    clip-path: inset(-#{units.$u2} -#{units.$u4} -#{units.$u2} 0);
   }
 
   .title {
@@ -59,7 +59,7 @@
     font-size: image-overlay-variables.$title-font-size;
     font-weight: 600;
     line-height: image-overlay-variables.$title-line-height;
-    padding: units.$u1;
+    padding: units.$u2;
   }
 
   .content {
@@ -69,8 +69,8 @@
       "image"
       "caption";
     background-color: colors.$wit;
-    padding-block: units.$u1 * 0.5;
-    padding-inline: units.$u1 * 0.5;
+    padding-block: units.$u1;
+    padding-inline: units.$u1;
   }
 
   img {
@@ -88,29 +88,29 @@
     font-size: image-overlay-variables.$caption-font-size;
     font-style: italic;
     line-height: image-overlay-variables.$caption-line-height;
-    padding-block-start: units.$u1 * 1.25;
-    padding-block-end: units.$u1 * 0.5;
-    padding-inline: units.$u1 * 0.5;
+    padding-block-start: units.$u2;
+    padding-block-end: units.$u1;
+    padding-inline: units.$u1;
   }
 }
 
 .close {
   grid-area: image;
   position: absolute;
-  inset-block-start: units.$u2;
-  inset-inline-end: units.$u2;
+  inset-block-start: units.$u4;
+  inset-inline-end: units.$u4;
 }
 
 ins.editaction-add {
   display: inline-block;
-  margin-block-end: units.$u1;
-  padding: units.$u1;
+  margin-block-end: units.$u2;
+  padding: units.$u2;
   @include insert.element();
   @include insert.root();
 
   .wrapper {
     outline: none;
-    padding: units.$u1;
+    padding: units.$u2;
     @include insert.root();
 
     .editaction-label {
@@ -119,19 +119,19 @@ ins.editaction-add {
   }
 
   .open {
-    inset-block-start: units.$u6;
+    inset-block-start: units.$u12;
   }
 }
 
 del.editaction-remove {
   display: inline-block;
-  margin-block-end: units.$u1;
-  padding: units.$u1;
+  margin-block-end: units.$u2;
+  padding: units.$u2;
   @include delete.root();
 
   .wrapper {
     outline: none;
-    padding: units.$u1;
+    padding: units.$u2;
     @include delete.root();
 
     .title {
@@ -144,11 +144,11 @@ del.editaction-remove {
   }
 
   .open {
-    inset-block-start: units.$u6;
+    inset-block-start: units.$u12;
   }
 }
 
 .editaction-label {
   font-style: italic;
-  margin-block-end: units.$u1;
+  margin-block-end: units.$u2;
 }

@@ -20,7 +20,7 @@
 @mixin root($max-width: null, $action-padding-block-end: units.$padding-base-block) {
   .dso-navbar {
     @include declarations-below-screen($max-width) {
-      min-block-size: units.$u4;
+      min-block-size: units.$u8;
 
       .dso-navbar-header {
         float: inline-start;
@@ -33,8 +33,8 @@
         padding-inline: 0;
 
         dso-icon {
-          margin-inline-start: units.$u1;
-          margin-inline-end: units.$u1;
+          margin-inline-start: units.$u2;
+          margin-inline-end: units.$u2;
         }
 
         @media screen and (min-width: media-query-breakpoints.$screen-md-min) {
@@ -56,7 +56,7 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: end;
-        column-gap: units.$u1;
+        column-gap: units.$u2;
 
         > .dso-nav {
           inline-size: auto;
@@ -67,9 +67,9 @@
         > .dso-navbar-extension-action {
           display: flex;
           align-items: center;
-          gap: units.$u1;
+          gap: units.$u2;
           padding-block-end: $action-padding-block-end;
-          padding-inline-end: units.$u1 * 0.5;
+          padding-inline-end: units.$u1;
           grid-column: 2;
           grid-row: 1;
         }
@@ -122,9 +122,9 @@
 
             font-size: 1.25em;
             line-height: 1;
-            margin-block-start: units.$u1;
-            padding-block: units.$u1 #{units.$u1 - 1px};
-            padding-inline: units.$u2;
+            margin-block-start: units.$u2;
+            padding-block: units.$u2 #{units.$u2 - 1px};
+            padding-inline: units.$u4;
           }
         }
       }
@@ -138,9 +138,9 @@
             @include link.reverse();
 
             font-size: typography.$font-size-base;
-            margin-block-start: (units.$u1 * 0.5);
-            padding-block: (units.$u1 * 0.5) #{units.$u1 * 0.5 - 1px};
-            padding-inline: units.$u1;
+            margin-block-start: (units.$u1);
+            padding-block: (units.$u1) #{units.$u1 - 1px};
+            padding-inline: units.$u2;
           }
         }
       }

@@ -11,14 +11,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: units.$u1;
-  margin-block: units.$u1;
+  gap: units.$u2;
+  margin-block: units.$u2;
 
   ::slotted(h3) {
     flex: 1 1 auto;
     min-inline-size: 0;
     margin-block: 0 !important;
-    padding-block: units.$u1 * 0.5 !important;
+    padding-block: units.$u1 !important;
   }
 
   dso-icon-button {

@@ -5,7 +5,7 @@
 @use "step-counter.variables" as step-counter-variables;
 
 @mixin has-step-counter() {
-  padding-block-start: units.$ru5;
+  padding-block-start: units.$ru10;
   position: relative;
 }
 
@@ -18,7 +18,7 @@
 }
 
 @mixin _step-counter-shape-styling(
-  $inset-inline-start: units.$u2,
+  $inset-inline-start: units.$u4,
   $inset-block-start: step-counter-variables.$icon-size * -1,
   $block-size: step-counter-variables.$size,
   $inline-size: step-counter-variables.$size,
@@ -36,7 +36,7 @@
 }
 
 @mixin step-counter-styling(
-  $inset-inline-start: units.$u2,
+  $inset-inline-start: units.$u4,
   $inset-block-start: step-counter-variables.$icon-size * -1,
   $block-size: step-counter-variables.$size,
   $inline-size: step-counter-variables.$size,
@@ -67,5 +67,5 @@
 }
 
 @mixin icon() {
-  margin-block-start: units.$ru1 * 0.5;
+  margin-block-start: units.$ru1;
 }

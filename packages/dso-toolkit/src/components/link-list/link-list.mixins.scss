@@ -6,10 +6,10 @@
 @mixin root() {
   @include list.unstyled();
 
-  margin-block-end: var(--_dso-link-list-margin-block-end, units.$u2);
+  margin-block-end: var(--_dso-link-list-margin-block-end, units.$u4);
 
   li {
-    margin-block-end: units.$u2;
+    margin-block-end: units.$u4;
 
     &:last-child {
       margin-block-end: 0;

@@ -87,7 +87,7 @@
 
       background-color: transparent;
 
-      padding-inline: units.$u2;
+      padding-inline: units.$u4;
       padding-block: 6px;
 
       border: 2px solid transparent;
@@ -98,7 +98,7 @@
       color: colors.$grasgroen;
 
       dso-icon {
-        margin-inline-end: units.$u1;
+        margin-inline-end: units.$u2;
       }
 
       &:hover,
@@ -131,7 +131,7 @@
 
           grid-template-rows: 1fr;
 
-          margin-block-end: units.$u1;
+          margin-block-end: units.$u2;
 
           .dso-navbar-extension-content {
             border: 2px solid colors.$grijs-20;
@@ -143,8 +143,8 @@
     .dso-navbar-extension-content {
       overflow: hidden;
 
-      padding-inline: units.$u2;
-      padding-block: units.$u1;
+      padding-inline: units.$u4;
+      padding-block: units.$u2;
 
       background-color: colors.$grijs-5;
 

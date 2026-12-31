@@ -17,7 +17,7 @@
   @include utilities.sr-only();
 }
 
-$block-size: units.$ru5;
+$block-size: units.$ru10;
 $focus-border-width: 1px;
 
 .dso-mark-bar {
@@ -61,7 +61,7 @@ $focus-border-width: 1px;
 
       &:not(:placeholder-shown) + label {
         inline-size: $block-size;
-        padding-inline-end: units.$u1;
+        padding-inline-end: units.$u2;
 
         .label-text {
           @include utilities.sr-only();
@@ -70,12 +70,12 @@ $focus-border-width: 1px;
     }
 
     label {
-      inset-block-end: units.$u1;
+      inset-block-end: units.$u2;
       block-size: $block-size;
       inset-inline-start: 0;
-      inset-inline-end: units.$u5;
-      padding-block: units.$u1;
-      padding-inline-start: units.$u1;
+      inset-inline-end: units.$u10;
+      padding-block: units.$u2;
+      padding-inline-start: units.$u2;
       cursor: text;
       position: absolute;
       inset-block-start: 0;
@@ -95,15 +95,15 @@ $focus-border-width: 1px;
       }
 
       .label-text {
-        margin-inline-start: units.$u1;
+        margin-inline-start: units.$u2;
         color: colors.$grijs-60;
       }
     }
 
     dso-icon-button {
       position: absolute;
-      inset-inline-end: units.$u1;
-      inset-block-start: units.$u1;
+      inset-inline-end: units.$u2;
+      inset-block-start: units.$u2;
     }
   }
 }
@@ -113,10 +113,10 @@ $focus-border-width: 1px;
 
   display: flex;
   align-items: center;
-  gap: units.$u1;
+  gap: units.$u2;
   flex-shrink: 0;
 
-  padding-inline: units.$u1;
+  padding-inline: units.$u2;
 
   border: 1px solid colors.$bosgroen;
   border-inline-start: 0;
@@ -136,8 +136,8 @@ $focus-border-width: 1px;
   .divider {
     position: absolute;
     inset-inline-start: 0;
-    inset-block-start: units.$u1;
-    inset-block-end: units.$u1;
+    inset-block-start: units.$u2;
+    inset-block-end: units.$u2;
 
     inline-size: 1px;
 

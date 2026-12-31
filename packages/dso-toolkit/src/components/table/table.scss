@@ -303,8 +303,8 @@ table {
 
 .dso-table-filter-wrapper {
   .dso-search-bar {
-    margin-block-end: units.$u2;
-    inline-size: table-variables.$filter-wrapper-inline-size - units.$u4;
+    margin-block-end: units.$u4;
+    inline-size: table-variables.$filter-wrapper-inline-size - units.$u8;
   }
 }
 
@@ -316,5 +316,5 @@ dso-table table.table {
 
 // TODO #4029 Marge tussen naast elkaar staande Icon Buttons geldt ook buiten de tabel
 dso-icon-button + dso-icon-button {
-  margin-inline-start: units.$u2;
+  margin-inline-start: units.$u4;
 }

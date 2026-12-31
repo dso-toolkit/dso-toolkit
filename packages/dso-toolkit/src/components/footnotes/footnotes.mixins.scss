@@ -7,7 +7,7 @@
   @include list.unstyled();
 
   border-block-start: 1px solid colors.$grijs-20;
-  padding-block-start: #{units.$u1 * 1.5};
+  padding-block-start: #{units.$u3};
 
   .dso-footnote-backlink::after {
     content: "^";

@@ -141,6 +141,6 @@ a {
   + .dso-secondary,
   + .dso-tertiary {
     margin-block-start: var(--_dso-button-after-button-margin-block-start, 0);
-    margin-inline-start: var(--_dso-button-after-button-margin-inline-start, units.$u2);
+    margin-inline-start: var(--_dso-button-after-button-margin-inline-start, units.$u4);
   }
 }

@@ -21,7 +21,7 @@
 }
 
 :host(:not(:last-child)) {
-  margin-block-end: units.$u1;
+  margin-block-end: units.$u2;
 }
 
 :host([wijzigactie="voegtoe"]) {
@@ -50,7 +50,7 @@
     flex: 1;
     flex-wrap: wrap;
     align-items: center;
-    gap: units.$u1 * 0.5;
+    gap: units.$u1;
     min-inline-size: 0;
   }
 

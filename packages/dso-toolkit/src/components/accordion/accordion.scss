@@ -11,7 +11,7 @@
 @include utilities.box-sizing();
 
 ::slotted(dso-accordion-section:not(:first-child, .dso-accordion-compact, .dso-accordion-compact-black)) {
-  margin-block-start: units.$u1 * 0.5;
+  margin-block-start: units.$u1;
 }
 
 ::slotted(dso-accordion-section.dso-accordion-compact:last-child),
