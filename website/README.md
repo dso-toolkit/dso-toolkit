@@ -26,4 +26,4 @@ This command generates static content into the `www` directory.
 
 ### Deployment
 
-The workflow [Website](../.github/workflows/website.yml) puts the website online on https://www.dso-toolkit.nl after a push to `master` with changes in this directory. Is another change needed on the website, for example a dependency update? Then start the workflow by hand with "Run workflow" in GitHub.
+The workflow [Website](../.github/workflows/website.yml) puts the website online on https://www.dso-toolkit.nl after a push to `master` with changes in this directory. A change outside this directory, for example a dependency update, goes online with the next change in this directory.
