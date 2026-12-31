@@ -5,11 +5,16 @@ import { StorybookConfig } from "@storybook/web-components-vite";
 
 const config: StorybookConfig = {
   typescript: { check: true },
-  staticDirs: ["../assets"],
-  addons: [getAbsolutePath("@storybook/addon-a11y"), getAbsolutePath("@storybook/addon-docs")],
+  staticDirs: ["../assets", { from: `${getAbsolutePath("dso-toolkit")}/assets/graphics`, to: "/graphics" }],
+  addons: [
+    getAbsolutePath("@storybook/addon-a11y"),
+    getAbsolutePath("@storybook/addon-docs"),
+    getAbsolutePath("@dso-toolkit/storybook-version-switcher"),
+  ],
   stories: [
     "../src/components/**/*.stories.ts",
     "../src/components/**/*.mdx",
+    "../src/developers/**/*.mdx",
     "../src/example-pages/**/*.stories.ts",
     "../src/example-pages/**/*.mdx",
   ],

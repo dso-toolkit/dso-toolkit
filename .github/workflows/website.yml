@@ -1,0 +1,40 @@
+# Builds the website and puts it online on www.dso-toolkit.nl. The website has no versions, so it does not wait for a
+# release. `ci.yml` also builds the website, but only as a check.
+name: Website
+on:
+  push:
+    branches: [master]
+    paths: ["website/**"]
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  website:
+    name: build, deploy
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: |
+          npm install --global corepack
+          corepack enable
+          corepack install
+          pnpm install --frozen-lockfile --filter website
+      - name: Build
+        run: pnpm --filter website build-www
+      - name: Deploy
+        run: bash deploy-website.sh
+        env:
+          DT_AZURE_STORAGE_ACCOUNT_NAME: ${{ secrets.DT_AZURE_STORAGE_ACCOUNT_NAME }}
+          DT_AZURE_STORAGE_ACCOUNT_KEY: ${{ secrets.DT_AZURE_STORAGE_ACCOUNT_KEY }}
+          DT_AZURE_STORAGE_HOST: ${{ secrets.DT_AZURE_STORAGE_HOST }}
+          DT_AZURE_STORAGE_CONTAINER: ${{ vars.DT_AZURE_STORAGE_CONTAINER }}

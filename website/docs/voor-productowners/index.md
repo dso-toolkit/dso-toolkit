@@ -3,13 +3,24 @@ label: Voor de product owner
 title: Documentatie voor product owner
 ---
 
-De toolkit is een collectie van alle visuele onderdelen zoals templates, componenten, Sketch libraries, inzicht in veel voorkomende fouten. Deze kunnen gebruikt worden zodat teams assets niet van de grond af hoeft op te bouwen.
+De DSO Toolkit is het design system van het Omgevingsloket. Je team gebruikt kant-en-klare componenten en
+hoeft die niet zelf te ontwerpen en te bouwen. Zo blijft het loket voor de gebruiker één geheel.
 
-Besteed extra aandacht aan de sectie over digitale toegankelijkheid. Om de toegankelijkheid succesvol te borgen moet een heel team zich verantwoordelijk voelen en dit controleren in zijn of haar aspect van het werk.
+## Wat betekent dit voor je team?
 
-Het Omgevingsloket wordt ontwikkeld vanuit het gebruikersperspectief, daarom zijn de persona's van de verschillende gebruikers beschikbaar. Neem de tijd om het platform door te nemen, om vervolgens je team te briefen over welke secties handig en interessant zijn voor de verschillende specialisaties binnen je team.
+- **Ontwerpers** werken met de componenten uit de Figma-bibliotheek. Zie [Voor ontwerpers](/voor-designers).
+- **Developers** gebruiken dezelfde componenten als npm-package. Zie [Voor developers](/voor-developers).
+- **Updates**: plan regelmatig tijd in om naar een nieuwe versie te gaan. In de [blog](/blog) staat wat er
+  verandert en wat je team moet aanpassen. Alle releases staan bij [Alle versies](/all-versions).
 
-## Links naar relevante pagina's:
+## Mis je een component?
 
-- [README (English)](https://github.com/dso-toolkit/dso-toolkit/blob/master/README.md)
-- [Meewerken aan de toolkit](https://github.com/dso-toolkit/dso-toolkit/blob/master/CONTRIBUTING.md)
+Maak een [issue op GitHub](https://github.com/dso-toolkit/dso-toolkit/issues/new/choose) en beschrijf wat de
+gebruiker nodig heeft. Wat we de komende tijd oppakken, staat in de
+[milestones](https://github.com/dso-toolkit/dso-toolkit/milestones).
+
+## Toegankelijkheid
+
+Het Omgevingsloket moet toegankelijk zijn voor iedereen. De toolkit helpt daarbij, maar een pagina met onze
+componenten is niet vanzelf toegankelijk. Maak het daarom een vast onderdeel van het werk van je hele team.
+Meer hierover staat in de [introductie](../intro.mdx#digitale-toegankelijkheid).

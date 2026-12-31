@@ -12,7 +12,7 @@ rimraf.sync("angular-workspace/projects/component-library/src/lib/stencil-genera
 
 const startStorybook = {
   command:
-    "wait-on file:./packages/dso-toolkit/dist/dso-toolkit/dso-toolkit.esm.js file:./packages/dso-toolkit/dist/dso.css && pnpm --filter dso-storybook start",
+    "wait-on file:./packages/dso-toolkit/dist/dso-toolkit/dso-toolkit.esm.js file:./packages/dso-toolkit/dist/dso.css && pnpm --filter @dso-toolkit/storybook-version-switcher build && pnpm --filter dso-storybook start",
   name: "storybook",
   prefixColor: "bgMagenta",
 };

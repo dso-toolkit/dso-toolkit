@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import VersionSelector from "@site/src/components/VersionSelector";
+import { LatestStorybook } from "@site/src/components/LatestStorybook";
 import { ComponentTypesObject } from "@theme/NavbarItem/ComponentTypes";
 import DefaultNavbarItem from "@theme/NavbarItem/DefaultNavbarItem";
 import DocNavbarItem from "@theme/NavbarItem/DocNavbarItem";
@@ -27,7 +27,7 @@ const ComponentTypes: ComponentTypesObject = {
   docSidebar: DocSidebarNavbarItem,
   docsVersion: DocsVersionNavbarItem,
   docsVersionDropdown: DocsVersionDropdownNavbarItem,
-  "custom-dsoVersionSelector": VersionSelector,
+  "custom-latestStorybook": LatestStorybook,
 };
 
 export default ComponentTypes;

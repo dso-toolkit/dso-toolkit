@@ -12,6 +12,7 @@
     "prepare": "cypress install"
   },
   "dependencies": {
+    "@dso-toolkit/storybook-version-switcher": "workspace:*",
     "@simonsmith/cypress-image-snapshot": "^11.0.0",
     "@storybook/addon-a11y": "catalog:storybook",
     "@storybook/addon-docs": "catalog:storybook",

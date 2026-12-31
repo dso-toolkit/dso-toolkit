@@ -13,18 +13,17 @@
     "e2e": "pnpm --filter dso-storybook e2e",
     "release": "tsx scripts/release.mts",
     "icons": "tsx scripts/icons.mts",
-    "clear-node-modules": "rimraf node_modules angular-workspace/node_modules angular-workspace/projects/component-library/node_modules packages/dso-toolkit/node_modules packages/react/node_modules storybook/node_modules",
+    "clear-node-modules": "rimraf node_modules angular-workspace/node_modules angular-workspace/projects/component-library/node_modules packages/dso-toolkit/node_modules packages/react/node_modules packages/storybook-version-switcher/node_modules storybook/node_modules",
     "website": "pnpm --filter website start",
     "start": "tsx scripts/start.mts",
     "test": "pnpm --recursive run test",
     "package-check": "tsx scripts/package-check.mts",
-    "test-ci": "node --test \"ci/**/*.test.mts\""
+    "test-ci": "node --test \"{ci,scripts}/**/*.test.mts\""
   },
   "dependencies": {
     "@azure/storage-file-datalake": "^12.31.0",
     "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^9.39.5",
-    "@lit-labs/ssr": "^4.1.0",
     "@octokit/rest": "^22.0.1",
     "@stencil/eslint-plugin": "^1.4.2",
     "@types/minimist": "^1.2.5",

@@ -2,6 +2,8 @@ import gridColumnReadme from "dso-toolkit/src/components/grid-column/readme.md?r
 import { generatedReadme } from "../../shared/generated-readme";
 import { Canvas, Markdown, Meta } from "@storybook/addon-docs/blocks";
 import * as Stories from "./grid.stories";
+import gridButton from "./8px-grid-button.png";
+import gridMobiel from "./8px-grid-mobiel.png";
 import responsiveGrid from "./responsive-grid.png";
 
 <Meta of={Stories} />
@@ -89,6 +91,17 @@ Als het bijvoorbeeld de bedoeling is dat 2 onderdelen in 2/1 verhouding naast el
 </div>
 ```
 
+In een viewport waarvoor een kolom geen class heeft, geldt de class van de eerstvolgende kleinere viewport. Is die er niet, dan krijgt de kolom de volledige breedte van de `.row`. De class `col-xs-12` is daarom niet nodig:
+
+```html
+<div class="row">
+  <div class="col-sm-6">Onderdeel</div>
+  <div class="col-sm-6">Onderdeel</div>
+</div>
+```
+
+In de extra small viewport staan deze onderdelen onder elkaar, vanaf small naast elkaar.
+
 NB: `.row` en `.col-*` worden alléén gebruikt voor horizontale positionering van onderdelen, en om responsive gedrag te programmeren. Plaats daarom niet elk willekeurig component in `.row` en `.col-*` als er geen responsive gedrag nodig is. Dit houdt de markup simpel en zuiver. De voorbeeldpagina [Aanvragen > Activiteiten](?path=/story/voorbeeldpagina-s-toepassingen-aanvragen-activiteiten--activiteiten) is een goed voorbeeld wanneer `.row` en `.col-*` gebruikt moet worden om responsive gedrag te creëeren en wanneer niet. De classes `.row` en `.col-*` verzorgen niét de verticale ruimte tussen onderdelen, die volgt uit de onderdelen zelf.
 
 ## Breakpoints en viewports
@@ -133,6 +146,28 @@ Stel dat een `.row` een aantal blokken bevat met de classes `col-lg-2 col-md-4 c
 - `col-md-4` : in de medium viewport neemt dit onderdeel 4 kolommen in beslag;
 - `col-sm-6` : in de small viewport neemt dit onderdeel 6 kolommen in beslag;
 - `col-xs-12` : in de extra small viewport neemt dit onderdeel de volledige breedte van de `.row` in beslag;
+
+## Verticale lay-out
+
+Voor de verticale layout en hiërarchie wordt het 8px grid gebruikt. Het 8px grid betekent het volgende: gebruik increments van 8px om de grootte van en ruimte tussen de elementen te tonen op een pagina. Dus height, width, padding, margin bestaan allemaal uit increments van 8.
+
+### Baseline grid
+
+Alle componenten worden uitgelijnd op een 8px baseline grid voor mobiel, tablet en desktop. De hoogte van elk component is een veelvoud van 8px. De breedte kan variëren op basis van het responsive grid.
+
+<img src={gridMobiel} alt="Voorbeeld van het 8px grid op een mobiele lay-out" />
+
+Een voorbeeld van een button in het 8px grid:
+
+<img src={gridButton} alt="8px grid in een button" />
+
+### Softgrid
+
+Deze individuele elementen worden vervolgens relatief gepositioneerd in increments van 8px tegenover elkaar. Net zoals het verschil tussen `h1`, `h2`, `h3`, `h4` en `h5` waar belangrijke titels groter zijn dan minder belangrijke titels, houd zo ook een groter verschil aan tussen elementen.
+
+De meest populaire groottes van schermen zijn te delen door 8. Op zijn minst op één axis maar vaak beiden. Wat scalibility verbetert. Door 8px increments te gebruiken haal je 7 tot 8 spacing opties weg, wat het aantal keuzes reduceert en vervolgens sneller gecodeerd kan worden.
+
+Consistentie, wanneer deze regels gevolgd worden voor elk element ontstaat er automatisch een meer consistente User Interface.
 
 ## Grid Column
 

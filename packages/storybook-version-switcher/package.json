@@ -1,0 +1,39 @@
+{
+  "name": "@dso-toolkit/storybook-version-switcher",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Storybook addon to switch between the versions of a Storybook",
+  "homepage": "https://github.com/dso-toolkit/dso-toolkit/tree/master/packages/storybook-version-switcher",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dso-toolkit/dso-toolkit.git",
+    "directory": "packages/storybook-version-switcher"
+  },
+  "keywords": [
+    "storybook-addon",
+    "versions"
+  ],
+  "exports": {
+    "./manager": "./manager.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "manager.js"
+  ],
+  "scripts": {
+    "build": "rimraf dist && tsc --project .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "rimraf": "catalog:",
+    "storybook": "catalog:storybook",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "storybook": "^10.6.0 || ^11.0.0"
+  }
+}
