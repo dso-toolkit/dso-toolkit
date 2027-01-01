@@ -1,16 +1,71 @@
 # DSO Toolkit architecture
 
-Dit document beschrijft de visie en architectuur van het DSO Toolkit Design System.
+Dit document beschrijft de architectuur van de DSO Toolkit, voor maintainers. Eerst de uitgangspunten, daarna hoe die in de codebase zijn uitgewerkt.
 
-Het begint met een samenvatting waarna per onderdeel een uitgebreide beschrijving volgt.
+De uitgangspunten komen uit de Project Start Architectuur (PSA) van de DSO Toolkit. De PSA staat niet in deze repository en beschrijft de plek van de toolkit in de landelijke voorziening van het Digitaal Stelsel Omgevingswet (DSO-LV). Wijkt de code onbedoeld af van de PSA, dan passen we de code aan. Is een afwijking bewust, dan verwerken we die in de PSA.
 
-## Synopsis
+## Uitgangspunten
 
-De DSO Toolkit is een Design System en bestaat uit de volgende NPM packages:
+De DSO Toolkit is het design system van de DSO-LV, en heeft twee doelen:
+
+- **Efficiëntie**: teams besteden hun tijd aan de logica van hun applicatie, en niet aan het opnieuw bouwen van componenten.
+- **Gescheiden verantwoordelijkheden**: de toolkit verzorgt de vormgeving en de interactiepatronen, de applicatie doet de rest.
+
+Daaruit volgen deze keuzes:
+
+- **De toolkit is een library.** Een afnemer neemt een versie op in de eigen applicatie en brengt die zelf uit. De toolkit maakt geen verbinding met een backend en slaat geen gegevens op.
+- **Componenten zijn halffabrikaten.** De afnemer levert de inhoud en regelt het gedrag van de applicatie, zoals routing, state management en dataverwerking. Een component krijgt data binnen en meldt met events wat de gebruiker doet. Ozon Content en Document Component kennen wel regels uit het domein, maar die komen uit de STOP/TPOD-standaard en niet van de toolkit.
+- **Open webstandaarden zijn de basis.** De componenten werken daardoor met elk framework. Voor React en Angular zijn er bindings.
+- **Een component heeft varianten en opties.** Van de varianten is er één tegelijk actief, opties zijn te combineren. Een optie hoort bij het hele component of bij één variant. Er zijn geen lagen zoals in Atomic Design: van een heading tot een Accordion, alles is een component. Zo hoeven we niet te bespreken in welke laag iets hoort, en is elk component op dezelfde manier opgebouwd, gedocumenteerd en uitgebracht.
+- **Toegankelijkheid zit in het component.** De toolkit borgt WCAG 2.1, niveau AA, per component. De afnemer blijft verantwoordelijk voor de pagina als geheel.
+- **We ondersteunen de laatste twee versies van Chrome, Edge, Firefox en Safari**, op de desktop. Polyfills voor oudere browsers zijn niet nodig.
+
+## Onderdelen
+
+De toolkit bestaat uit vijf onderdelen. De huisstijl van de DSO-LV is in alle onderdelen verwerkt: een component is niet te gebruiken zonder die huisstijl.
+
+| Onderdeel            | Wat het is                                                                                          | Waar het staat                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Design tokens        | Ontwerpbeslissingen als data, zoals kleuren, typografie en afstanden, in de vorm van Sass variables | `packages/dso-toolkit/src/variables`                             |
+| Ontwerpbibliotheek   | Het ontwerp van de componenten, en de bron voor de bouw                                             | Figma                                                            |
+| HTML/CSS componenten | Een voorgeschreven HTML-structuur met CSS. De afnemer neemt de HTML over                            | `packages/dso-toolkit`, voorschriften in `storybook/`            |
+| Web Components       | Componenten waarin de styling, de markup en het gedrag zitten                                       | `packages/dso-toolkit`                                           |
+| Documentatie         | Voor afnemers op www.dso-toolkit.nl, voor maintainers ook in deze repository                        | `storybook/`, `website/`, `ARCHITECTURE.md` en `CONTRIBUTING.md` |
+
+Nieuwe componenten bouwen we als Web Component. Het koppelvlak is kleiner dan dat van een HTML/CSS component, dus een technische wijziging leidt minder vaak tot werk voor afnemers.
+
+## Publieke API en versies
+
+De toolkit volgt [SemVer](https://semver.org/). Dat geldt alleen voor de publieke API, ook wel het koppelvlak:
+
+- van een HTML/CSS component: de voorgeschreven HTML-structuur en de class names
+- van een Web Component: de attributen, properties, events en slots
+- de Sass variables en de iconen
+- de `exports` van de packages
+
+De volledige lijst staat in Storybook, op de pagina "API" onder "Voor developers".
+
+- Een breaking change in de publieke API kan alleen in een major release, en krijgt een blogpost met het migratiepad.
+- Een wijziging in de vormgeving is geen breaking change, zolang de publieke API gelijk blijft. Hetzelfde geldt voor de markup in een Web Component.
+- Aan een verwijdering gaat een deprecation-periode van twee tot vier weken vooraf, met migratie-instructies. Zie de [Deprecation policy](https://www.dso-toolkit.nl/voor-maintainers/deprecation-policy).
+
+## Distributie
+
+Een release gaat met dezelfde versie naar drie plekken. De [releaseprocedure](https://www.dso-toolkit.nl/voor-maintainers/release-procedure) beschrijft hoe.
+
+- **npm**: de packages.
+- **CDN**: de inhoud van het package `dso-toolkit`, op `cdn.dso-toolkit.nl/dso-toolkit/<versie>/`.
+- **Storybook**: de documentatie van die versie, op `www.dso-toolkit.nl/<versie>/`.
+
+Elke push naar `master` en naar een branch zet het CDN en de Storybook ook online, zodat een wijziging te bekijken is voordat die is uitgebracht. De website heeft geen versie en gaat los van een release online.
+
+## Packages
+
+De DSO Toolkit bestaat uit de volgende NPM packages:
 
 - `dso-toolkit` - HTML/CSS componenten, styling en Web Components, met Stencil als fundament.
-- `@dso-toolkit/react`
-- `@dso-toolkit/angular`
+- `@dso-toolkit/react` - React bindings voor de Web Components, gegenereerd door Stencil.
+- `@dso-toolkit/angular` - Angular bindings voor de Web Components, gegenereerd door Stencil.
 - `@dso-toolkit/storybook-version-switcher` - Storybook-addon om van versie te wisselen, met een eigen versienummer.
 
 ```mermaid
@@ -32,12 +87,10 @@ flowchart BT
 
 - **implementatie**: Binnen de context van de toolkit bedoelen we hier een _type uitvoering_: Een component heeft één of meerdere implementaties: HTML/CSS component, Web Component, React Component, Angular Component. Buiten de context van de toolkit kan een afnemer van de toolkit een component binnen zijn applicatie implementeren.
 - **maintainer**: Een maintainer beheert de codebase van de DSO Toolkit.
-- **component**: De DSO Toolkit maakt geen gebruik van een methode zoals Atomic Design: Binnen de toolkit is alles een component. Van een heading zoals `h1` tot een complexe werkvorm zoals Accordion.
-- **afnemer**: Een applicatie / developer die componenten / onderdelen van de toolkit gebruikt.
+- **component**: Een bouwsteen van de toolkit, van een heading zoals `h1` tot een complexe werkvorm zoals Accordion. Zie [Uitgangspunten](#uitgangspunten).
+- **afnemer**: Een ontwerper, developer of applicatie die de toolkit gebruikt.
 
-### Implementatie details
-
-De documentatie van een component staat in een MDX-pagina in Storybook, zie Storybook definities.
+## Codebase
 
 ### Styling
 
@@ -133,4 +186,10 @@ Angular Components worden, net als de React Components, gegenereerd door Stencil
 
 ## Docusaurus
 
-Docusaurus bevat de documentatie die niet bij één component hoort, zoals de fundamenten en de pagina's voor maintainers. De documentatie van de componenten staat in Storybook. Voor Docusaurus zijn drie eigen componenten geschreven: `VersionSelector`, `AllVersions` en `ColorSwatch`.
+Docusaurus (`website/`) bevat de documentatie die niet bij een versie hoort, zoals de fundamenten, de blog en de pagina's voor maintainers. Documentatie die met een versie meegaat, staat in Storybook: die van de componenten, en de pagina's onder "Voor developers".
+
+De website gebruikt niets uit `dso-toolkit` en linkt niet naar losse pagina's in Storybook. Voor Docusaurus zijn drie eigen componenten geschreven:
+
+- `AllVersions`: de lijst op de pagina "Alle versies".
+- `ColorSwatch`: een kleur op de pagina "Kleuren".
+- `LatestStorybook`: de link naar de Storybook van de nieuwste release, in de navigatie.

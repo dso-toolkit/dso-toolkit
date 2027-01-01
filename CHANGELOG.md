@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## Next
 
+### Docs
+* Architectuur: Update ARCHITECTURE.md ([#3759](https://github.com/dso-toolkit/dso-toolkit/issues/3759))
+
 ## 🧹 Release 107.0.1 - 2026-12-31
 
 ### Docs
