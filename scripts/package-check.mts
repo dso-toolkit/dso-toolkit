@@ -178,9 +178,9 @@ function setUpFixture(workDir: string, packageDir: string): string {
   return consumerDir;
 }
 
-/** README.md, CHANGELOG.md and DISCLAIMER.txt used to be dropped silently; see #3931. */
+/** README.md and DISCLAIMER.txt used to be dropped silently; see #3931. */
 function checkPackagedMiscFiles(packageDir: string): void {
-  for (const file of ["README.md", "CHANGELOG.md", "DISCLAIMER.txt"]) {
+  for (const file of ["README.md", "DISCLAIMER.txt"]) {
     const filePath = join(packageDir, file);
     const exists = existsSync(filePath);
     const nonEmpty = exists && readFileSync(filePath, "utf-8").trim().length > 0;

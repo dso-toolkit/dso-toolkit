@@ -1,6 +1,6 @@
 {
   "name": "dso-toolkit",
-  "description": "DSO Toolkit",
+  "description": "Design system van de DSO-LV",
   "license": "SEE LICENSE IN DISCLAIMER.txt",
   "version": "107.0.1",
   "repository": {
@@ -62,7 +62,6 @@
   },
   "files": [
     "assets/",
-    "CHANGELOG.md",
     "DISCLAIMER.txt",
     "dist/",
     "loader/",

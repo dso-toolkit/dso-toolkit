@@ -8,18 +8,18 @@ import * as ButtonRowStories from "../button-row/button-row.stories";
 
 <Canvas of={ButtonStories.Primary} />
 
-Buttons geven gebruikers de mogelijkheid om actie te nemen en keuzes te maken in een enkele klik. Buttons communiceren acties die gebruikers kunnen nemen. Ze moeten makkelijk te identificeren en makkelijk te vinden zijn. Tegelijkertijd moet een button duidelijk de actie aantonen die de gebruiker moet volbrengen. Gebruik vorm en kleur om een button visueel als button herkenbaar te maken voor de gebruiker.
+Buttons geven gebruikers de mogelijkheid om actie te nemen en keuzes te maken in een enkele klik. Buttons communiceren acties die gebruikers kunnen nemen. Ze moeten makkelijk te identificeren en makkelijk te vinden zijn. Tegelijkertijd moet een Button duidelijk de actie aantonen die de gebruiker moet volbrengen. Gebruik vorm en kleur om een Button visueel als Button herkenbaar te maken voor de gebruiker.
 
-- Plaats buttons waar gebruikers ze verwachten en makkelijk vindbaar zijn
-- Van belang zijn: de grootte van een button, de 'touch size' en witruimte rondom
-- Verschillende platforms gebruiken verschillende formaten buttons
-- Let op positie en volgorde met name als buttons in groepen staan (vorige/volgende) benadruk welke primair is of de belangrijkste actie aanduidt
+- Plaats Buttons waar gebruikers ze verwachten en makkelijk vindbaar zijn
+- Van belang zijn: de grootte van een Button, de 'touch size' en witruimte rondom
+- Verschillende platforms gebruiken verschillende formaten Buttons
+- Let op positie en volgorde met name als Buttons in groepen staan (vorige/volgende) benadruk welke primair is of de belangrijkste actie aanduidt
 - Een actieknop moet opvallen: gebruik daarom een contrasterende kleur
 - Gebruik visuele hints om aandacht te vestigen op een actieknop
 
-## Primaire buttons
+## Primaire Buttons
 
-De primaire actie is die button waarmee de gebruiker de taak volbrengt.
+De primaire actie is die Button waarmee de gebruiker de taak volbrengt.
 
 Als de gebruiker op het punt staat een onomkeerbare actie te ondernemen is de 'Annuleer' knop de primaire actie en krijgt deze visueel meer aandacht omdat de gebruiker goed na moet denken voordat hij/zij reageert.
 
@@ -28,39 +28,39 @@ In dit geval moet de veilige actie de aandacht krijgen en dus niet de onomkeerba
 - Tekst wit, Asap semibold 16
 - De rechthoekige grasgroene achtergrond (`#39870c`) heeft afgeronde hoeken van 4 pixels en een hoogte van 48 pixels
 - Wordt één keer per scherm gebruikt tenzij het dezelfde actie betreft
-- Uitzondering is gebruik in de header of in een modal
+- Uitzondering is gebruik in de Header of in een Modal
 - Niet elk scherm heeft een primaire knop nodig
 
-### Primaire button varianten
+### Primaire Button varianten
 
 <Canvas of={ButtonRowStories.PrimaireButtonVarianten} />
 
-✨ Zie voor meer voorbeelden en het gebruik van de primaire button de [button-row](?path=/docs/html-css-button-row--docs) pagina.
+✨ Zie voor meer voorbeelden en het gebruik van de primaire Button de [Button Row](?path=/docs/html-css-button-row--docs) pagina.
 
-## Secundaire buttons
+## Secundaire Buttons
 
 <Canvas of={ButtonStories.Secondary} />
 
 - Tekst grasgroen, Asap semibold 16
 - De rechthoekige witte achtergrond heeft een omlijning van 1 pixel in grasgroen (`#39870c`), afgeronde hoeken van 4 pixels en een hoogte van 48 pixels
-- Dit is de standaard button voor de meeste gebruikscasussen
+- Dit is de standaard Button voor de meeste gebruikscasussen
 
-✨ Zie voor meer voorbeelden en het gebruik van de secondary button de [button-row](?path=/docs/html-css-button-row--docs) pagina.
+✨ Zie voor meer voorbeelden en het gebruik van de secondary Button de [Button Row](?path=/docs/html-css-button-row--docs) pagina.
 
-## Tertiaire buttons
+## Tertiaire Buttons
 
 <Canvas of={ButtonStories.Tertiary} />
 
-Tertiaire buttons worden gebruikt voor overige diverse acties: de actie is belangrijk maar hoeft niet datgene te zijn waarnaar de gebruiker op dat moment op zoek is.
+Tertiaire Buttons worden gebruikt voor overige diverse acties: de actie is belangrijk maar hoeft niet datgene te zijn waarnaar de gebruiker op dat moment op zoek is.
 
 Voorbeelden hiervan zijn 'wijzigen' of 'toevoegen' mits dit natuurlijk geen primaire acties zijn.
 
-In het algemeen wordt hiervoor een minder prominente button stijl gebruikt.
+In het algemeen wordt hiervoor een minder prominente Button stijl gebruikt.
 
 - Tekst grasgroen (`#39870c`), Asap semibold 16
 - En/of icoon in grasgroen (`#39870c`)
 
-✨ Zie voor meer voorbeelden en het gebruik van de tertiaire button de [button-row](?path=/docs/html-css-button-row--docs) pagina.
+✨ Zie voor meer voorbeelden en het gebruik van de tertiaire Button de [Button Row](?path=/docs/html-css-button-row--docs) pagina.
 
 ### Afbrekingen met ellipsis
 
@@ -70,30 +70,30 @@ Gelet op [WCAG succescriterium 1.4.4](https://www.w3.org/WAI/WCAG21/Understandin
 
 <Canvas of={ButtonStories.Map} />
 
-## Hoe te gebruiken: Kleine buttons
+## Hoe te gebruiken: Kleine Buttons
 
 <Canvas of={ButtonStories.PrimaryCompact} />
 
-Door de toevoeging van de class `.dso-small` worden buttons kleiner getoond.
+Door de toevoeging van de class `.dso-small` worden Buttons kleiner getoond.
 
-Standaard zijn primaire en secundaire buttons 48 pixels hoog en worden dan 30 pixels hoog.
+Standaard zijn primaire en secundaire Buttons 48 pixels hoog en worden dan 30 pixels hoog.
 
 ## Gedrag en toegankelijkheid
 
 - Als zintuiglijke informatie wordt gebruikt (denk bijvoorbeeld aan knoppen met een chevron om naar de vorige of volgende pagina te gaan), voeg dan de tekst "volgende pagina" en "vorige pagina" toe;
-- Elementen zoals buttons die er hetzelfde uitzien, moeten ook overal hetzelfde 'doen';
+- Elementen zoals Buttons die er hetzelfde uitzien, moeten ook overal hetzelfde 'doen';
 - Button tekst moet beschrijven wat het doet.
 
 ## Technische opmerkingen
 
 De classes `.dso-primary`, `.dso-secondary` en `.dso-tertiary` werken op een `button` en ook op een `a`: `a.dso-primary`, `a.dso-secondary`, `a.dso-tertiary`.
 
-Het label van de button staat altijd in een `<span>`. Naast de label `<span>` kan een Icon staan.
+Het label van de Button staat altijd in een `<span>`. Naast de label `<span>` kan een Icon staan.
 
 ### Modifiers
 
-- `.dso-small`: Om de button compacter te maken.
-- `.dso-align`: Met deze modifier kunnen tertiaire buttons verticaal worden uitgelijnd met primary en secondary buttons.
+- `.dso-small`: Om de Button compacter te maken.
+- `.dso-align`: Met deze modifier kunnen tertiaire Buttons verticaal worden uitgelijnd met primary en secondary Buttons.
 
 ## Bronvermelding
 

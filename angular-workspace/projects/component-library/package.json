@@ -1,6 +1,6 @@
 {
   "name": "@dso-toolkit/angular",
-  "description": "DSO Toolkit Web Component wrappers for Angular",
+  "description": "Angular bindings voor de Web Components van de DSO Toolkit, het design system van de DSO-LV",
   "version": "107.0.1",
   "homepage": "https://www.dso-toolkit.nl/",
   "publishConfig": {

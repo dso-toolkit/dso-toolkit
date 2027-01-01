@@ -10,7 +10,5 @@ Dockerfile
 angular-workspace/.angular
 
 packages/dso-toolkit/loader
-packages/dso-toolkit/CHANGELOG.md
-packages/dso-toolkit/README.md
 
 website/.docusaurus

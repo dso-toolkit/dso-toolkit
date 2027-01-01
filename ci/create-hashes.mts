@@ -22,7 +22,7 @@ function createFileHash(algorithm: string, filename: string, base: string) {
   return btoa(hash.digest("binary"));
 }
 
-const excludes = [".scss", "readme.md", "README.md", "CHANGELOG.md", "DISCLAIMER.txt", ".d.ts"];
+const excludes = [".scss", "readme.md", "README.md", "DISCLAIMER.txt", ".d.ts"];
 function includeFile(filename: string) {
   return excludes.every((exclude) => !filename.endsWith(exclude));
 }

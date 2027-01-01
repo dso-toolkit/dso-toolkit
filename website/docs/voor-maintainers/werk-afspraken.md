@@ -14,6 +14,12 @@ Uitgangspunt is: De voertaal van de DSO Toolkit is Nederlands, tenzij:
 - (Lokale) code is Engels, uitgezonderd domeinspecifieke termen (zoals Renvooi).
 - Teksten (voor de eindgebruiker) in code worden vertaald met i18n-files. Zie [Internationalization](./internationalization) voor meer informatie.
 
+## Namen van componenten
+
+- In documentatie, issues en de CHANGELOG schrijven we de naam van een component of variant met spaties, en elk woord met een hoofdletter: Accordion Section.
+- Een variant staat tussen haakjes achter de naam van het component: Card Container (List).
+- In code volgen we de schrijfwijze van de taal: `dso-accordion-section` in HTML, `DsoAccordionSection` in React.
+
 ## Branch namen
 
 - Gebruik geen speciale tekens in branch namen. Gebruik alleen letters, cijfers en koppeltekens (`-`).
@@ -45,6 +51,24 @@ Als de conversatie is afgerond is het uiteindelijk de reviewer die de conversati
 - Voeg `| undefined` toe aan verplichte props.
   Zo blijft Stencil ze als verplicht zien, maar dwingt onze code rekening te houden met `undefined` wanneer een element zonder verplichte attributen wordt gebruikt. Zonder dit kan een exceptie het component breken.
 - Primitive props (`boolean`, `string`, `number`) altijd `reflect: true` meegeven. Dit maakt debuggen makkelijker en is transparanter voor afnemers. Dit geldt ook voor types die uit primitives bestaan.
+
+### Stijlen op attributen
+
+- Stijl het host element op een attribuut, en laat een component geen classes op de eigen host zetten. Het attribuut `class` is van de afnemer. Zie [Custom element best practices](https://web.dev/articles/custom-elements-best-practices).
+- Gebruik alleen attributen die bij een `@Prop()` horen, of die het component zelf op `<Host>` zet.
+- Houd bij een boolean rekening met de waarde `"false"`. Stencil leest `available="false"` als `false`, maar de selector `[available]` past dan wel.
+
+```scss
+/* ✅ */
+:host([available]:not([available="false"])) {
+  background-color: green;
+}
+
+/* ❌ Past ook op available="false" */
+:host([available]) {
+  background-color: green;
+}
+```
 
 ### Types
 

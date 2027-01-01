@@ -2,7 +2,7 @@
   "name": "@dso-toolkit/react",
   "type": "module",
   "version": "107.0.1",
-  "description": "DSO Toolkit Web Component wrappers for React",
+  "description": "React bindings voor de Web Components van de DSO Toolkit, het design system van de DSO-LV",
   "homepage": "https://www.dso-toolkit.nl/",
   "repository": {
     "type": "git",

@@ -24,13 +24,13 @@ Daaruit volgen deze keuzes:
 
 De toolkit bestaat uit vijf onderdelen. De huisstijl van de DSO-LV is in alle onderdelen verwerkt: een component is niet te gebruiken zonder die huisstijl.
 
-| Onderdeel            | Wat het is                                                                                          | Waar het staat                                                   |
-| -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Design tokens        | Ontwerpbeslissingen als data, zoals kleuren, typografie en afstanden, in de vorm van Sass variables | `packages/dso-toolkit/src/variables`                             |
-| Ontwerpbibliotheek   | Het ontwerp van de componenten, en de bron voor de bouw                                             | Figma                                                            |
-| HTML/CSS componenten | Een voorgeschreven HTML-structuur met CSS. De afnemer neemt de HTML over                            | `packages/dso-toolkit`, voorschriften in `storybook/`            |
-| Web Components       | Componenten waarin de styling, de markup en het gedrag zitten                                       | `packages/dso-toolkit`                                           |
-| Documentatie         | Voor afnemers op www.dso-toolkit.nl, voor maintainers ook in deze repository                        | `storybook/`, `website/`, `ARCHITECTURE.md` en `CONTRIBUTING.md` |
+| Onderdeel            | Wat het is                                                                                          | Waar het staat                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Design tokens        | Ontwerpbeslissingen als data, zoals kleuren, typografie en afstanden, in de vorm van Sass variables | `packages/dso-toolkit/src/variables`                  |
+| Ontwerpbibliotheek   | Het ontwerp van de componenten, en de bron voor de bouw                                             | Figma                                                 |
+| HTML/CSS componenten | Een voorgeschreven HTML-structuur met CSS. De afnemer neemt de HTML over                            | `packages/dso-toolkit`, voorschriften in `storybook/` |
+| Web Components       | Componenten waarin de styling, de markup en het gedrag zitten                                       | `packages/dso-toolkit`                                |
+| Documentatie         | Voor afnemers op www.dso-toolkit.nl, voor maintainers ook in deze repository                        | `storybook/`, `website/` en `ARCHITECTURE.md`         |
 
 Nieuwe componenten bouwen we als Web Component. Het koppelvlak is kleiner dan dat van een HTML/CSS component, dus een technische wijziging leidt minder vaak tot werk voor afnemers.
 
@@ -88,7 +88,7 @@ flowchart BT
 - **implementatie**: Binnen de context van de toolkit bedoelen we hier een _type uitvoering_: Een component heeft één of meerdere implementaties: HTML/CSS component, Web Component, React Component, Angular Component. Buiten de context van de toolkit kan een afnemer van de toolkit een component binnen zijn applicatie implementeren.
 - **maintainer**: Een maintainer beheert de codebase van de DSO Toolkit.
 - **component**: Een bouwsteen van de toolkit, van een heading zoals `h1` tot een complexe werkvorm zoals Accordion. Zie [Uitgangspunten](#uitgangspunten).
-- **afnemer**: Een ontwerper, developer of applicatie die de toolkit gebruikt.
+- **afnemer**: Een designer, developer of applicatie die de toolkit gebruikt.
 
 ## Codebase
 

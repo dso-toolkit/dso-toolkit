@@ -22,65 +22,65 @@ Wees terughoudend met meldingen gebruiken. Overmatig gebruik van meldingen, of m
 
 Meldingen zijn grofweg in vier categorieën in te delen op basis van functionaliteit: Global, Sectional, Inline en Modal.
 
-#### Global (banners)
+#### Global (Banners)
 
 Banners verschijnen helemaal bovenaan het scherm en verschuiven de inhoud eronder. Ze geven informatie over de beschikbaarheid van het product.
 
-![Banner verschijnt bovenaan het scherm](/docs/meldingenstrategie/global.jpg)
+![Banner verschijnt bovenaan het scherm](/docs/meldingenstrategie/global.png)
 
-#### Section (alerts)
+#### Section (Alerts)
 
-Plaats alerts op een bepaald gebied van een pagina of bovenaan een onderdeel waar ze bij horen. Ze geven contextuele feedback op acties van de gebruiker of laten belangrijke informatie zien.
+Plaats Alerts op een bepaald gebied van een pagina of bovenaan een onderdeel waar ze bij horen. Ze geven contextuele feedback op acties van de gebruiker of laten belangrijke informatie zien.
 
-![Alert verschijnt op een deel van een pagina](/docs/meldingenstrategie/section.jpg)
+![Alert verschijnt op een deel van een pagina](/docs/meldingenstrategie/section.png)
 
 #### Inline (validatie)
 
 Inline validatie is meteen te zien na een gebruikersactie. De feedback verschijnt dus in real time. De melding verschijnt bij het component en moedigt de gebruiker aan om meteen iets te doen.
 
-![Inline validatie verschijnt na een gebruikersactie](/docs/meldingenstrategie/inline.jpg)
+![Inline validatie verschijnt na een gebruikersactie](/docs/meldingenstrategie/inline.png)
 
 #### Modal
 
 Modals onderbreken de flow van de gebruiker en vragen om actie. Ze zijn geschikt wanneer de gebruiker zijn aandacht moet richten op belangrijke informatie.
 
-![Een modal verschijnt bij de focus op belangrijke informatie](/docs/meldingenstrategie/modal.jpg)
+![Een Modal verschijnt bij de focus op belangrijke informatie](/docs/meldingenstrategie/modal.png)
 
 ### Beslissen wat je gaat gebruiken
 
 | Type melding       | Functie van melding                                                                                   | Duur en interactie                                                                                                |
 | ------------------ | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Global (banners)   | Systeemmeldingen die niet specifiek gekoppeld zijn aan een taak.                                      | Blijven staan totdat de gebruiker ze verwijdert of het probleem is opgelost.                                      |
-| Section (alerts)   | Geven gebruikers niet-storende feedback of laten belangrijke systeemmeldingen zien.                   | Blijven staan totdat het probleem is opgelost.                                                                    |
+| Global (Banners)   | Systeemmeldingen die niet specifiek gekoppeld zijn aan een taak.                                      | Blijven staan totdat de gebruiker ze verwijdert of het probleem is opgelost.                                      |
+| Section (Alerts)   | Geven gebruikers niet-storende feedback of laten belangrijke systeemmeldingen zien.                   | Blijven staan totdat het probleem is opgelost.                                                                    |
 | Inline (validatie) | Geven gebruikers niet-storende feedback voor specifieke invoer.                                       | Blijven staan totdat het probleem is opgelost.                                                                    |
 | Modals             | Zeer storende meldingen die gebruikers essentiële informatie geven die hun aandacht of actie vereist. | Blokkeren andere taken totdat de gebruiker ze verwijdert. Modals staan meer interacties toe dan andere meldingen. |
 
 ### Digitoegankelijkheid
 
-Zorg ervoor dat screenreaders ook meldingen voor gebruikers kunnen voorlezen. Doe dat bijvoorbeeld door een ARIA role toe te voegen bij visuele meldingen, zoals een banner, alert of inline validatie. Hoe u dat het beste kunt doen, staat bij de componenten zelf.
+Een screenreader moet een melding voorlezen op het moment dat die verschijnt.
 
-#### Sr-only en ARIA roles
+#### Componenten van de toolkit
 
-Soms is het belangrijk dat de gebruiker veranderingen op het scherm ziet. Bijvoorbeeld ter bevestiging van een uitgevoerde actie of om de status van de applicatie te volgen. Dan is het vaak nodig om sr-only meldingen te geven of om de screenreader bepaalde veranderende informatie te laten voorlezen.
+Bij de Web Components zit dit in het component. Zet er zelf geen `role` of `aria-live` op.
 
-**`sr-only` meldingen zijn meldingen die wel door de screenreader worden uitgesproken maar niet op het scherm verschijnen.**
+- **Banner** heeft altijd `role="alert"`. De screenreader leest de Banner voor zodra die verschijnt.
+- **Alert** heeft daarvoor de property `roleAlert`. Gebruik die alleen als de Alert verschijnt door een actie van de gebruiker.
+- **Inline validatie** is HTML/CSS. Geef de foutmelding daarom zelf `role="alert"`.
 
-Hiervoor zijn 2 technieken beschikbaar:
+#### Eigen teksten in je applicatie
 
-- Voeg een `.sr-only` element in met role alert. Het effect is dat de screenreader uitspreekt "melding [tekst in element]". Om problemen te voorkomen, is het belangrijk om deze alerts regelmatig 'op te ruimen'. Bij een nieuwe alert moet de vorige alert in ieder geval eerst worden verwijderd.
-- Maak van een element met veranderende tekst een aria live region. Iedere keer als er iets verandert in het element, wordt de tekst voorgelezen. Geef daarvoor het element de `role="region"` en het attribuut `aria-live="polite"`. Polite is de standaard prioriteit voor `aria-live` attributen. In uitzonderlijke gevallen is de prioriteit "assertive" nodig.
+Soms verandert er iets op het scherm zonder dat daar een component bij hoort. Iemand met een screenreader merkt dat alleen als je het laat voorlezen. Dat kan op twee manieren:
 
-Houd zowel bij `.sr-only` alerts als bij `aria-live` regions de tekst zo kort mogelijk. De tekst wordt namelijk voorgelezen. Gebruik `.sr-only` alerts voor eenmalige meldingen. Gebruik `aria-live` regions juist om gebruikers doorlopend van een status op de hoogte te houden.
+- **Een eenmalige melding:** voeg een element toe met `role="alert"`. Verwijdert een gebruiker bijvoorbeeld een product uit een winkelwagen, laat dan "[productnaam] verwijderd" voorlezen. Haal de vorige melding weg voordat je een nieuwe toevoegt.
+- **Een tekst die steeds verandert:** geef het element met die tekst `aria-live="polite"`. Zoekt een gebruiker bijvoorbeeld een adres, dan leest de screenreader "7 resultaten" voor, en daarna elk nieuw aantal. De screenreader maakt eerst af wat die aan het voorlezen is.
 
-Ter illustratie twee voorbeelden van hoe belangrijk deze elementen zijn:
+Hoeft de tekst niet op het scherm te staan, geef het element dan de class `sr-only`.
 
-- Als een gebruiker in een winkelwagentje de verwijderknop van een product indrukt, verdwijnt het uit de lijst. Een blinde gebruiker ziet dit niet gebeuren. Hij of zij weet dus niet zeker of het gelukt is om het product te verwijderen. Daarom moet een `.sr-only` alert "[productnaam] verwijderd" dat bevestigen.
-- Een blinde gebruiker zoekt een adres. Terwijl de gebruiker het adres invult, verschijnen de zoekresultaten in beeld. De tekst "7 resultaten" verschijnt in beeld. Als u hier een `aria-live` region van maakt, wordt het aantal resultaten steeds voorgelezen, ook als het verandert.
+Houd de tekst kort, en gebruik `role="alert"` en `aria-live="assertive"` alleen als het nodig is. Die onderbreken de screenreader.
 
-`.sr-only` meldingen en `aria-live` regions gebruiken is maatwerk. Betrek er altijd iemand met genoeg screenreader-ervaring bij als u dit soort meldingen gaat maken en testen. De toegankelijkheidsexpert van het DSO is bijvoorbeeld zo iemand.
+#### Test met een screenreader
 
-**Test met een screenreader**
-Pas op dat u de gebruiker niet overbelast met informatie. Blinde mensen gebruiken een website fundamenteel anders dan ziende mensen. Daarom is het belangrijk om te begrijpen hoe screenreaders werken. De ARIA `role="alert"` onderbreekt bijvoorbeeld de flow van de screenreader. Gebruik hem dus alleen als het echt nodig is. Het allerbeste zou zijn om de applicatie te laten testen door blinde gebruikers. Zo weet u meteen of de applicatie toegankelijk is voor deze doelgroep.
+Blinde mensen gebruiken een website anders dan ziende mensen, en te veel meldingen maken een pagina onbruikbaar. Betrek er daarom iemand bij met ervaring met screenreaders. Laat de applicatie het liefst ook testen door blinde gebruikers.
 
 ### Bronvermelding
 

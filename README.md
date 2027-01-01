@@ -1,106 +1,50 @@
-[![npm version](http://img.shields.io/npm/v/dso-toolkit.svg)](https://npmjs.org/package/dso-toolkit "View this project on npm") ![master branch build status](https://github.com/dso-toolkit/dso-toolkit/actions/workflows/ci.yml/badge.svg?branch=master)
+<p align="center">
+  <a href="https://www.dso-toolkit.nl"><img src="https://www.dso-toolkit.nl/img/logo.png" alt="Website van de DSO Toolkit" width="120" /></a>
+</p>
 
-- [Slack chat](https://dso-toolkit.slack.com/)
-- [Slack chat invite link](https://join.slack.com/t/dso-toolkit/shared_invite/zt-58125gbo-FtPAARcnU47rMgkT7KWikA)
+<h1 align="center">DSO Toolkit</h1>
 
-# DSO Toolkit - Design System of the Digitaal Stelsel Omgevingswet (DSO)
+<p align="center">
+  Het design system van de landelijke voorziening van het Digitaal Stelsel Omgevingswet (DSO-LV).
+</p>
 
-(Digitaal Stelsel Omgevingswet, translated, stands for Digital System for the Environment and Planning Act of the Netherlands)
+<p align="center">
+  <a href="https://www.dso-toolkit.nl"><strong>Documentatie</strong></a>
+</p>
 
-The DSO Toolkit consists of documentation and a style guide. In addition, two implementations are provided: CSS and Web Components. The Web Components for Angular and React get wrappers, see issue #915.
+<p align="center">
+  <a href="https://www.dso-toolkit.nl/all-versions">Storybook per versie</a>
+  ·
+  <a href="https://www.dso-toolkit.nl/blog">Blog</a>
+  ·
+  <a href="https://dso-toolkit.slack.com/">Slack</a>
+  ·
+  <a href="https://github.com/dso-toolkit/dso-toolkit/issues/new/choose">Issue maken</a>
+</p>
 
-## Getting started
+<p align="center">
+  <a href="https://www.npmjs.com/package/dso-toolkit"><img src="https://img.shields.io/npm/v/dso-toolkit?label=npm&color=275937" alt="dso-toolkit op npm" /></a>
+  <a href="https://github.com/dso-toolkit/dso-toolkit/actions/workflows/ci.yml?query=branch%3Amaster"><img src="https://img.shields.io/github/actions/workflow/status/dso-toolkit/dso-toolkit/ci.yml?branch=master&label=build" alt="Status van de build" /></a>
+</p>
 
-Zie https://www.dso-toolkit.nl voor actuele documentatie.
+## Aan de slag
 
-### NPM registry
+| Je applicatie               | Installeer                                     | Uitleg                                                                           |
+| --------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| HTML of een ander framework | `npm install dso-toolkit`                      | [`dso-toolkit`](packages/dso-toolkit/README.md)                                  |
+| React                       | `npm install dso-toolkit @dso-toolkit/react`   | [`@dso-toolkit/react`](packages/react/readme.md)                                 |
+| Angular                     | `npm install dso-toolkit @dso-toolkit/angular` | [`@dso-toolkit/angular`](angular-workspace/projects/component-library/README.md) |
 
-```
-npm install dso-toolkit --save-dev
-```
+Liever zonder npm? Gebruik dan het [CDN](https://www.dso-toolkit.nl/voor-developers/cdn).
 
-#### Bundle CSS
+## Ontwikkelen
 
-Import or bundle `dso-toolkit/dist/dso.css`.
+Je hebt Node 24 en pnpm nodig.
 
-### CDN
-
-The toolkit and component library are distributed to dso-toolkit.nl. Use the table below to resolve the branch/channel to the base url:
-
-| branch      | channel    | url                                   |
-| ----------- | ---------- | ------------------------------------- |
-| master      | stable     | `https://cdn.dso-toolkit.nl/master/`  |
-| _tags only_ | _releases_ | `https://cdn.dso-toolkit.nl/VERSION/` |
-
-The same goes for the documentation of the components, in Storybook:
-
-| branch      | channel    | url                                   |
-| ----------- | ---------- | ------------------------------------- |
-| master      | stable     | `https://www.dso-toolkit.nl/master/`  |
-| _tags only_ | _releases_ | `https://www.dso-toolkit.nl/VERSION/` |
-
-```html
-<link rel="stylesheet" href="https://cdn.dso-toolkit.nl/dso-toolkit/[master|VERSION]/dist/dso.css" />
-```
-
-For Web Components:
-
-```html
-<script
-  type="module"
-  src="https://cdn.dso-toolkit.nl/dso-toolkit/[master|VERSION]/dist/dso-toolkit/dso-toolkit.esm.js"
-></script>
-```
-
-The referenced scripts are very small: Only the actually used Web Components are lazy loaded. For more information: https://stenciljs.com/docs/distribution
-
-### Develop or mockups
-
-To work on the DSO Toolkit using components and variants or create mockups of pages, forms or components you need Node 24 and pnpm. See [CONTRIBUTING.md](CONTRIBUTING.md) on how to contribute.
-
-Enable pnpm via corepack (ships with Node):
-
-```
-corepack enable
-```
-
-```
-git clone git@github.com:dso-toolkit/dso-toolkit.git
-cd dso-toolkit
+```sh
 pnpm install
+pnpm start   # Stencil, Storybook op http://localhost:45000 en Cypress
+pnpm website # de website op http://localhost:43300
 ```
 
-### Environments
-
-Depending on the work being done, development can be done in several environments:
-
-#### `development`
-
-This environment is used to develop new components in Storybook.
-
-The easiest way to start the development environment is with:
-
-```
-pnpm start
-```
-
-This will start the following processes:
-
-- CSS in watch mode
-- Stencil in watch mode
-- Storybook
-- Cypress
-
-This will start Stencil on http://localhost:45333, Storybook on http://localhost:45000 and the Cypress GUI. Since Stencil and Storybook are running it's possible to develop the components, but keep in mind the tests run in a production environment: This means no Stencil development tools like HMR.
-
-## Requirements
-
-Node 24. For development on the DSO Toolkit you also need pnpm (enabled via `corepack enable`).
-
-## Ports
-
-Ports used during development:
-
-- 43300 - Docusaurus
-- 45333 - Stencil
-- 45000 - Storybook for HTML/CSS + Web Components
+Lees de [architectuur](ARCHITECTURE.md) en de [werkafspraken](https://www.dso-toolkit.nl/voor-maintainers/werk-afspraken).

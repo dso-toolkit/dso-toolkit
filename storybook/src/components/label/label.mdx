@@ -9,13 +9,13 @@ import * as Stories from "./label.stories";
 
 <Canvas of={Stories.Default} />
 
-Het label component kent een normale en een smalle variant.
+Het Label component kent een normale en een smalle variant.
 
 ## Gedrag en toegankelijkheid
 
-De kleur van een label mag geen zelfstandige betekenis hebben, zie [WCAG succescriterium 1.4.1](https://www.w3.org/Translations/WCAG21-nl/#gebruik-van-kleur) over het gebruik van kleur. Kleurverschillen mogen wel worden gebruikt als extra visuele hint, maar als kleurverschillen een betekenis hebben dan moet deze betekenis daarnaast afleidbaar zijn uit de zichtbare tekst of een andere visuele hint in combinatie met een sr-only tekst.
+De kleur van een Label mag geen zelfstandige betekenis hebben, zie [WCAG succescriterium 1.4.1](https://www.w3.org/Translations/WCAG21-nl/#gebruik-van-kleur) over het gebruik van kleur. Kleurverschillen mogen wel worden gebruikt als extra visuele hint, maar als kleurverschillen een betekenis hebben dan moet deze betekenis daarnaast afleidbaar zijn uit de zichtbare tekst of een andere visuele hint in combinatie met een sr-only tekst.
 
-Een voorbeeld: op een pagina met de uitslag van een quiz wordt gemeld dat de gebruiker 4 antwoorden goed en 6 antwoorden fout heeft gekozen. We adviseren om een op zichzelf duidelijke tekst te kiezen voor het label en de groene / rode achtergrondkleur alleen decoratief te gebruiken.
+Een voorbeeld: op een pagina met de uitslag van een quiz wordt gemeld dat de gebruiker 4 antwoorden goed en 6 antwoorden fout heeft gekozen. We adviseren om een op zichzelf duidelijke tekst te kiezen voor het Label en de groene / rode achtergrondkleur alleen decoratief te gebruiken.
 
 ### Afbrekingen
 
@@ -25,15 +25,15 @@ Gelet op [WCAG succescriterium 1.4.4](https://www.w3.org/WAI/WCAG21/Understandin
 
 ### Variant met verwijder kruisje
 
-Het tekstalternatief voor een verwijder knopje in een label is: `Verwijder [tekst label]`. De tekst van het label wordt in het verwijder knopje herhaald om te zorgen dat voor screenreader gebruikers altijd duidelijk is welk verwijder knopje bij welk label hoort. Dit stelt hen in staat sneller te werken en voorkomt het per ongeluk verwijderen van het verkeerde item.
+Het tekstalternatief voor een verwijder knopje in een Label is: `Verwijder [tekst label]`. De tekst van het Label wordt in het verwijder knopje herhaald om te zorgen dat voor screenreader gebruikers altijd duidelijk is welk verwijder knopje bij welk Label hoort. Dit stelt hen in staat sneller te werken en voorkomt het per ongeluk verwijderen van het verkeerde item.
 
 <Canvas of={Stories.WithAction} />
 
-## Inhoud van het label
+## Inhoud van het Label
 
-In de content van het label wordt alleen tekst ondersteund.
+In de content van het Label wordt alleen tekst ondersteund.
 
-Wanneer het label is afgekapt (`[truncate]`), toont de volledige content van het label in de tooltip bij hoveren en focus. De tekst die bij de `[removable]` knop wordt voorgelezen bevat ook verborgen tekst. In beide gevallen wordt de tekst uitgelezen door middel van `HTMLElement.textContent` op `<dso-label>`.
+Wanneer het Label is afgekapt (`[truncate]`), toont de volledige content van het Label in de tooltip bij hoveren en focus. De tekst die bij de `[removable]` knop wordt voorgelezen bevat ook verborgen tekst. In beide gevallen wordt de tekst uitgelezen door middel van `HTMLElement.textContent` op `<dso-label>`.
 
 ## Varianten
 

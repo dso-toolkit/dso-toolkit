@@ -55,8 +55,6 @@ export const config: Config = {
           dest: "dist/components",
           warn: true,
         },
-        { src: "../../../README.md", dest: "README.md" },
-        { src: "../../../CHANGELOG.md", dest: "CHANGELOG.md" },
       ],
     },
     {

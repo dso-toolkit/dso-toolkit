@@ -60,7 +60,7 @@ In het geval van een component kan een variant tussen haakjes worden gezet. Denk
 - Build
 - Linting
 
-Let op de [casing van componenten](./schrijfwijze-componenten.md). Als je `scope` uit meer dan 1 woord bestaat,
+Let op de [schrijfwijze van componenten](./werk-afspraken.md#namen-van-componenten). Als je `scope` uit meer dan 1 woord bestaat,
 gebruiken we "Spaced Pascal Case". Dit komt neer op elk woord (van de `scope`) met een hoofdletter, en elk woord
 onderling gescheiden door middel van een spatie.
 

@@ -30,7 +30,7 @@ corepack use pnpm@latest
 
 Hiermee wordt het "packageManager"-veld van de root package.json geüpdatet (versienummer + sha512 hash). Dat
 instrueert Corepack om voor ons project altijd deze specifieke versie te gebruiken. Hiermee realiseren we
-reproduceerbaarheid, aangezien alle ontwikkelaars dezelfde versie van Corepack gebruiken.
+reproduceerbaarheid, aangezien alle developers dezelfde versie van Corepack gebruiken.
 
 De `Dockerfile` gebruikt corepack, die de versie automatisch uit dit veld leest, dus die hoeft niet apart aangepast te worden.
 
@@ -88,7 +88,7 @@ De Cypress base image draait op Debian 13 (Trixie), maar de Dockerfile installee
 
 **Notitie:**
 
-Bij elke nieuwe major versie van Node moet ook de README.md worden aangepast zodat de juiste Node-versie wordt gecommuniceerd naar gebruikers en ontwikkelaars.
+Bij elke nieuwe major versie van Node moet ook de README.md worden aangepast zodat de juiste Node-versie wordt gecommuniceerd naar gebruikers en developers.
 
 ## Azcopy
 

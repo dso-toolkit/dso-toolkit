@@ -11,7 +11,7 @@ semver.org stelt met betrekking tot de [deprecation policy](https://semver.org/#
 
 Wat betekent dit voor DSO Toolkit?
 
-- We voegen in `CHANGELOG.md` een entry toe conform de [Change Management Notatie](https://github.com/dso-toolkit/dso-toolkit/pull/3243/change-management-notatie) voor het betreffende Deprecate issue.
+- We voegen in `CHANGELOG.md` een entry toe conform de [Change Management Notatie](./change-management-notatie.md) voor het betreffende Deprecate issue.
 - We voegen de suffix `(Deprecated)` toe aan de naam van het component:
   - Dit doen we in de property `title` van de Storybook metadata van het component voor de HTML/CSS implementatie, bijv. in `whitebox.stories.ts` en/of voor de Core implementatie, bijv. in `tooltip.stories.ts`. Etaleren we het component ook in Storybook, dan voegen we ook daar de suffix `(Deprecated)` toe.
   - Dit doen we ook in de kop van de MDX-pagina van het component, bijv. `# Whitebox (Deprecated)`.

@@ -1,44 +1,33 @@
 # Stateful vs. stateless
 
-Toen wij net met Web Components begonnen wilden wij afnemers zoveel mogelijk ontlasten. Dat gebeurde voor een groot deel al vanwege het kleinere koppelvlak, de styling die automatisch wordt ingeladen en het afgeschermde (Shadow) DOM.
+De Web Components van de toolkit zijn zo veel mogelijk stateless. Een component houdt dan niet zelf bij of het open of dicht is, of welk item actief is. Dat doet jouw applicatie:
 
-Maar we zijn ook begonnen met het bouwen van stateful components. Denk aan open/dicht van uitklappers of de positie van panelen. Het is niet veel, maar we kregen al vrij snel verzoeken van afnemers die het werken met deze stateful componenten niet makkelijker maakten.
-
-De aanleiding is altijd dat afnemers invloed op de state van het Web Component willen uitoefenen. Bijvoorbeeld de state in de URL verwerken of een component laten reageren op een trigger buiten dat component.
-
-## Instance methods
-
-Een Web Component kan instance methods definieren. In plain JS ziet dat er voor de afnemer zo uit:
-
-```js
-const viewerGrid = document.querySelector("dso-viewer-grid");
-viewerGrid.setSize("small");
-```
-
-Maar in declaratieve frameworks zoals Angular (en ook React) moet hier eerst een element ref voor worden gemaakt. Vervolgens moet in de juiste lifecycle hook de applicatiestate worden uitgelezen en doorgegeven aan het component.
-
-Voor wijzigingen aan de state vanuit het component moet er een event listener worden toegevoegd die de applicatiestate weer bijwerkt.
-
-## Attributen en/of properties
-
-De meest voor de hand liggende oplossing is het publiceren van de state op het element:
+1. Je geeft de state door met een property.
+2. De gebruiker doet iets, en het component meldt dat met een event.
+3. Je applicatie werkt de state bij en geeft de nieuwe waarde door.
 
 ```html
-<dso-viewer-grid size="small|medium|large"></dso-viewer-grid>
+<dso-accordion-section handle-title="Bouwregels">...</dso-accordion-section>
 ```
 
-Inherent aan interne state is dat natuurlijk ook het component de state kan wijzigen. Het component zal een seintje moeten geven als de state wordt gewijzigd. Maar waar ligt nu de waarheid? Is dat bij de afnemer die in zijn store bijhoudt `size: small` of in het Web Component `[size="small"]`.
+```js
+const section = document.querySelector("dso-accordion-section");
 
-Ook hier moet voor wijzigingen aan de state vanuit het component een event listener voor de applicatiestate worden toegevoegd.
+section.addEventListener("dsoToggleClick", (event) => {
+  section.open = event.detail.open;
+});
+```
 
-## Nadelen van dual state
+Luister je niet naar het event, dan gebeurt er bij een klik dus niets.
 
-In feite worden de componentstate en applicatiestate aan elkaar gesynchroniseerd. Ongeacht wie de waarheid heeft, bij het wijzigen zijn ze niet gelijk.
+## Waarom stateless?
 
-Omdat er geen bron van waarheid is er geen sprake van "one-way data flow". Dit maakt het gedrag van de applicatie en het component minder transparant of zelfs onvoorspelbaar.
+Onze eerste Web Components hielden hun state wel zelf bij. Dat leek minder werk voor afnemers, maar een applicatie wil die state vaak ook kennen of veranderen. Denk aan een open paneel dat in de URL staat, of een uitklapper die reageert op een knop ergens anders op de pagina.
 
-## Stateless
+De state staat dan op twee plekken: in het component en in de applicatie. Die twee moet je gelijk houden, en op het moment van een wijziging zijn ze dat even niet. Het is dan onduidelijk welke van de twee klopt.
 
-Een stateless component krijgt data en emit events. Dit sluit naadloos aan op "one-way data flow".
+Bij een stateless component is er één plek waar de state klopt, en gaat de data één kant op. Dat past bij hoe frameworks zoals Angular en React werken. Je hebt iets meer properties en events nodig, maar je hoeft niets te synchroniseren.
 
-Het koppelvlak neemt een klein beetje toe. Er zijn meer properties en meer event listeners. Wij denken dat het kleine beetje extra werk voor afnemers niet in verhouding staat tot de alternatieve oplossingen.
+## Welke state houdt een component wel bij?
+
+Alleen state waar een applicatie niets mee hoeft, zoals het resultaat van een meting: past een tekst nog op de regel, of moet die worden afgekapt?
