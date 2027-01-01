@@ -26,7 +26,6 @@
     "dso-toolkit": "workspace:*",
     "escape-string-regexp": "catalog:",
     "eslint": "catalog:",
-    "http-proxy-middleware": "catalog:",
     "http-server": "^14.1.1",
     "lit-html": "catalog:",
     "start-server-and-test": "^3.0.13",

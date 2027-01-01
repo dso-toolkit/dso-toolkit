@@ -9,9 +9,6 @@ import { dsoToolkitVersion, inlineIcon } from "./stencil/sass-functions";
 export const config: Config = {
   namespace: "dso-toolkit",
   tsconfig: process.env.CI ? "tsconfig.json" : "tsconfig.local.json",
-  devServer: {
-    port: 45333,
-  },
   globalStyle: "src/dso.scss",
   minifyCss: false,
   extras: {

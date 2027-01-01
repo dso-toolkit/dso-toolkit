@@ -25,7 +25,7 @@
       "ignoreDependencies": ["@angular-devkit/core", "@angular/cdk", "@dso-toolkit/angular"]
     },
     "storybook": {
-      "entry": [".storybook/middleware.js", "scripts/*.ts"],
+      "entry": ["scripts/*.ts"],
       "project": ["src/**/*.{ts,mdx}", "scripts/**/*.ts", "cypress/**/*.ts"],
       "ignoreDependencies": ["@dso-toolkit/storybook-version-switcher"]
     },

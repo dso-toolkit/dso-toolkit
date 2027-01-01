@@ -2,6 +2,19 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { StorybookConfig } from "@storybook/web-components-vite";
+import { Plugin } from "vite";
+
+// Een custom element is niet opnieuw te registreren, dus na een build van Stencil moet de hele pagina herladen.
+const reloadAfterStencilBuild: Plugin = {
+  name: "dso-toolkit:reload-after-stencil-build",
+  handleHotUpdate({ file, server }) {
+    if (file.includes("/packages/dso-toolkit/dist/")) {
+      server.ws.send({ type: "full-reload" });
+
+      return [];
+    }
+  },
+};
 
 const config: StorybookConfig = {
   typescript: { check: true },
@@ -40,20 +53,12 @@ const config: StorybookConfig = {
       >
     `
       : head,
-  // Onderstaande method is uitgezet in #2241, gaan we verder onderzoeken in #2302
-  // previewBody: (body) =>
-  //   !process.env.CI
-  //     ? `
-  //     ${body}
-  //     <iframe title="Stencil Dev Server Connector ⚡" src="/~dev-server" style="display:block;width:0;height:0;border:0;visibility:hidden" aria-hidden="true"></iframe>
-  //   `
-  //     : body,
   async viteFinal(config) {
     // Merge custom configuration into the default config
     const { mergeConfig } = await import("vite");
 
     return mergeConfig(config, {
-      // Add dependencies to pre-optimization
+      plugins: [reloadAfterStencilBuild],
     });
   },
   core: {

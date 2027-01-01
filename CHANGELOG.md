@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 * Architectuur: Update ARCHITECTURE.md ([#3759](https://github.com/dso-toolkit/dso-toolkit/issues/3759))
 * Documentatie: Afronding Platform versimpelen ([#3935](https://github.com/dso-toolkit/dso-toolkit/issues/3935))
 
+### Task
+* Storybook: Pagina herladen na een wijziging in een component ([#2302](https://github.com/dso-toolkit/dso-toolkit/issues/2302))
+
 ## 🧹 Release 107.0.1 - 2026-12-31
 
 ### Docs

@@ -23,7 +23,6 @@ catalog:
   concurrently: ^10.1.0
   escape-string-regexp: "^5.0.0"
   eslint: ^9.39.5
-  http-proxy-middleware: ^4.2.2
   jsdom: ^31.2.0
   lit-html: "^3.3.3"
   postcss: ^8.5.31

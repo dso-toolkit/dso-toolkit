@@ -71,7 +71,7 @@
   "scripts": {
     "build": "stencil build && tsx scripts/readme.ts",
     "clear": "rimraf dist loader",
-    "watch": "pnpm clear && stencil build --prod --watch --serve --no-open"
+    "watch": "pnpm clear && stencil build --prod --watch"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
