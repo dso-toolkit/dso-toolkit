@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ### Task
 * Storybook: Pagina herladen na een wijziging in een component ([#2302](https://github.com/dso-toolkit/dso-toolkit/issues/2302))
+* CICD: Lege mappen verwijderen na een deploy ([#4200](https://github.com/dso-toolkit/dso-toolkit/issues/4200))
 
 ## 🧹 Release 107.0.1 - 2026-12-31
 
